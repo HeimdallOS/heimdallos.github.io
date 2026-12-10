@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HeimdallOS community meeting</title>
+  <meta name="description" content="Every Tuesday at 15:00 UTC. Add the HeimdallOS community meeting to your calendar.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../"><img src="../brand/heimdallos-mark.svg" alt="" width="30" height="30"> HeimdallOS</a>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Community meeting</h1>
+      <p class="lead">Every Tuesday at <span id="local">15:00 UTC (20:00 Almaty time)</span>, starting on 15 December 2026. Add it to your calendar with one tap, and it will repeat every week.</p>
+      <p class="actions">
+        <a class="button primary" href="heimdallos-meeting.ics">Add to my calendar</a>
+        <a class="button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=HeimdallOS+community+meeting&amp;dates=20261215T150000Z%2F20261215T160000Z&amp;recur=RRULE%3AFREQ%3DWEEKLY%3BBYDAY%3DTU&amp;details=Weekly+community+meeting+of+HeimdallOS%2C+a+community-governed+fork+of+Talos+Linux.+We+discuss+the+roadmap%2C+review+issues+and+pull+requests%2C+and+pick+up+tasks.+Everyone+is+welcome.%0A%0AVideo%3A+https%3A%2F%2Fmeet.google.com%2Ffzo-kznk-eap%0AAgenda%3A+https%3A%2F%2Fgithub.com%2FHeimdallOS%2Fheimdall%2Fdiscussions%2F7%0AChat%3A+https%3A%2F%2Ft.me%2FheimdallOS&amp;location=https%3A%2F%2Fmeet.google.com%2Ffzo-kznk-eap">Add to Google Calendar</a>
+        <a class="button" href="https://meet.google.com/fzo-kznk-eap">Join the call</a>
+      </p>
+      <p>The first button works with Apple Calendar, Outlook, Android and any other calendar app. The agenda is in <a href="https://github.com/HeimdallOS/heimdall/discussions/7">GitHub Discussions</a>, and the chat is on <a href="https://t.me/heimdallOS">Telegram</a>.</p>
+    </section>
+  </main>
+  <script>
+    (function () {
+      var d = new Date(Date.UTC(2026, 11, 15, 15, 0));
+      var t = d.toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'});
+      var z = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      document.getElementById('local').textContent = t + ' your time (' + z + '), 15:00 UTC';
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//HeimdallOS//Community meeting//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:heimdallos-community-meeting@heimdallos.github.io
+DTSTAMP:20261211T000000Z
+DTSTART:20261215T150000Z
+DTEND:20261215T160000Z
+RRULE:FREQ=WEEKLY;BYDAY=TU
+SUMMARY:HeimdallOS community meeting
+LOCATION:https://meet.google.com/fzo-kznk-eap
+URL:https://meet.google.com/fzo-kznk-eap
+DESCRIPTION:Weekly community meeting of HeimdallOS\, a community-governed f
+ ork of Talos Linux. We discuss the roadmap\, review issues and pull reques
+ ts\, and pick up tasks. Everyone is welcome.\n\nVideo: https://meet.google
+ .com/fzo-kznk-eap\nAgenda: https://github.com/HeimdallOS/heimdall/discussi
+ ons/7\nChat: https://t.me/heimdallOS
+END:VEVENT
+END:VCALENDAR
