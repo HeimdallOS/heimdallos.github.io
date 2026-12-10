@@ -17,6 +17,7 @@
     <nav>
       <a href="#why">Why a fork</a>
       <a href="#plan">Plan</a>
+      <a href="#roadmap">Roadmap</a>
       <a href="#community">Community</a>
       <a href="https://github.com/HeimdallOS/heimdall">GitHub</a>
     </nav>
@@ -27,7 +28,7 @@
       <h1>An operating system for Kubernetes that belongs to its community</h1>
       <p class="lead">HeimdallOS is a free fork of Talos Linux, the immutable operating system for running Kubernetes. It stays compatible with the Talos API, so your machine configurations and <code>talosctl</code> keep working, and it is governed by the people and organizations who use it.</p>
       <p class="actions">
-        <a class="button primary" href="#community">Join the weekly meeting</a>
+        <a class="button primary" href="#community">Join the Tuesday meeting</a>
         <a class="button" href="https://github.com/HeimdallOS/heimdall">Source code</a>
       </p>
     </section>
@@ -52,10 +53,30 @@
       <p>We also move the code to the Apache License 2.0, step by step. New files are published under Apache-2.0. Code inherited from Talos stays under MPL-2.0 until its authors agree to relicense it or the community replaces it with a new implementation. The <a href="https://github.com/HeimdallOS/heimdall/blob/main/LICENSING.md">licensing guide</a> describes the process, and a CI check enforces it on every pull request.</p>
     </section>
 
+    <section id="roadmap">
+      <h2>Roadmap</h2>
+      <p>We do the work in this order. The community meeting reviews the plan every month, and the <a href="https://github.com/HeimdallOS/heimdall/blob/main/ROADMAP.md">full roadmap</a> explains each step.</p>
+      <ol>
+        <li>Our own CI runners and a pipeline that tests every release: the build, integration tests on QEMU clusters, Kubernetes conformance, upgrade and rollback, and the clarity of command-line output and error messages.</li>
+        <li>The first release, compatible with Talos v1.14, with images on <code>ghcr.io/heimdallos</code> and our own Image Factory for custom images.</li>
+        <li>An open discovery service under Apache-2.0 that replaces the closed one Talos uses by default.</li>
+        <li>A <code>kubectl</code> plugin and an aggregated API, so that nodes can be managed with <code>kubectl</code> and Kubernetes RBAC next to <code>talosctl</code>.</li>
+        <li>Automatic rollback of configuration changes that break a node, scheduled control plane backups to S3, and system extensions as packages.</li>
+        <li>Optional SSH access as a system extension. Nodes without the extension stay API-only.</li>
+        <li>A clean-room reimplementation of the inherited code under Apache-2.0, which we expect to take about a year.</li>
+        <li>An application to the CNCF Sandbox.</li>
+      </ol>
+    </section>
+
     <section id="community">
       <h2>Join the community</h2>
       <p>We meet every week. At the community meeting we discuss where the project is going, review open issues and pull requests, and pick up tasks for the coming week. Anyone can attend and speak, and you do not need to have contributed before.</p>
-      <p>The meeting time, the video link and the agenda are posted in <a href="https://github.com/HeimdallOS/heimdall/discussions">GitHub Discussions</a>. Add a topic to the agenda there, and we will discuss it at the next meeting.</p>
+      <p>The meeting runs every Tuesday at 20:00 Almaty time (15:00 UTC) on Google Meet. Subscribe to the community calendar to see it in your own time zone, and add a topic to the agenda in <a href="https://github.com/HeimdallOS/heimdall/discussions">GitHub Discussions</a> before the meeting.</p>
+      <p class="actions">
+        <a class="button primary" href="https://meet.google.com/fzo-kznk-eap">Join on Google Meet</a>
+        <a class="button" href="https://calendar.google.com/calendar/u/0?cid=ZWUxYzc2OWJkMzM3ODgyMjBmYzJmMTI5NWYzZjgzN2NhODE1ZmY2MDg4YzI4MWI3YzgwYjBlN2I5M2JlMWQwY0Bncm91cC5jYWxlbmRhci5nb29nbGUuY29t">Add to Google Calendar</a>
+        <a class="button" href="https://calendar.google.com/calendar/ical/ee1c769bd33788220fc2f1295f3f837ca815ff6088c281b7c80b0e7b93be1d0c%40group.calendar.google.com/public/basic.ics">Calendar file (.ics)</a>
+      </p>
       <h3>Organizations are welcome</h3>
       <p>If your company runs Talos or builds a product on it, you can join HeimdallOS as an organization. Send engineers to the meeting, take on parts of the roadmap, and nominate maintainers. We want maintainers from several companies, so that no single company controls the project.</p>
       <h3>Other ways to help</h3>
