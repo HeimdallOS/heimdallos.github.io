@@ -18,6 +18,7 @@
       <a href="#why">Why a fork</a>
       <a href="#plan">Plan</a>
       <a href="#roadmap">Roadmap</a>
+      <a href="#governance">Governance</a>
       <a href="#community">Community</a>
       <a href="https://github.com/HeimdallOS/heimdall">GitHub</a>
     </nav>
@@ -51,6 +52,12 @@
       <p>At first, HeimdallOS tracks Talos closely. We keep the Talos API and the machine configuration format compatible, so you can move a cluster between the two systems without rewriting its configuration. We also replace the services that Talos needs but that are not open source, starting with the discovery service that nodes use to find each other.</p>
       <p>Once the fork builds and releases on its own infrastructure, we start our own development. What comes first is decided at the community meeting and in public issues, and any maintainer or contributor can propose a direction.</p>
       <p>We also move the code to the Apache License 2.0, step by step. New files are published under Apache-2.0. Code inherited from Talos stays under MPL-2.0 until its authors agree to relicense it or the community replaces it with a new implementation. The <a href="https://github.com/HeimdallOS/heimdall/blob/main/LICENSING.md">licensing guide</a> describes the process, and a CI check enforces it on every pull request.</p>
+    </section>
+
+    <section id="governance">
+      <h2>Nobody owns HeimdallOS</h2>
+      <p>Contributors keep the copyright in their own code, and the project never asks for a Contributor License Agreement or a copyright assignment. Moving HeimdallOS to a closed or source-available license would therefore require the consent of every author, so no company or maintainer, including the people who started the project, can do it. Every released version stays available under its license forever, and anyone can fork the project.</p>
+      <p>On top of that, the project commits to a few rules. The code stays under Apache-2.0 and MPL-2.0, and the only license change it accepts is a move to Apache-2.0. Every feature stays open source, with no paid editions and no closed components. The GitHub organization is owned by maintainers from more than one company, and maintainers who work for the same employer have at most a third of the votes. Decisions are made in public, and when the project joins a neutral foundation, its name and organization move there. The <a href="https://github.com/HeimdallOS/heimdall/blob/main/GOVERNANCE.md">governance document</a> sets out the details.</p>
     </section>
 
     <section id="roadmap">
