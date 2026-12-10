@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HeimdallOS: a community-governed fork of Talos Linux</title>
+  <meta name="description" content="HeimdallOS is a free, community-governed fork of Talos Linux, the immutable operating system for Kubernetes. It stays compatible with the Talos API and is developed in the open.">
+  <meta property="og:title" content="HeimdallOS: a community-governed fork of Talos Linux">
+  <meta property="og:description" content="A free fork of Talos Linux that no single company controls. Compatible with the Talos API, developed in the open, and open to everyone.">
+  <meta property="og:url" content="https://heimdallos.github.io/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#"><img src="favicon.svg" alt="" width="28" height="28"> HeimdallOS</a>
+    <nav>
+      <a href="#why">Why a fork</a>
+      <a href="#plan">Plan</a>
+      <a href="#community">Community</a>
+      <a href="https://github.com/HeimdallOS/heimdall">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>An operating system for Kubernetes that belongs to its community</h1>
+      <p class="lead">HeimdallOS is a free fork of Talos Linux, the immutable operating system for running Kubernetes. It stays compatible with the Talos API, so your machine configurations and <code>talosctl</code> keep working, and it is governed by the people and organizations who use it.</p>
+      <p class="actions">
+        <a class="button primary" href="#community">Join the weekly meeting</a>
+        <a class="button" href="https://github.com/HeimdallOS/heimdall">Source code</a>
+      </p>
+    </section>
+
+    <section id="why">
+      <h2>Why we forked Talos</h2>
+      <p>Talos Linux is a well-engineered system. It has no shell and no SSH, it is managed entirely through an API protected by mutual TLS, and it upgrades atomically with a rollback path. Many of us run it in production, and some of our own projects, such as the <a href="https://github.com/cozystack/cozystack">Cozystack</a> platform, are built on it.</p>
+      <p>In September 2026, Yardi, a privately held enterprise software company, <a href="https://www.siderolabs.com/blog/sidero-labs-joins-yardi">acquired Sidero Labs</a>, the company that develops Talos. Sidero Labs has said that Talos stays open source under MPL-2.0, and we have no reason to doubt that statement today. Several things still worry us.</p>
+      <ul>
+        <li>One company controls the roadmap and governance of Talos, and outside contributors have no formal way to influence either.</li>
+        <li>Important parts of the ecosystem are not open source. Omni is published under the Business Source License, and the discovery service that Talos uses by default is not under an open source license either.</li>
+        <li>New capabilities, such as managing virtual machines and Kubernetes from one control plane, are arriving as commercial products.</li>
+        <li>Talos is strongly opinionated. When users need something different from what Sidero Labs has chosen, they can only ask, and the answer depends on the plans of one vendor.</li>
+      </ul>
+      <p>An operating system that many companies depend on should not depend on the plans of one owner. We forked Talos to give it a home that no single company controls, and we want to develop it together with everyone who relies on it.</p>
+    </section>
+
+    <section id="plan">
+      <h2>What we are going to do</h2>
+      <p>At first, HeimdallOS tracks Talos closely. We keep the Talos API and the machine configuration format compatible, so you can move a cluster between the two systems without rewriting its configuration. We also replace the services that Talos needs but that are not open source, starting with the discovery service that nodes use to find each other.</p>
+      <p>Once the fork builds and releases on its own infrastructure, we start our own development. What comes first is decided at the community meeting and in public issues, and any maintainer or contributor can propose a direction.</p>
+      <p>We also move the code to the Apache License 2.0, step by step. New files are published under Apache-2.0. Code inherited from Talos stays under MPL-2.0 until its authors agree to relicense it or the community replaces it with a new implementation. The <a href="https://github.com/HeimdallOS/heimdall/blob/main/LICENSING.md">licensing guide</a> describes the process, and a CI check enforces it on every pull request.</p>
+    </section>
+
+    <section id="community">
+      <h2>Join the community</h2>
+      <p>We meet every week. At the community meeting we discuss where the project is going, review open issues and pull requests, and pick up tasks for the coming week. Anyone can attend and speak, and you do not need to have contributed before.</p>
+      <p>The meeting time, the video link and the agenda are posted in <a href="https://github.com/HeimdallOS/heimdall/discussions">GitHub Discussions</a>. Add a topic to the agenda there, and we will discuss it at the next meeting.</p>
+      <h3>Organizations are welcome</h3>
+      <p>If your company runs Talos or builds a product on it, you can join HeimdallOS as an organization. Send engineers to the meeting, take on parts of the roadmap, and nominate maintainers. We want maintainers from several companies, so that no single company controls the project.</p>
+      <h3>Other ways to help</h3>
+      <p>Try HeimdallOS on your hardware and <a href="https://github.com/HeimdallOS/heimdall/issues">report what breaks</a>, review pull requests, or improve the documentation. Every commit needs a <a href="https://developercertificate.org/">Developer Certificate of Origin</a> sign-off, which you add with <code>git commit --signoff</code>. The <a href="https://github.com/HeimdallOS/heimdall/blob/main/CONTRIBUTING.md">contributing guide</a> has the details.</p>
+    </section>
+
+    <section id="maintainers">
+      <h2>Maintainers</h2>
+      <p>The project is maintained by <a href="https://github.com/gecube">George Gaál</a> and <a href="https://github.com/tym83">Timur Tukaev</a>. Anyone who contributes regularly can become a maintainer: a current maintainer nominates the candidate in a pull request, and it is merged if no maintainer objects within two weeks. The <a href="https://github.com/HeimdallOS/heimdall/blob/main/MAINTAINERS.md">maintainers file</a> lists the current team.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Code inherited from Talos Linux is licensed under MPL-2.0, and new code is licensed under Apache-2.0. Talos Linux is a trademark of Sidero Labs, Inc. HeimdallOS is an independent project and is not affiliated with or endorsed by Sidero Labs or Yardi.</p>
+  </footer>
+</body>
+</html>
