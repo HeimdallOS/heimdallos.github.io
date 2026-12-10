@@ -48,3 +48,5 @@ li::marker { color: var(--accent); }
 .button.primary { background: var(--accent); border-color: var(--accent); color: #111827; }
 .button.primary:hover { background: #fbbf24; }
 footer { max-width: var(--max); margin: 0 auto; padding: 2rem 1.5rem 3rem; color: var(--muted); font-size: 0.9rem; }
+ol { padding-left: 1.3rem; }
+ol li::marker { color: var(--accent); font-weight: 700; }
