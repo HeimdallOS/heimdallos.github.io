@@ -13,7 +13,7 @@
     {
       "name": "Create a cluster of 1 control plane and 1 worker in QEMU",
       "verdict": "pass",
-      "recording": "https://heimdallos.github.io/docs/tutorials/first-cluster/cluster.cast",
+      "recording": "https://heimdallos.github.io/docs/tutorials/first-cluster/talos-v1.14.8-cluster.cast",
       "link": "https://heimdallos.github.io/docs/tutorials/first-cluster/",
       "notes": "Both nodes Ready, all kube-system pods Running, cluster destroyed cleanly."
     }

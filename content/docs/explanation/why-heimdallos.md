@@ -23,16 +23,28 @@ Under its governance rules, HeimdallOS is run by maintainers from more than one 
 
 HeimdallOS publishes the results of its test pipelines on the [test reports](/reports/) page, grouped by version, with links to the CI logs and to recordings of the cluster tests. A suite that did not run is listed as not run, so you can see what was checked for the version you are about to install and what was not.
 
-The pipeline is still growing. Today the reports show the unit tests and the security scans; the QEMU cluster tests, Kubernetes conformance, and upgrade and rollback tests are added as they start running on the project's own CI runners.
+The test pipeline is still growing: the reports show the unit tests and the security scans, and every release is booted in a QEMU cluster before it is published, as the next section describes. Kubernetes conformance and the upgrade and rollback tests are added as they start running on the project's own CI runners.
+
+## Releases are built, tested and signed in the open
+
+A HeimdallOS release is built by a public GitHub Actions workflow on the project's own CI runners, from a git tag, and never on a maintainer's laptop. The workflow builds the kernel, the boot images and the installer, boots them in a QEMU cluster of a control plane node and a worker, and runs the short integration tests on that cluster. If a test fails, nothing is published.
+
+When the tests pass, the workflow pushes the images to `ghcr.io/heimdallos`, signs them with Sigstore keyless signing, attaches an SPDX software bill of materials to the installer image as a signed attestation, and publishes the boot images, the checksums and their signatures as a GitHub release. The signature names the workflow that made the release, so you can check with `cosign verify` that an image came from that workflow and was not built somewhere else. The release notes list the exact commands.
+
+The workflow is in [pull request #35](https://github.com/HeimdallOS/heimdall/pull/35), and the requirements it meets are described in [issue #24](https://github.com/HeimdallOS/heimdall/issues/24).
 
 ## Discovery without an outside server
 
 Nodes of a cluster use a discovery service to find each other, to show the cluster members in `talosctl get members`, and to set up KubeSpan, the encrypted mesh between nodes. A new Talos cluster sends this traffic to `discovery.talos.dev`, a service that Sidero Labs hosts. The cluster then depends on a service on the internet: discovery does not work in a network without internet access, and the outside service learns the cluster ID and the public addresses of the nodes. The server code of that service is published under the Business Source License, which is not an open source license.
 
-HeimdallOS has its own server for the same protocol, [HeimdallOS/discovery-service](https://github.com/HeimdallOS/discovery-service), under Apache-2.0. You can run it today and point the nodes of a Talos or HeimdallOS cluster at it with the [`DiscoveryServiceConfig`](/docs/reference/configuration/cluster/discoveryserviceconfig/) document.
+HeimdallOS has its own server for the same protocol, [HeimdallOS/discovery-service](https://github.com/HeimdallOS/discovery-service), under Apache-2.0. Its [in-cluster recipe](https://github.com/HeimdallOS/discovery-service/blob/main/docs/talos-in-cluster.md) runs the server as a static pod on every control plane node and points every node at all of them, so the cluster needs no outside service to list its members or to build the KubeSpan mesh. The recipe works on Talos v1.14 and on HeimdallOS, and the [migration guide](/docs/how-to/move-from-talos/) shows it on a cluster that has just moved from Talos, in an order of steps that keeps the KubeSpan mesh up during the switch.
+
+A HeimdallOS node no longer falls back to `discovery.talos.dev`. A configuration that enables the discovery service registry without naming an endpoint leaves the registry off, and a configuration that names an endpoint, including `discovery.talos.dev`, keeps working as before. The same change points the links in warnings, error messages and the software bill of materials at HeimdallOS instead of Sidero's sites; it was merged in [pull request #28](https://github.com/HeimdallOS/heimdall/pull/28).
+
+The `talosctl` of Talos Linux, which the release notes recommend, still writes `discovery.talos.dev` into every configuration it generates. To keep a new cluster from contacting the hosted service, delete that document with a configuration patch, as the [first cluster tutorial](/docs/tutorials/first-cluster/) does. [Issue #53](https://github.com/HeimdallOS/heimdall/issues/53) tracks a default that needs no patch.
 
 !!! note "In progress"
-    [Pull request #28](https://github.com/HeimdallOS/heimdall/pull/28) removes `discovery.talos.dev` as the default endpoint, so that a new cluster contacts no outside service unless you configure one. Running the discovery service inside the cluster by default, on the control plane nodes and with a certificate from the cluster CA, so that a new cluster finds its members without any outside server, is tracked in [issue #19](https://github.com/HeimdallOS/heimdall/issues/19).
+    The next step is a discovery service that every HeimdallOS control plane node runs by itself, without a recipe. Its design, [docs/design/0002-in-cluster-discovery.md](https://github.com/HeimdallOS/heimdall/blob/main/docs/design/0002-in-cluster-discovery.md), was merged in [pull request #33](https://github.com/HeimdallOS/heimdall/pull/33) together with its first part: control plane nodes issue the certificate of the service from the machine CA, which every node already trusts, so no node needs an extra CA or a certificate to copy. The service itself and the switch of the default are tracked in [issue #25](https://github.com/HeimdallOS/heimdall/issues/25).
 
 ## A reset that asks before it wipes
 
@@ -40,8 +52,8 @@ HeimdallOS has its own server for the same protocol, [HeimdallOS/discovery-servi
 
 In HeimdallOS, `talosctl reset` and `talosctl wipe` read the target nodes first, print what will be wiped and what happens to etcd, and ask you to type the node name. A reset that would break etcd quorum is refused unless you pass an explicit override flag, scripts have to pass `--yes`, and `--dry-run` prints the plan without changing anything. The node API stays the same, so other clients keep working.
 
-!!! note "Merged, not released yet"
-    The change was merged into the main branch in [pull request #26](https://github.com/HeimdallOS/heimdall/pull/26) and ships with the first release. The problem it solves is described in [issue #17](https://github.com/HeimdallOS/heimdall/issues/17).
+!!! note "Available when you build talosctl from source"
+    The change was merged in [pull request #26](https://github.com/HeimdallOS/heimdall/pull/26), and the problem it solves is described in [issue #17](https://github.com/HeimdallOS/heimdall/issues/17). The checks run in `talosctl`, not on the node, and HeimdallOS releases do not ship a `talosctl` binary yet, so you get them by building `talosctl` from the HeimdallOS source with `make talosctl`.
 
 ## Reboots that cannot hang
 
@@ -51,6 +63,12 @@ HeimdallOS is adding a deadline to the whole shutdown sequence, ten minutes by d
 
 !!! note "In progress"
     The change is in review in [pull request #31](https://github.com/HeimdallOS/heimdall/pull/31), which adds a `ShutdownConfig` document for the deadline. The problem is described in [issue #21](https://github.com/HeimdallOS/heimdall/issues/21).
+
+## No hypervisor on every node
+
+Talos v1.15 adds a hypervisor to every node: libvirt and QEMU, configured through the `VirtualMachineConfig`, `VirtualMachineProfileConfig`, `ContentLibraryConfig` and `StoragePoolConfig` documents. The feature is less than a month old, its tests are unstable, and it puts virtualization code on nodes that never run a virtual machine.
+
+HeimdallOS removed it in [pull request #29](https://github.com/HeimdallOS/heimdall/pull/29), and the maintainers plan to bring virtualization back as an optional system extension. Talos v1.14, which HeimdallOS is compatible with, never had this feature, so no configuration written for it breaks. A configuration that contains one of the removed documents is rejected with an error that names the document, so the node does not accept it and then ignore it. The change was merged after the test build v1.15.0-dev.8 and ships with the next build.
 
 ## kubectl instead of talosctl
 
