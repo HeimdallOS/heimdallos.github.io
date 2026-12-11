@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "id": "2026-12-11-main-88d5286",
+  "title": "main before the first release",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "88d5286fce79057e164cd6cbed3a0cd65882a660",
+  "date": "2026-12-11T00:12:12Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/48675045984",
+    "https://github.com/HeimdallOS/heimdall/actions/runs/48663731966"
+  ],
+  "notes": "The security scans ran on main. The unit tests ran on the pull request that adds them to CI (HeimdallOS/heimdall#5), on its own commit, because they do not run on main yet.",
+  "suites": [
+    {
+      "name": "security / osv-scanner",
+      "status": "failed",
+      "passed": null,
+      "failed": 4,
+      "skipped": null,
+      "unit": "vulnerabilities",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/48675045984/job/149610747556",
+      "commit": "88d5286fce79057e164cd6cbed3a0cd65882a660",
+      "ref": "main",
+      "date": "2026-12-10T23:46:14Z",
+      "notes": "Known vulnerabilities in dependencies reported by osv-scanner."
+    },
+    {
+      "name": "security / govulncheck",
+      "status": "failed",
+      "passed": null,
+      "failed": 21,
+      "skipped": null,
+      "unit": "vulnerabilities",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/48675045984/job/149610748046",
+      "commit": "88d5286fce79057e164cd6cbed3a0cd65882a660",
+      "ref": "main",
+      "date": "2026-12-10T23:45:13Z",
+      "notes": "Reachable known vulnerabilities reported by govulncheck."
+    },
+    {
+      "name": "security / codeql",
+      "status": "failed",
+      "passed": null,
+      "failed": 36,
+      "skipped": null,
+      "unit": "findings",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/48675045984/job/149610748063",
+      "commit": "88d5286fce79057e164cd6cbed3a0cd65882a660",
+      "ref": "main",
+      "date": "2026-12-11T00:03:26Z",
+      "notes": "The analysis finished, and its findings for this commit are listed in the repository's Security tab. Findings count as failures here, as they do for the other scanners."
+    },
+    {
+      "name": "build-and-test / build",
+      "status": "failed",
+      "passed": 371,
+      "failed": 2,
+      "skipped": 22,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/48663731966/job/149571199260",
+      "commit": "abbc9460faead9aedc2fb2baeba9f6ec4fdd4a39",
+      "ref": "ci/own-runner-build",
+      "date": "2026-12-10T23:06:39Z",
+      "notes": "Skipped packages have no test files."
+    },
+    {
+      "name": "QEMU cluster tests",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "Kubernetes conformance",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "upgrade and rollback",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    }
+  ],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

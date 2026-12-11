@@ -228,6 +228,9 @@ STATUS_LABEL = {"passed": "passed", "failed": "failed", "not-run": "not run",
                 "pass": "pass", "fail": "fail"}
 
 
+SUITE_STATUSES = ("passed", "failed", "skipped", "cancelled", "in-progress", "not-run")
+
+
 def badge(status):
     return f'<span class="status s-{html.escape(status)}">{STATUS_LABEL.get(status, html.escape(status))}</span>'
 
@@ -255,6 +258,10 @@ def load_reports():
         for key in ("schema", "version", "commit", "date", "suites", "scenarios", "coverage"):
             if key not in data:
                 sys.exit(f"{f}: required field {key!r} is missing; see reports/README.md")
+        bad = [s["name"] for s in data["suites"] if s.get("status") not in SUITE_STATUSES]
+        bad += [s["name"] for s in data["scenarios"] if s.get("verdict") not in ("pass", "fail", "not-run")]
+        if bad:
+            sys.exit(f"{f}: unknown status or verdict in {bad}; see reports/README.md")
         reports.append(data)
     reports.sort(key=lambda r: r["date"], reverse=True)
     return reports

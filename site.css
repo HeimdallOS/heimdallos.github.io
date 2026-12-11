@@ -42,7 +42,8 @@ details summary { cursor: pointer; color: var(--link); }
 .s-failed, .s-fail { background: #5C1D24; color: #FFC2C8; }
 .s-not-run, .s-skipped, .s-cancelled { background: #3A2340; color: var(--muted); }
 .s-in-progress { background: #4D3A14; color: #F5DFA6; }
-.wide-main { max-width: 64rem; }
+.wide-main { max-width: 72rem; }
+.wide-main > p { max-width: 46rem; }
 footer.wide { max-width: 72rem; }
 @media (max-width: 52rem) {
   .docs { grid-template-columns: 1fr; gap: 1rem; }
