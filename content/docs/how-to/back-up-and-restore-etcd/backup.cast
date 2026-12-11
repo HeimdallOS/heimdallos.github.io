@@ -1,0 +1,11 @@
+{"version":2,"width":110,"height":32,"timestamp":1796998094,"idle_time_limit":3.0,"command":"bash /home/demo/day2/05-etcd-backup.sh","env":{"SHELL":"/bin/bash"}}
+[0.007441, "o", "\u001b[1;33m$\u001b[0m kubectl create configmap drill-before --from-literal=written=before-the-snapshot\r\n"]
+[0.105159, "o", "configmap/drill-before created\r\n"]
+[0.113001, "o", "\u001b[1;33m$\u001b[0m talosctl -n 10.5.0.2 etcd snapshot etcd.snapshot\r\n"]
+[0.500169, "o", "etcd snapshot saved to \"etcd.snapshot\" (14610464 bytes)\r\n"]
+[0.511492, "o", "snapshot info: hash 74bbe481, revision 2942, total keys 742, total size 14610432\r\n"]
+[0.523659, "o", "\u001b[1;33m$\u001b[0m ls -lh etcd.snapshot\r\n"]
+[0.532406, "o", "-rw------- 1 runner runner 14M Dec 11 14:08 etcd.snapshot\r\n"]
+[0.533478, "o", "\u001b[1;33m$\u001b[0m kubectl create configmap drill-after --from-literal=written=after-the-snapshot\r\n"]
+[0.591482, "o", "configmap/drill-after created\r\n"]
+[0.599259, "x", "0"]
