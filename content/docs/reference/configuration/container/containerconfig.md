@@ -1,7 +1,7 @@
 ---
 title: ContainerConfig
 description: "ContainerConfig is a container configuration document. ContainerConfig declares a container to be run by Talos directly, without Kubernetes. The container is started as soon as the configuration is applied, with no image rebuild and no reboot. It runs against the CRI containerd instance in the dedicated `taloscontainers` namespace, and by default is restarted 5 seconds after it stops. Containers are not Talos services: they do not appear in `talosctl services`, and `talosctl service` does not apply to them. Status is reported via `ContainerStatus`."
-generated_from: https://github.com/HeimdallOS/heimdall/blob/88d5286fce79057e164cd6cbed3a0cd65882a660/website/content/v1.15/reference/configuration/container/containerconfig.md
+generated_from: https://github.com/HeimdallOS/heimdall/blob/f3c63eb18a9c2b9c1db808cf3aaca1d932eb8113/website/content/v1.15/reference/configuration/container/containerconfig.md
 ---
 <!-- Generated from HeimdallOS/heimdall by scripts/import-reference.py. Licensed under MPL-2.0. Do not edit by hand. -->
 

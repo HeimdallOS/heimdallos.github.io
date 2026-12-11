@@ -1,7 +1,7 @@
 ---
 title: UserVolumeConfig
 description: "UserVolumeConfig is a user volume configuration document. User volume is automatically allocated as a partition on the specified disk and mounted under `/var/mnt/<name>`. The partition label is automatically generated as `u-<name>`. The name must not be taken by an existing, external or inline data volume. A `tmpfs` user volume is backed by memory, its size is set with `provisioning.maxSize` (in bytes, or in percents of the memory), and its content is lost on unmount."
-generated_from: https://github.com/HeimdallOS/heimdall/blob/88d5286fce79057e164cd6cbed3a0cd65882a660/website/content/v1.15/reference/configuration/block/uservolumeconfig.md
+generated_from: https://github.com/HeimdallOS/heimdall/blob/f3c63eb18a9c2b9c1db808cf3aaca1d932eb8113/website/content/v1.15/reference/configuration/block/uservolumeconfig.md
 ---
 <!-- Generated from HeimdallOS/heimdall by scripts/import-reference.py. Licensed under MPL-2.0. Do not edit by hand. -->
 

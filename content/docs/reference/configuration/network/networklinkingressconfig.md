@@ -1,7 +1,7 @@
 ---
 title: NetworkLinkIngressConfig
 description: "NetworkLinkIngressConfig is a config document to filter out the packets coming into the system based on destination IP and interface. Filters incoming packets on a link by destination address: only packets destined to one of the node's own addresses are accepted, anything else is dropped. This is meant for clusters using an encapsulating CNI, where pod/service CIDR destinations should never arrive unencapsulated on an external interface; it is incompatible with native pod IP routing (e.g. BGP). The set of accepted destinations can be overridden with the `destinationAddresses` option."
-generated_from: https://github.com/HeimdallOS/heimdall/blob/88d5286fce79057e164cd6cbed3a0cd65882a660/website/content/v1.15/reference/configuration/network/networklinkingressconfig.md
+generated_from: https://github.com/HeimdallOS/heimdall/blob/f3c63eb18a9c2b9c1db808cf3aaca1d932eb8113/website/content/v1.15/reference/configuration/network/networklinkingressconfig.md
 ---
 <!-- Generated from HeimdallOS/heimdall by scripts/import-reference.py. Licensed under MPL-2.0. Do not edit by hand. -->
 

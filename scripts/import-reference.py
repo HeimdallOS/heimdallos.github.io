@@ -102,6 +102,10 @@ def main():
     for f in (DEST / "configuration").rglob("*.md") if (DEST / "configuration").exists() else []:
         if f != keep:
             f.unlink()
+    # Groups removed upstream leave empty directories behind.
+    for d in sorted((DEST / "configuration").glob("*/"), reverse=True):
+        if d.is_dir() and not any(d.iterdir()):
+            d.rmdir()
 
     count = 0
     groups = []
