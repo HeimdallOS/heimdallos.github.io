@@ -1,7 +1,7 @@
 ---
 title: Reset and wipe a node safely
 description: Return a node to an empty state or wipe a disk, with a dry run first, a typed confirmation, and the protection that stops you from breaking etcd quorum.
-weight: 60
+weight: 150
 ---
 `talosctl reset` erases a node: it leaves the cluster, wipes its system disk or the partitions you choose, and shuts down or reboots. `talosctl wipe disk` erases a disk that the system does not use. You need them to take a machine out of service, to reuse it in another cluster, or to start a broken node from scratch. Because both commands destroy data, `talosctl` shows what it is about to do, asks you to type a confirmation, and refuses a reset that would leave etcd without a majority.
 

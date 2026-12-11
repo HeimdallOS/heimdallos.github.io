@@ -1,7 +1,7 @@
 ---
 title: Replace a failed control plane node
 description: Remove a dead control plane node from etcd and Kubernetes and join a new machine in its place, without stopping the cluster.
-weight: 45
+weight: 130
 ---
 A cluster with three control plane nodes keeps working when one of them dies, because etcd still has two of its three members and therefore a majority. It cannot survive a second failure in that state, so replace the dead node soon. Replacing it takes three steps: remove the dead member from etcd, remove the node from Kubernetes, and give a new machine the control plane configuration of the cluster. The new machine then joins etcd as a new member.
 

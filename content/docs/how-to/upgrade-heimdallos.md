@@ -1,7 +1,7 @@
 ---
 title: Upgrade HeimdallOS node by node and roll back
 description: Upgrade the operating system of a running cluster one node at a time without stopping the workload, and return a node to the previous version with talosctl rollback.
-weight: 30
+weight: 100
 ---
 Upgrade HeimdallOS when a new version fixes a bug or a vulnerability that affects you, or when you need a feature it adds. The upgrade replaces the operating system of one node at a time: `talosctl upgrade` installs the new version next to the running one, drains the node, reboots it into the new version and uncordons it. Kubernetes keeps running on the other nodes, and etcd keeps its quorum as long as you upgrade the control plane nodes one by one. If the new version misbehaves on a node, `talosctl rollback` returns that node to the version it ran before.
 

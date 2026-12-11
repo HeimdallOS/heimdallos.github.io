@@ -1,7 +1,7 @@
 ---
 title: Back up etcd and restore it after losing every control plane node
 description: Take an etcd snapshot with talosctl, and bring a cluster back from that snapshot after the etcd data on all control plane nodes is gone.
-weight: 40
+weight: 120
 ---
 etcd holds the whole state of Kubernetes: every object, secret and lease. As long as a majority of the etcd members are alive, the cluster survives the loss of a node, and [Replace a failed control plane node](/docs/how-to/replace-control-plane-node/) shows how to replace one. If a majority is lost, for example because the disks of all control plane nodes fail or someone wipes them, the cluster stops. The only way back is a snapshot of etcd taken earlier, so take snapshots regularly and keep them away from the cluster.
 

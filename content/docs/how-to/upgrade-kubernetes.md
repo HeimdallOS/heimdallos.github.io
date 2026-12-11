@@ -1,7 +1,7 @@
 ---
 title: Upgrade Kubernetes
 description: Move a HeimdallOS cluster to a newer Kubernetes version with talosctl upgrade-k8s, after checking the plan with a dry run.
-weight: 31
+weight: 110
 ---
 Upgrade Kubernetes when a patch release fixes a bug or a vulnerability, or when you need a newer minor version. On HeimdallOS, Kubernetes is not a package on the node. Its components run from container images named in the machine configuration, so an upgrade changes those names on every node and waits until each component restarts with the new image. `talosctl upgrade-k8s` does this for the whole cluster in a safe order: the API servers first, one node at a time, then the controller managers, the schedulers, kube-proxy, the kubelets, and finally the manifests that the cluster was bootstrapped with.
 

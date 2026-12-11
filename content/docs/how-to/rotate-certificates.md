@@ -1,7 +1,7 @@
 ---
 title: Rotate certificates and the cluster CA
 description: Issue a new talosconfig, give someone read-only access, and replace the certificate authorities of the HeimdallOS API and the Kubernetes API without downtime.
-weight: 50
+weight: 140
 ---
 A HeimdallOS cluster has two certificate authorities that you work with directly. The HeimdallOS API CA signs the certificates of `apid` on every node and the client certificate in your `talosconfig`. The Kubernetes CA signs the certificates of the Kubernetes components and the client certificate in your kubeconfig. This page shows how to issue a new client certificate, which you do when the old one is about to expire or when you give access to another person, and how to replace both CAs, which you do when a CA key or an admin `talosconfig` may have leaked.
 

@@ -1,7 +1,7 @@
 ---
 title: Troubleshoot a node or a cluster
 description: Find out why a HeimdallOS node or cluster misbehaves with the health check, service status and logs, the kernel log and events, and collect a support bundle for a bug report.
-weight: 70
+weight: 160
 ---
 A HeimdallOS node has no shell and no SSH, so you cannot log in and look around. Everything you would look at on another Linux machine is available through the API instead: the state and logs of every service, the kernel log, the event stream of the node, its configuration and the resources that describe its network and disks. This page shows the commands we use first, on three failures that we caused on purpose: a kubelet that does not start, a control plane node that stops answering, and a network whose DNS server goes down. At the end it shows how to collect everything into a support bundle for a bug report.
 

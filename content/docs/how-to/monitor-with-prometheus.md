@@ -1,7 +1,7 @@
 ---
 title: Monitor a cluster with Prometheus
 description: Install kube-prometheus-stack with Helm and make the node, etcd and Kubernetes control plane metrics of HeimdallOS reachable for it.
-weight: 80
+weight: 170
 ---
 kube-prometheus-stack is the common way to monitor a Kubernetes cluster: one Helm chart installs Prometheus, Grafana with ready dashboards, node-exporter on every node and kube-state-metrics. It works on HeimdallOS, but by default four of its targets cannot be scraped. etcd, kube-controller-manager, kube-scheduler and kube-proxy serve their metrics only on the loopback address of the node, which a pod cannot reach. This page shows how to open them in the machine configuration, how to install the chart, and how to check that every target is scraped.
 
