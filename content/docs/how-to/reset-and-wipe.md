@@ -60,7 +60,7 @@ To reset control plane nodes one after another, reset one, let the cluster settl
 
 ## Confirm a reset
 
-Without `--dry-run` and `--yes`, `talosctl` asks you to type the name of the node. For several nodes at once it asks for the text `reset N nodes`, with N the number of nodes. Anything else cancels the command. Here we typed the wrong word first:
+Without `--dry-run` and `--yes`, `talosctl` asks you to type the name of the node. For several nodes at once it asks for the text `reset N nodes`, with N the number of nodes, and any other answer cancels the command. Here we typed the wrong word first:
 
 ```console
 $ talosctl -n 10.5.0.5 reset --reboot

@@ -27,7 +27,7 @@ $ kubectl create configmap drill-after --from-literal=written=after-the-snapshot
 configmap/drill-after created
 ```
 
-`talosctl etcd snapshot` asks one control plane node to stream a consistent copy of its etcd database to your machine. Any healthy member works. The command prints a hash and the revision, which help you match a file to the time it was taken.
+`talosctl etcd snapshot` asks one control plane node to stream a consistent copy of its etcd database to your machine, and any healthy member can do it. The command prints a hash and the revision, which help you match a file to the time it was taken.
 
 The snapshot contains every object of the cluster, Secrets included, so store it as carefully as the machine configuration. Run the command on a schedule, for example from a CronJob or a timer on a machine outside the cluster, and keep several copies.
 
@@ -83,7 +83,7 @@ NODE       MEMBER             DB SIZE   IN USE           LEADER             RAFT
 
 All three members are back with new member IDs, and their database holds the 14 MB of the snapshot.
 
-Bootstrap only one node. Running `bootstrap` on a second node would start a second, separate etcd cluster.
+Bootstrap only one node, because running `bootstrap` on a second node would start a second, separate etcd cluster.
 
 ## Check the result
 
