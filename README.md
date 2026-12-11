@@ -31,6 +31,10 @@ A tutorial or how-to guide is written from a real run. Commands and output on th
 
 Text follows the [English style guide](https://github.com/tym83/agent-proof/blob/main/style/english.md).
 
+## Moving or removing a page
+
+A published address must keep working. When you move or delete a page, add its old path to [`redirects.yaml`](redirects.yaml) with the new path or a URL that explains the removal. The build writes a redirect page at the old path, and the link check in CI compares the new build with the `sitemap.xml` of the published site: if a published URL is neither a page nor a redirect, the check fails.
+
 ## Updating the reference
 
 The reference pages are generated in `HeimdallOS/heimdall` by `make docs`. To bring them up to date, run the import against a clone of that repository:
@@ -39,7 +43,7 @@ The reference pages are generated in `HeimdallOS/heimdall` by `make docs`. To br
 .venv/bin/python scripts/import-reference.py --heimdall ../heimdall --ref origin/main
 ```
 
-Do not edit the imported pages by hand; change the code in `heimdall` instead.
+Do not edit the imported pages by hand; change the code in `heimdall` instead. The import deletes the pages of documents that were removed upstream, so add their old paths to `redirects.yaml` in the same pull request.
 
 ## License
 

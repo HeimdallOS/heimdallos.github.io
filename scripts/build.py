@@ -20,15 +20,18 @@ import shutil
 import sys
 
 import markdown
+import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 REPORTS = ROOT / "reports"
 SITE_REPO = "https://github.com/HeimdallOS/heimdallos.github.io"
+SITE_URL = "https://heimdallos.github.io"
 
 # Files and directories that are sources or tooling, not part of the website.
 NOT_PUBLISHED = {".git", ".github", "_site", "content", "scripts", "reports",
-                 "README.md", "requirements.txt", ".gitignore", "node_modules"}
+                 "README.md", "requirements.txt", ".gitignore", "node_modules",
+                 "redirects.yaml"}
 
 NAV = [
     ("Docs", "/docs/"),
@@ -368,6 +371,71 @@ def build_reports(out):
     return len(reports)
 
 
+# ---------------------------------------------------------------- redirects and sitemap
+
+def absolute(url):
+    return SITE_URL + url if url.startswith("/") else url
+
+
+def redirect_page(target):
+    href = html.escape(target)
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>This page has moved | HeimdallOS</title>
+  <link rel="canonical" href="{html.escape(absolute(target))}">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0; url={href}">
+</head>
+<body>
+  <p>This page has moved to <a href="{href}">{href}</a>.</p>
+</body>
+</html>
+"""
+
+
+def build_redirects(out):
+    """Write a redirect page at every old path listed in redirects.yaml."""
+    path = ROOT / "redirects.yaml"
+    entries = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    for old, new in entries.items():
+        if not (old.startswith("/") and old.endswith("/")):
+            sys.exit(f"redirects.yaml: {old!r} must be a site path that starts and ends with '/'")
+        if not isinstance(new, str) or not (new.startswith("/") or new.startswith("https://")):
+            sys.exit(f"redirects.yaml: the target of {old} must be a site path or an https:// URL")
+        target = out / old.strip("/") / "index.html"
+        if target.exists():
+            sys.exit(f"redirects.yaml: {old} is still a page of the site; remove the page or the redirect")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(redirect_page(new), encoding="utf-8")
+    return len(entries)
+
+
+NOINDEX = re.compile(r'<meta name="robots" content="[^"]*noindex')
+
+
+def build_sitemap(out):
+    """List every indexable page in sitemap.xml and point robots.txt at it.
+
+    Redirect pages and pages marked noindex stay out of the sitemap.
+    """
+    urls = []
+    for f in sorted(out.rglob("index.html")):
+        if NOINDEX.search(f.read_text(encoding="utf-8")):
+            continue
+        rel = f.parent.relative_to(out).as_posix()
+        urls.append(SITE_URL + ("/" if rel == "." else f"/{rel}/"))
+    body = "".join(f"  <url><loc>{html.escape(u)}</loc></url>\n" for u in urls)
+    (out / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "</urlset>\n",
+        encoding="utf-8")
+    (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n",
+                                    encoding="utf-8")
+    return len(urls)
+
+
 # ---------------------------------------------------------------- main
 
 def main():
@@ -388,7 +456,10 @@ def main():
     (out / ".nojekyll").write_text("")
     pages = build_docs(out)
     reports = build_reports(out)
-    print(f"built {pages} documentation pages and {reports} test reports into {out}")
+    redirects = build_redirects(out)
+    indexed = build_sitemap(out)
+    print(f"built {pages} documentation pages, {reports} test reports and {redirects} redirects "
+          f"into {out}; {indexed} pages in the sitemap")
 
 
 if __name__ == "__main__":

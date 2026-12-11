@@ -1,7 +1,7 @@
 ---
 title: KubeAuthenticationWebhookConfig
 description: "KubeAuthenticationWebhookConfig configures kube-apiserver webhook token authentication. Bearer tokens which are not recognized by other authenticators are sent to the webhook (a `TokenReview` request) to be authenticated, e.g. for [aws-iam-authenticator](https://github.com/kubernetes-sigs/aws-iam-authenticator). Talos writes the kubeconfig to a file inside the kube-apiserver static pod and sets the `--authentication-token-webhook-*` flags of kube-apiserver accordingly, so these flags are not allowed in `KubeAPIServerConfig` `extraArgs`. See [webhook token authentication](https://kubernetes.io/docs/reference/access-authn-authz/authentication/#webhook-token-authentication)."
-generated_from: https://github.com/HeimdallOS/heimdall/blob/88d5286fce79057e164cd6cbed3a0cd65882a660/website/content/v1.15/reference/configuration/kubernetes/kubeauthenticationwebhookconfig.md
+generated_from: https://github.com/HeimdallOS/heimdall/blob/f3c63eb18a9c2b9c1db808cf3aaca1d932eb8113/website/content/v1.15/reference/configuration/kubernetes/kubeauthenticationwebhookconfig.md
 ---
 <!-- Generated from HeimdallOS/heimdall by scripts/import-reference.py. Licensed under MPL-2.0. Do not edit by hand. -->
 
