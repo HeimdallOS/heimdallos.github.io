@@ -25,7 +25,9 @@ python3 -m http.server -d _site 8000
 
 ## Writing documentation
 
-A page is a Markdown file with front matter (`title`, `description`, and an optional `weight` that orders it in the menu). A directory with an `_index.md` file becomes a section, and its page lists the pages inside it. The documentation follows the [Diátaxis](https://diataxis.fr/) structure: tutorials, how-to guides, reference and explanation.
+A page is a Markdown file with front matter: `title` and `description` are required, and an optional `weight` orders it in the menu. Files are stored by kind, following [Diátaxis](https://diataxis.fr/): `tutorials/`, `how-to/`, `reference/` and `explanation/`. Readers navigate by task instead, through ten sections (Getting started, Install, Configure, Operate, Security, Migrate, Integrations, Reference, Explanation, Project). A section is a directory whose `_index.md` has `kind: section`; its page lists the pages that belong to it.
+
+A page belongs to the section of its directory when that directory is a section, to the section named by `section:` in its front matter, or to the section that lists it in [`content/docs/_plan.yaml`](content/docs/_plan.yaml). The plan lists every page the documentation should have, with the file where it lives or should be written. The build turns it into [/docs/project/docs-coverage/](https://heimdallos.github.io/docs/project/docs-coverage/), which shows which planned pages exist, which are being written and which are missing. When you start a planned page, set `status: draft` in its front matter until it is finished; when you add a page that the plan does not name, add it to the plan.
 
 A tutorial or how-to guide is written from a real run. Commands and output on the page are copied from a terminal session on a real machine, and the page carries the recording of that session; output is never reconstructed from the code. Do not copy or paraphrase the Talos documentation, which has no license that allows it.
 

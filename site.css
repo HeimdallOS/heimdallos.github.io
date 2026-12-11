@@ -50,3 +50,8 @@ footer.wide { max-width: 72rem; }
   .side { position: static; max-height: none; border-bottom: 1px solid var(--line); padding-bottom: 1rem; }
 }
 .top.wide { max-width: 72rem; }
+.kind { color: var(--accent); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; margin: 0.6rem 0 0; }
+.doc .anchor { visibility: hidden; margin-left: 0.4rem; color: var(--muted); text-decoration: none; font-weight: 400; }
+.doc h2:hover .anchor, .doc h3:hover .anchor, .doc h4:hover .anchor, .doc .anchor:focus { visibility: visible; }
+.s-exists { background: #1F4D2E; color: #B8F0C8; }
+.s-missing { background: #5C1D24; color: #FFC2C8; }
