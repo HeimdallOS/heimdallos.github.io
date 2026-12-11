@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright The HeimdallOS Authors.
+#
+# The versions of the documentation that scripts/build.py publishes. The
+# current version is published under /docs/ and also under /docs/<name>/; every
+# other version only under /docs/<name>/, and `next` (the main branch) under
+# /docs/next/. Versioned copies point search engines to the page under /docs/
+# with a canonical link, and the sitemap lists /docs/ only. `next` and versions
+# past their end_of_support date are marked noindex and carry a banner that
+# links to the same page in the current version.
+#
+# A version reads its pages from `source`:
+#   path: content/docs                           this repository's working tree
+#   repo, ref, path                              a branch or tag of another repository,
+#                                                for example HeimdallOS/heimdall
+#
+# Keys of a version:
+#   name             v1.N or next
+#   release          the latest release of the line; pages verified on an
+#                    older release make the build print a warning
+#   end_of_support   YYYY-MM-DD, empty while the line is supported
+
+current: v1.15
+
+versions:
+  - name: v1.15
+    release: v1.15.0-heimdall.1
+    end_of_support:
+    source:
+      path: content/docs
+
+  # When the documentation moves next to the code, each release branch of
+  # HeimdallOS/heimdall carries its own copy:
+  #
+  # - name: v1.16
+  #   release: v1.16.0
+  #   source:
+  #     repo: https://github.com/HeimdallOS/heimdall.git
+  #     ref: release-1.16
+  #     path: website/content/docs
+  #
+  # - name: next
+  #   source:
+  #     repo: https://github.com/HeimdallOS/heimdall.git
+  #     ref: main
+  #     path: website/content/docs

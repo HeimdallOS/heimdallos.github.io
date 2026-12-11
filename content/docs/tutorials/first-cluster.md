@@ -2,6 +2,7 @@
 title: Create your first cluster
 description: Start a Kubernetes cluster of two QEMU virtual machines running HeimdallOS on one Linux host, with talosctl from the Talos releases.
 weight: 10
+verified: v1.15.0-dev.8, 2026-12-11
 ---
 In this tutorial you start a small Kubernetes cluster on one Linux machine: one control plane node and one worker, each running HeimdallOS in its own QEMU virtual machine. `talosctl` creates the virtual machines, boots them from the HeimdallOS boot images, generates their configuration, bootstraps etcd and waits until Kubernetes is ready. On our test machine this took four and a half minutes, and downloading the files took one more.
 

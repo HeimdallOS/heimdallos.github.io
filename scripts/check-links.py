@@ -101,6 +101,9 @@ def main():
         c.feed(f.read_text(encoding="utf-8"))
         pages[f.resolve()] = c
 
+    if not pages:
+        sys.exit(f"{site}: no HTML pages to check")
+
     broken, external = [], {}
     for page, c in pages.items():
         for raw in c.links:
