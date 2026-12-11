@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "2026-12-11-main-first-cluster",
+  "title": "First cluster tutorial run",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "8286834d46a71d3556894331a96d106c068c6aba",
+  "date": "2026-12-11T06:03:44Z",
+  "runs": [],
+  "notes": "talosctl built from main at 8286834 created a cluster in QEMU on an Ubuntu 26.04 virtual machine. The nodes ran the Talos Linux v1.14.8 boot images, because HeimdallOS has no release yet.",
+  "suites": [],
+  "scenarios": [
+    {
+      "name": "Create a cluster of 1 control plane and 1 worker in QEMU",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/tutorials/first-cluster/cluster.cast",
+      "link": "https://heimdallos.github.io/docs/tutorials/first-cluster/",
+      "notes": "Both nodes Ready, all kube-system pods Running, cluster destroyed cleanly."
+    }
+  ],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

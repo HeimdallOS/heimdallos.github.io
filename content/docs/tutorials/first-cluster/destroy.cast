@@ -1,0 +1,10 @@
+{"version": 2, "width": 110, "height": 32, "timestamp": 1796968235, "idle_time_limit": 3.0, "env": {"SHELL": "/bin/bash", "TERM": null}}
+[0.015859, "o", "\u001b[1;33m$\u001b[0m sudo --preserve-env=HOME talosctl cluster destroy --name first\r\n"]
+[0.114457, "o", "stopping VMs\r\nstopping VM first-worker-1\r\nstopping VM first-controlplane-1\r\n"]
+[0.717488, "o", "removing dhcpd\r\n"]
+[0.81902, "o", "removing image cache\r\nremoving virtiofsd\r\nremoving dnsd\r\n"]
+[0.819802, "o", "removing load balancer\r\n"]
+[0.820345, "o", "removing kms\r\nremoving bgp\r\nremoving NFS server\r\nremoving lldp"]
+[0.820388, "o", "\r\nremoving network\r\n"]
+[0.853802, "o", "removing siderolink agent\r\nremoving state directory\r\nremoving json logs\r\n"]
+[0.989773, "o", "\r\n"]

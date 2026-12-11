@@ -272,7 +272,12 @@ def summary(report):
     for s in report["suites"]:
         counts[s["status"]] = counts.get(s["status"], 0) + 1
     order = ["passed", "failed", "cancelled", "in-progress", "skipped", "not-run"]
-    return " ".join(f'{badge(k)}&nbsp;{counts[k]}' for k in order if k in counts)
+    parts = [f'{badge(k)}&nbsp;{counts[k]}' for k in order if k in counts]
+    verdicts = {}
+    for s in report["scenarios"]:
+        verdicts[s["verdict"]] = verdicts.get(s["verdict"], 0) + 1
+    parts += [f'scenarios {badge(k)}&nbsp;{n}' for k, n in sorted(verdicts.items())]
+    return " ".join(parts)
 
 
 def commit_link(repo, sha):
@@ -297,6 +302,8 @@ def build_report_page(report):
     suites = ('<div class="table-wrap"><table><thead><tr><th>Suite</th><th>Status</th><th>Passed</th>'
               '<th>Failed</th><th>Skipped</th><th>Counted in</th><th>Run</th></tr></thead><tbody>'
               + "".join(rows) + "</tbody></table></div>")
+    if not rows:
+        suites = "<p>No test suites ran for this report.</p>"
     if report["scenarios"]:
         srows = "".join(
             f'<tr><td>{html.escape(s["name"])}'
@@ -340,7 +347,7 @@ def build_reports(out):
             f'<td>{summary(r)}</td></tr>' for r in runs)
         sections.append(f'<h2 id="v-{html.escape(version)}">{html.escape(version)}</h2>'
                         '<div class="table-wrap"><table><thead><tr><th>Date</th><th>Report</th>'
-                        '<th>Commit</th><th>Suites</th></tr></thead><tbody>' + rows + "</tbody></table></div>")
+                        '<th>Commit</th><th>Results</th></tr></thead><tbody>' + rows + "</tbody></table></div>")
     intro = ("<p>Every report on this page comes from a real run of the HeimdallOS test pipelines. "
              "A suite that did not run is listed as not run, and a number that the pipeline did not "
              "produce is shown as a dash. Reports are grouped by version, newest first, and each one "
