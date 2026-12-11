@@ -32,16 +32,16 @@ Nodes of a cluster use a discovery service to find each other, to show the clust
 HeimdallOS has its own server for the same protocol, [HeimdallOS/discovery-service](https://github.com/HeimdallOS/discovery-service), under Apache-2.0. You can run it today and point the nodes of a Talos or HeimdallOS cluster at it with the [`DiscoveryServiceConfig`](/docs/reference/configuration/cluster/discoveryserviceconfig/) document.
 
 !!! note "In progress"
-    Running the discovery service inside the cluster by default, on the control plane nodes and with a certificate from the cluster CA, so that a new cluster needs no outside server at all, is tracked in [issue #19](https://github.com/HeimdallOS/heimdall/issues/19).
+    [Pull request #28](https://github.com/HeimdallOS/heimdall/pull/28) removes `discovery.talos.dev` as the default endpoint, so that a new cluster contacts no outside service unless you configure one. Running the discovery service inside the cluster by default, on the control plane nodes and with a certificate from the cluster CA, so that a new cluster finds its members without any outside server, is tracked in [issue #19](https://github.com/HeimdallOS/heimdall/issues/19).
 
 ## A reset that asks before it wipes
 
 `talosctl reset` wipes a node as soon as you press Enter. It does not show what it is about to destroy and does not ask for confirmation, so a typo such as `reset` instead of `reboot` costs you the node. It also does not warn you when a reset of control plane nodes would leave etcd without quorum, for example when you reset two of three control plane nodes at once. The `talosctl wipe` commands behave the same way.
 
-In HeimdallOS, `talosctl reset` and `talosctl wipe` are being changed to read the target nodes first, print what will be wiped and what happens to etcd, and ask you to type the node name. A reset that would break etcd quorum is refused unless you pass an explicit override flag, scripts have to pass `--yes`, and `--dry-run` prints the plan without changing anything. The node API stays the same, so other clients keep working.
+In HeimdallOS, `talosctl reset` and `talosctl wipe` read the target nodes first, print what will be wiped and what happens to etcd, and ask you to type the node name. A reset that would break etcd quorum is refused unless you pass an explicit override flag, scripts have to pass `--yes`, and `--dry-run` prints the plan without changing anything. The node API stays the same, so other clients keep working.
 
-!!! note "In progress"
-    This change is tracked in [issue #17](https://github.com/HeimdallOS/heimdall/issues/17).
+!!! note "Merged, not released yet"
+    The change was merged into the main branch in [pull request #26](https://github.com/HeimdallOS/heimdall/pull/26) and ships with the first release. The problem it solves is described in [issue #17](https://github.com/HeimdallOS/heimdall/issues/17).
 
 ## Reboots that cannot hang
 
@@ -50,7 +50,7 @@ Before a node reboots, shuts down or upgrades, it stops its pods and services an
 HeimdallOS is adding a deadline to the whole shutdown sequence, ten minutes by default and configurable in the machine configuration. Draining the node and leaving etcd get their own shorter limits, a pod volume that does not unmount is forced and then detached, and every skipped step is logged. `talosctl reboot --wait` and `talosctl events` will show which step the node is waiting for.
 
 !!! note "In progress"
-    This change is tracked in [issue #21](https://github.com/HeimdallOS/heimdall/issues/21).
+    The change is in review in [pull request #31](https://github.com/HeimdallOS/heimdall/pull/31), which adds a `ShutdownConfig` document for the deadline. The problem is described in [issue #21](https://github.com/HeimdallOS/heimdall/issues/21).
 
 ## kubectl instead of talosctl
 

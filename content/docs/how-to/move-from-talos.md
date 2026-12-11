@@ -66,7 +66,9 @@ Running discovery inside the cluster by default, without a separate server, is t
 Moving back is the same operation in the other direction: upgrade the nodes one by one to the Talos installer image of the version you came from.
 
 ```bash
-talosctl --nodes <ip> upgrade --image ghcr.io/siderolabs/installer:<version>
+talosctl --nodes <ip> upgrade --image factory.talos.dev/metal-installer/<schematic ID>:<version>
 ```
+
+Talos v1.14 installer images come from the Image Factory. Use the same schematic ID and version that your nodes ran before the move.
 
 If you switched discovery to your own server, you can keep it, because Talos nodes use the same protocol, or point the nodes back at `discovery.talos.dev`.
