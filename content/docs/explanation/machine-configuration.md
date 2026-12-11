@@ -1,7 +1,7 @@
 ---
 title: "Machine configuration: documents, patches and how changes apply"
 description: How a node's configuration is built from documents, how patches merge into it, and what happens on the node when you apply a change in each mode.
-weight: 20
+weight: 10
 ---
 A HeimdallOS node has no shell and no package manager, so everything you would normally set by editing files under `/etc` lives in one place: the machine configuration. This page explains what that file is made of, how `talosctl` changes it, and what the node does with a change. The how-to guides in the [configuration section](/docs/how-to/) show the same mechanics on concrete tasks; this page is the background that makes their commands predictable.
 
