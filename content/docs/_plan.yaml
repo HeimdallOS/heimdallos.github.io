@@ -1,0 +1,212 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright The HeimdallOS Authors.
+#
+# The documentation plan: every page the documentation should have, by
+# section. scripts/build.py uses it twice. It places a page in its section
+# when the page's front matter does not name one, and it builds
+# /docs/project/docs-coverage/, which shows for every entry whether the page
+# exists, is being written or is missing.
+#
+# An entry has a title and either the path of its Markdown file under
+# content/docs (where the page lives or should be written) or the url of a
+# page outside the documentation. Optional keys:
+#   in_progress: the branch or pull request that writes the page
+#   query: a search query the page should answer
+# A page whose front matter says `status: draft` counts as in progress.
+
+sections:
+  getting-started:
+    - title: What is HeimdallOS
+      path: getting-started/what-is-heimdallos.md
+      query: immutable kubernetes os
+    - title: Create your first cluster in QEMU
+      path: tutorials/first-cluster.md
+    - title: First cluster in Docker
+      path: tutorials/first-cluster-docker.md
+    - title: First cluster on bare metal
+      path: tutorials/first-cluster-bare-metal.md
+    - title: First cluster on cloud instances
+      path: tutorials/first-cluster-cloud.md
+
+  install:
+    - title: How a node boots and installs
+      path: explanation/node-boot-and-install.md
+      in_progress: docs/installation
+    - title: Install from an ISO image or a USB stick
+      path: how-to/install-from-iso.md
+    - title: Boot over the network with PXE and iPXE
+      path: how-to/network-boot.md
+    - title: Install on Proxmox
+      path: how-to/install-on-proxmox.md
+    - title: Install on VMware
+      path: how-to/install-on-vmware.md
+    - title: Install on KVM and libvirt
+      path: how-to/install-on-libvirt.md
+    - title: Install on Hetzner
+      path: how-to/install-on-hetzner.md
+    - title: Install on AWS, Google Cloud and Azure
+      path: how-to/install-in-clouds.md
+      in_progress: docs/installation
+    - title: Install on Raspberry Pi and other boards
+      path: how-to/install-on-raspberry-pi.md
+    - title: Install without internet access, from a local registry
+      path: how-to/install-air-gapped.md
+      query: talos image factory offline
+    - title: Build your own boot images
+      path: how-to/build-custom-images.md
+      query: talos image factory offline
+
+  configure:
+    - title: The machine configuration
+      path: explanation/machine-configuration.md
+      in_progress: docs/configuration
+    - title: Patch and apply the configuration
+      path: how-to/patch-and-apply.md
+      in_progress: docs/configuration
+    - title: Configure the network (bonds, VLANs, virtual IPs)
+      path: how-to/networking.md
+      in_progress: docs/configuration
+    - title: Announce routes with BGP
+      path: how-to/bgp.md
+    - title: Connect nodes with WireGuard
+      path: how-to/wireguard.md
+    - title: Enable KubeSpan
+      path: how-to/kubespan.md
+      in_progress: docs/configuration
+    - title: Run the discovery service inside the cluster
+      path: how-to/in-cluster-discovery.md
+      in_progress: docs/in-cluster-discovery
+      query: talos discovery service self-hosted
+    - title: Disks and volumes
+      path: how-to/disks-and-volumes.md
+    - title: RAID and LVM
+      path: how-to/raid-and-lvm.md
+    - title: Container registries and mirrors
+      path: how-to/registries.md
+      in_progress: docs/configuration
+    - title: Time synchronization
+      path: how-to/time-sync.md
+    - title: Rotate certificates
+      path: how-to/rotate-certificates.md
+      in_progress: docs/day-2-operations
+    - title: System extensions
+      path: how-to/system-extensions.md
+      in_progress: docs/configuration
+    - title: Kernel arguments and kubelet settings
+      path: how-to/kernel-and-kubelet.md
+      in_progress: docs/configuration
+
+  operate:
+    - title: Upgrades and rollback
+      path: explanation/upgrades-and-rollback.md
+      in_progress: docs/day-2-operations
+    - title: Upgrade HeimdallOS
+      path: how-to/upgrade-heimdallos.md
+      in_progress: docs/day-2-operations
+    - title: Upgrade Kubernetes
+      path: how-to/upgrade-kubernetes.md
+      in_progress: docs/day-2-operations
+    - title: Back up and restore etcd
+      path: how-to/back-up-and-restore-etcd.md
+      in_progress: docs/day-2-operations
+    - title: Add and remove nodes
+      path: how-to/add-and-remove-nodes.md
+    - title: Reset and wipe a node
+      path: how-to/reset-a-node.md
+    - title: Recover from a loss of etcd quorum
+      path: how-to/recover-etcd-quorum.md
+    - title: Diagnose the network from a node
+      path: how-to/network-diagnostics.md
+      in_progress: docs/network-diagnostics
+    - title: Manage nodes with kubectl
+      path: how-to/manage-nodes-with-kubectl.md
+      in_progress: docs/kubectl-nodes
+    - title: Logs and monitoring
+      path: how-to/logs-and-monitoring.md
+    - title: Troubleshooting
+      path: how-to/troubleshooting.md
+
+  security:
+    - title: Harden the nodes
+      path: how-to/harden-nodes.md
+    - title: Secure Boot
+      path: how-to/secure-boot.md
+    - title: Encrypt disks with a TPM
+      path: how-to/disk-encryption.md
+    - title: Restrict access to the node API
+      path: how-to/node-api-rbac.md
+    - title: CIS benchmark
+      path: reference/cis-benchmark.md
+    - title: Verify signatures, SBOMs and VEX documents
+      path: how-to/verify-release-artifacts.md
+    - title: Vulnerability policy
+      url: https://github.com/HeimdallOS/heimdall/blob/main/SECURITY.md
+
+  migrate:
+    - title: Move a cluster from Talos to HeimdallOS and back
+      path: how-to/move-from-talos.md
+      query: migrate from talos
+    - title: Move a kubeadm cluster to HeimdallOS
+      path: how-to/move-from-kubeadm.md
+    - title: Move a k3s cluster to HeimdallOS
+      path: how-to/move-from-k3s.md
+
+  integrations:
+    - title: Cozystack
+      path: how-to/cozystack.md
+    - title: Cluster API
+      path: how-to/cluster-api.md
+    - title: Cilium
+      path: how-to/cilium.md
+    - title: Rook and Ceph
+      path: how-to/rook-ceph.md
+    - title: LINSTOR
+      path: how-to/linstor.md
+    - title: GPUs
+      path: how-to/gpus.md
+
+  reference:
+    - title: Machine configuration
+      path: reference/configuration/_index.md
+    - title: gRPC API
+      path: reference/api.md
+    - title: talosctl CLI
+      path: reference/cli.md
+    - title: Node resources in kubectl
+      path: reference/kubectl-resources.md
+    - title: Support matrix
+      path: reference/support-matrix.md
+    - title: Releases and end of support
+      path: reference/releases.md
+    - title: Release notes
+      path: reference/release-notes.md
+
+  explanation:
+    - title: Architecture
+      path: explanation/architecture.md
+    - title: An immutable system
+      path: explanation/immutable-system.md
+      query: immutable kubernetes os
+    - title: Discovery and KubeSpan
+      path: explanation/discovery-and-kubespan.md
+    - title: How we test HeimdallOS
+      path: explanation/how-we-test.md
+    - title: Why HeimdallOS, and how it differs from Talos
+      path: explanation/why-heimdallos.md
+      query: talos alternative
+
+  project:
+    - title: Roadmap
+      url: https://github.com/HeimdallOS/heimdall/blob/main/ROADMAP.md
+    - title: Releases and support
+      url: https://github.com/HeimdallOS/heimdall/blob/main/RELEASE.md
+    - title: Security reports
+      url: https://github.com/HeimdallOS/heimdall/blob/main/SECURITY.md
+    - title: How to contribute
+      url: https://github.com/HeimdallOS/heimdall/blob/main/CONTRIBUTING.md
+    - title: Community meetings
+      url: /meeting/
+    - title: Governance
+      url: https://github.com/HeimdallOS/heimdall/blob/main/GOVERNANCE.md
+    - title: Test reports
+      url: /reports/

@@ -82,28 +82,105 @@ def page(title, description, body, active="", extra_head=""):
 
 
 # ---------------------------------------------------------------- docs
+#
+# The documentation is stored by kind, following Diátaxis: tutorials/,
+# how-to/, reference/ and explanation/. Readers navigate it by task instead,
+# through ten sections (Getting started, Install, Configure and so on). A
+# section is a directory with an _index.md whose front matter says
+# `kind: section`. A page belongs to the section of its directory when that
+# directory is a section, to the section named by `section:` in its front
+# matter, or to the section that lists it in content/docs/_plan.yaml.
+
+KIND_FOLDERS = {"tutorials": "Tutorial", "how-to": "How-to guide",
+                "reference": "Reference", "explanation": "Explanation"}
+# Where a page goes when neither its front matter nor the plan names a section.
+DEFAULT_SECTION = {"tutorials": "getting-started", "how-to": "operate",
+                   "reference": "reference", "explanation": "explanation"}
+
 
 class Doc:
-    def __init__(self, src):
+    def __init__(self, src, root, prefix):
         self.src = src
-        rel = src.relative_to(CONTENT)
+        rel = src.relative_to(root)
         parts = list(rel.with_suffix("").parts)
         self.is_index = parts[-1] == "_index"
         if self.is_index:
             parts = parts[:-1]
-        self.parts = parts
-        self.url = "/" + "/".join(parts) + "/"
+        self.parts = parts                      # relative to the docs root
+        self.rel = rel.as_posix()               # path of the source, as the plan names it
+        self.url = prefix + "".join(p + "/" for p in parts)
         text = src.read_text(encoding="utf-8")
         self.meta, self.body = split_front_matter(text, src)
-        self.title = self.meta.get("title", parts[-1])
+        self.title = self.meta.get("title", parts[-1] if parts else "Documentation")
         self.weight = int(self.meta.get("weight", "100"))
         self.description = self.meta.get("description", "")
+        self.is_section = self.is_index and self.meta.get("kind") == "section"
+        self.section = None                     # the section Doc, set by DocSet
+        self.nav_parent = None                  # the Doc above this one in menus and breadcrumbs
 
     @property
-    def parent_url(self):
-        if len(self.parts) <= 1:
-            return None
-        return "/" + "/".join(self.parts[:-1]) + "/"
+    def folder(self):
+        return self.parts[0] if self.parts else ""
+
+    @property
+    def kind_label(self):
+        return KIND_FOLDERS.get(self.folder, "")
+
+
+class DocSet:
+    """All pages of one copy of the documentation, with their navigation."""
+
+    def __init__(self, root, prefix="/docs/"):
+        self.root, self.prefix = root, prefix
+        self.docs = [Doc(p, root, prefix) for p in sorted(root.rglob("*.md"))]
+        self.by_url = {d.url: d for d in self.docs}
+        self.home = self.by_url.get(prefix)
+        self.sections = sorted((d for d in self.docs if d.is_section), key=order)
+        by_name = {d.parts[0]: d for d in self.sections}
+        plan = load_plan(root)
+        planned = {e["path"]: name for name, entries in plan.items() for e in entries if e.get("path")}
+        for d in self.docs:
+            if d.is_section or d is self.home:
+                d.nav_parent = self.home
+                continue
+            name = (d.meta.get("section") or (d.folder if d.folder in by_name else None)
+                    or planned.get(d.rel) or DEFAULT_SECTION.get(d.folder))
+            if name not in by_name:
+                sys.exit(f"{d.src}: section {name!r} does not exist; "
+                         f"use one of {', '.join(sorted(by_name))}")
+            d.section = by_name[name]
+            parent = self.by_url.get(d.url.rsplit("/", 2)[0] + "/")
+            if d.is_index and len(d.parts) == 1:
+                # tutorials/ and how-to/ list their pages by kind; menus skip them.
+                d.nav_parent = self.home
+            elif parent is None or parent is self.home or (parent.is_index and len(parent.parts) == 1):
+                d.nav_parent = d.section
+            else:
+                d.nav_parent = parent
+        self.plan = plan
+
+    def children(self, doc):
+        return sorted((d for d in self.docs if d.nav_parent is doc and d is not doc
+                       and not (doc is self.home and not d.is_section)), key=order)
+
+    def trail(self, doc):
+        chain, d = [], doc.nav_parent
+        while d is not None and d is not doc:
+            chain.append(d)
+            d = d.nav_parent if d.nav_parent is not d else None
+        return list(reversed(chain))
+
+
+def order(d):
+    return (d.weight, d.title.lower())
+
+
+def load_plan(root):
+    path = root / "_plan.yaml"
+    if not path.exists():
+        return {}
+    plan = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    return plan.get("sections", {})
 
 
 def split_front_matter(text, src):
@@ -131,7 +208,8 @@ def render_markdown(text):
     Code blocks written as {{< highlight >}} shortcodes (the generated reference
     uses them, also inside table cells) are swapped for placeholders before
     Markdown runs and restored afterwards, so a multi-line block does not break
-    the table row it sits in.
+    the table row it sits in. Every heading gets an id made from its text, and a
+    link to itself that appears on hover.
     """
     blocks = []
 
@@ -141,7 +219,8 @@ def render_markdown(text):
 
     text = HIGHLIGHT.sub(stash, text)
     md = markdown.Markdown(extensions=["extra", "toc", "admonition", "sane_lists"],
-                           extension_configs={"toc": {"permalink": False}})
+                           extension_configs={"toc": {"permalink": "#", "permalink_class": "anchor",
+                                                      "permalink_title": "Link to this section"}})
     out = md.convert(text)
     for i, (lang, code) in enumerate(blocks):
         pre = f'<pre><code class="language-{lang}">{html.escape(code)}</code></pre>'
@@ -152,36 +231,35 @@ def render_markdown(text):
     return out
 
 
-def sidebar(docs, current):
-    by_url = {d.url: d for d in docs}
-    sections = sorted((d for d in docs if len(d.parts) == 2), key=lambda d: (d.weight, d.title))
+def sidebar(ds, current):
+    trail = set(id(d) for d in ds.trail(current)) | {id(current)}
     items = []
-    for sec in sections:
-        cls = ' class="active"' if sec.url == current.url else ""
-        children = sorted((d for d in docs if d.parent_url == sec.url),
-                          key=lambda d: (d.weight, d.title))
-        sub = "".join(
-            f'<li><a href="{c.url}"{" class=\"active\"" if current.url.startswith(c.url) else ""}>'
-            f'{html.escape(c.title)}</a></li>' for c in children)
+    for sec in ds.sections:
+        cls = ' class="active"' if sec is current else ""
+        sub = ""
+        if id(sec) in trail:
+            sub = "".join(
+                f'<li><a href="{c.url}"{" class=\"active\"" if id(c) in trail else ""}>'
+                f'{html.escape(c.title)}</a></li>' for c in ds.children(sec))
         items.append(f'<li><a href="{sec.url}"{cls}>{html.escape(sec.title)}</a>'
                      + (f"<ul>{sub}</ul>" if sub else "") + "</li>")
-    root = by_url.get("/docs/")
-    head = f'<a class="side-home" href="/docs/">{html.escape(root.title if root else "Docs")}</a>'
-    return f'<aside class="side">{head}<ul>{"".join(items)}</ul></aside>'
+    title = ds.home.title if ds.home else "Documentation"
+    head = f'<a class="side-home" href="{ds.prefix}">{html.escape(title)}</a>'
+    return f'<aside class="side"><nav aria-label="Documentation">{head}<ul>{"".join(items)}</ul></nav></aside>'
 
 
-def breadcrumbs(docs, doc):
-    by_url = {d.url: d for d in docs}
-    trail = []
-    for i in range(1, len(doc.parts)):
-        url = "/" + "/".join(doc.parts[:i]) + "/"
-        if url in by_url:
-            trail.append(f'<a href="{url}">{html.escape(by_url[url].title)}</a>')
-    return '<p class="crumbs">' + " / ".join(trail) + "</p>" if trail else ""
+def breadcrumbs(ds, doc):
+    links = [f'<a href="{d.url}">{html.escape(d.title)}</a>' for d in ds.trail(doc)]
+    return '<p class="crumbs">' + " / ".join(links) + "</p>" if links else ""
 
 
-def child_list(docs, doc):
-    children = sorted((d for d in docs if d.parent_url == doc.url), key=lambda d: (d.weight, d.title))
+def child_list(ds, doc):
+    if doc.is_index and len(doc.parts) == 1 and not doc.is_section:
+        # A folder of one kind (tutorials/, how-to/) lists the pages it holds.
+        children = sorted((d for d in ds.docs if len(d.parts) == 2 and d.parts[0] == doc.parts[0]
+                           and d is not doc), key=order)
+    else:
+        children = ds.children(doc)
     if not children:
         return ""
     rows = "".join(
@@ -202,26 +280,119 @@ def source_note(doc):
     return f'<p class="source"><a href="{SITE_REPO}/edit/main/{rel}">Edit this page on GitHub</a></p>'
 
 
-def build_docs(out):
-    docs = [Doc(p) for p in sorted((CONTENT / "docs").rglob("*.md"))]
-    for doc in docs:
+# ---------------------------------------------------------------- coverage
+
+COVERAGE_URL = "project/docs-coverage/"
+STATUS_TEXT = {"exists": "exists", "in-progress": "in progress", "missing": "missing"}
+
+
+def coverage(ds):
+    """Compare the plan with the pages that exist.
+
+    A planned page exists when its file is there, and is in progress when its
+    front matter says `status: draft` or the plan entry names the branch or pull
+    request that writes it.
+    """
+    by_rel = {d.rel: d for d in ds.docs}
+    rows, seen = [], set()
+    for sec in ds.sections:
+        for e in ds.plan.get(sec.parts[0], []):
+            doc = by_rel.get(e.get("path", ""))
+            if doc is not None:
+                seen.add(doc.rel)
+                status = "in-progress" if doc.meta.get("status") == "draft" else "exists"
+            elif e.get("url"):
+                status = "exists"
+            else:
+                status = "in-progress" if e.get("in_progress") else "missing"
+            rows.append((sec, e, doc, status))
+    unplanned = [d for d in ds.docs if d.rel not in seen and not d.is_index
+                 and not d.meta.get("generated_from")]
+    return rows, unplanned
+
+
+def coverage_page(ds):
+    rows, unplanned = coverage(ds)
+    counts = {s: sum(1 for r in rows if r[3] == s) for s in STATUS_TEXT}
+    parts = [f"<p>This page compares the documentation plan in "
+             f'<a href="{SITE_REPO}/blob/main/content/docs/_plan.yaml">content/docs/_plan.yaml</a> '
+             f"with the pages that exist. Of {len(rows)} planned pages, {counts['exists']} exist, "
+             f"{counts['in-progress']} are being written and {counts['missing']} are missing. "
+             f"The build makes this page from the plan and the front matter of the pages, so it "
+             f"is always current; search engines do not index it.</p>"]
+    for sec in ds.sections:
+        sec_rows = [r for r in rows if r[0] is sec]
+        if not sec_rows:
+            continue
+        trs = []
+        for _, e, doc, status in sec_rows:
+            if doc is not None:
+                title = f'<a href="{doc.url}">{html.escape(doc.title)}</a>'
+            elif e.get("url"):
+                title = f'<a href="{html.escape(e["url"])}">{html.escape(e["title"])}</a>'
+            else:
+                title = html.escape(e["title"])
+            where = html.escape(e.get("path") or e.get("url") or "")
+            notes = []
+            if e.get("in_progress") and doc is None:
+                notes.append(f"being written in {html.escape(e['in_progress'])}")
+            if e.get("query"):
+                notes.append(f"answers the search “{html.escape(e['query'])}”")
+            trs.append(f'<tr><td>{title}</td><td><code>{where}</code></td>'
+                       f'<td><span class="status s-{status}">{STATUS_TEXT[status]}</span></td>'
+                       f'<td>{"; ".join(notes)}</td></tr>')
+        parts.append(f'<h2 id="{sec.parts[0]}">{html.escape(sec.title)}</h2>'
+                     '<div class="table-wrap"><table><thead><tr><th>Page</th><th>File</th>'
+                     '<th>Status</th><th>Notes</th></tr></thead><tbody>' + "".join(trs)
+                     + "</tbody></table></div>")
+    if unplanned:
+        items = "".join(f'<li><a href="{d.url}">{html.escape(d.title)}</a> '
+                        f'<code>{html.escape(d.rel)}</code>, shown under {html.escape(d.section.title)}</li>'
+                        for d in unplanned)
+        parts.append('<h2 id="not-in-the-plan">Pages that are not in the plan</h2>'
+                     "<p>These pages exist but no plan entry names them. Add them to the plan, "
+                     "so that their section is chosen on purpose.</p>"
+                     f"<ul>{items}</ul>")
+    return "".join(parts), counts
+
+
+# ---------------------------------------------------------------- docs output
+
+def build_docs(out, root=CONTENT / "docs", prefix="/docs/"):
+    ds = DocSet(root, prefix)
+    for doc in ds.docs:
         body = render_markdown(doc.body)
         if doc.is_index and doc.meta.get("list_children", "true") != "false":
-            body += child_list(docs, doc)
-        content = (f'<main class="docs">{sidebar(docs, doc)}<article class="doc" id="top">'
-                   f'{breadcrumbs(docs, doc)}<h1>{html.escape(doc.title)}</h1>'
+            body += child_list(ds, doc)
+        kind = f'<p class="kind">{doc.kind_label}</p>' if doc.kind_label and not doc.is_index else ""
+        content = (f'<main class="docs">{sidebar(ds, doc)}<article class="doc" id="top">'
+                   f'{breadcrumbs(ds, doc)}{kind}<h1>{html.escape(doc.title)}</h1>'
                    f'{body}{source_note(doc)}</article></main>')
         target = out / doc.url.strip("/") / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(page(doc.title, doc.description or doc.title, content, active="Docs"),
                           encoding="utf-8")
+    if ds.plan:
+        body, counts = coverage_page(ds)
+        project = next((s for s in ds.sections if s.parts[0] == "project"), None)
+        crumbs = (f'<p class="crumbs"><a href="{ds.prefix}">{html.escape(ds.home.title)}</a> / '
+                  f'<a href="{project.url}">{html.escape(project.title)}</a></p>') if project else ""
+        content = (f'<main class="docs">{sidebar(ds, project or ds.home)}<article class="doc" id="top">'
+                   f'{crumbs}<h1>Documentation coverage</h1>{body}</article></main>')
+        target = out / (prefix + COVERAGE_URL).strip("/") / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(page("Documentation coverage", "Which planned documentation pages exist, "
+                               "which are being written and which are missing.", content, active="Docs",
+                               extra_head='\n  <meta name="robots" content="noindex">'), encoding="utf-8")
+        print(f"documentation plan: {counts['exists']} pages exist, {counts['in-progress']} in progress, "
+              f"{counts['missing']} missing")
     # Recordings, images and other files that live next to the Markdown.
-    for f in (CONTENT / "docs").rglob("*"):
-        if f.is_file() and f.suffix != ".md":
-            target = out / f.relative_to(CONTENT)
+    for f in root.rglob("*"):
+        if f.is_file() and f.suffix != ".md" and not f.name.startswith("_"):
+            target = out / prefix.strip("/") / f.relative_to(root)
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(f, target)
-    return len(docs)
+    return len(ds.docs)
 
 
 # ---------------------------------------------------------------- reports
