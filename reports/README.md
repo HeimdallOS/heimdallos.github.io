@@ -35,6 +35,8 @@ The format is described by [schema.json](schema.json) (JSON Schema). This is ver
 | `suites` | array | One entry per test suite, see below |
 | `scenarios` | array | One entry per scenario test, see below |
 | `coverage` | object | `percent` (number or `null` when not measured) and `link` (URL or `null`) |
+| `kind` | string, optional | `tests` (the default) or `verification` for a model-checking report, see below |
+| `verification` | array, optional | One entry per model-checked configuration, see below |
 
 A suite:
 
@@ -58,3 +60,25 @@ A scenario is a test of a whole user task on a real cluster, such as creating a 
 | `recording` | URL or `null` | The terminal recording (asciinema cast or GIF) of the run |
 | `link` | URL or `null` | Details: the log or the documentation page made from the run |
 | `notes` | string | Conditions of the run, such as the images used |
+
+## Model-checking reports
+
+A report with `kind` set to `verification` comes from the `heimdall-verify` workflow, which runs TLC, the TLA+ model checker, on the specifications under `verification/tla` in a repository, such as HeimdallOS/heimdall and HeimdallOS/discovery-service. Each README next to a specification states its invariants in plain words. The page shows these reports with a model-checking table instead of suites, scenarios and coverage. `suites` still lists one entry per configuration, so tools that read only suites see the result, `scenarios` is empty and `coverage.percent` is `null`.
+
+Some configurations describe the code before a fix, or a known limit, and are expected to violate an invariant. Such a configuration passes when TLC finds the violation, which shows that the model can still find the problem.
+
+A model-checked configuration:
+
+| Field | Type | Meaning |
+|---|---|---|
+| `target` | string | What the specification models, such as `reset-quorum-guard` |
+| `spec`, `config` | string | Paths of the specification and the TLC configuration under `verification/tla` |
+| `description` | string | What the configuration checks, from its first comment |
+| `invariants` | array of strings | The invariants TLC checked |
+| `expect` | string | `hold` when no invariant may be violated, `violation` when one is expected to be |
+| `expectedInvariant` | string or `null` | The invariant expected to be violated |
+| `outcome` | string | `hold`, `violation` or `error` when TLC did not finish |
+| `violated` | string or `null` | The invariant TLC found violated |
+| `trace` | array of strings | The actions of the counterexample, in order |
+| `statesGenerated`, `distinctStates`, `depth` | integer or `null` | The size of the state space TLC explored |
+| `seconds` | number or `null` | How long TLC ran |
