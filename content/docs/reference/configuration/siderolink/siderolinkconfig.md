@@ -1,7 +1,7 @@
 ---
 title: SideroLinkConfig
 description: "SideroLinkConfig is a SideroLink connection machine configuration document."
-generated_from: https://github.com/HeimdallOS/heimdall/blob/88d5286fce79057e164cd6cbed3a0cd65882a660/website/content/v1.15/reference/configuration/siderolink/siderolinkconfig.md
+generated_from: https://github.com/HeimdallOS/heimdall/blob/f3c63eb18a9c2b9c1db808cf3aaca1d932eb8113/website/content/v1.15/reference/configuration/siderolink/siderolinkconfig.md
 ---
 <!-- Generated from HeimdallOS/heimdall by scripts/import-reference.py. Licensed under MPL-2.0. Do not edit by hand. -->
 

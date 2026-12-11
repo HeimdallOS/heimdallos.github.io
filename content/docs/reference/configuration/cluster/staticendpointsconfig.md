@@ -1,7 +1,7 @@
 ---
 title: StaticEndpointsConfig
 description: "StaticEndpointsConfig is a config document to provide a static list of control plane endpoints. Talos discovers control plane endpoints dynamically from the discovery service, the Kubernetes API server endpoints, and the cluster control plane endpoint. The control plane endpoints are used by worker nodes to reach trustd, and by control plane nodes to join etcd. This document provides a static list of control plane node addresses and hostnames which is merged with the dynamically discovered endpoints. It is useful when the discovery service is not available, or in clusters without Kubernetes. The list is not trusted: every connection is authenticated with TLS, and unreachable endpoints are skipped. Endpoints don't include a port, as the port is defined by the service being accessed."
-generated_from: https://github.com/HeimdallOS/heimdall/blob/88d5286fce79057e164cd6cbed3a0cd65882a660/website/content/v1.15/reference/configuration/cluster/staticendpointsconfig.md
+generated_from: https://github.com/HeimdallOS/heimdall/blob/f3c63eb18a9c2b9c1db808cf3aaca1d932eb8113/website/content/v1.15/reference/configuration/cluster/staticendpointsconfig.md
 ---
 <!-- Generated from HeimdallOS/heimdall by scripts/import-reference.py. Licensed under MPL-2.0. Do not edit by hand. -->
 
