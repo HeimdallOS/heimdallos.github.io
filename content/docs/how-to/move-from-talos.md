@@ -2,6 +2,7 @@
 title: Move a cluster from Talos to HeimdallOS
 description: Upgrade a running Talos cluster to HeimdallOS node by node with its workloads running, switch discovery to a service inside the cluster, and move a node back to Talos.
 weight: 10
+verified: v1.15.0-dev.8, 2026-12-11
 ---
 HeimdallOS keeps the Talos API and the machine configuration format, so moving a cluster to it is an operating system upgrade, not a reinstallation. You upgrade one node at a time with `talosctl upgrade` and the HeimdallOS installer image, and each node keeps its machine configuration, its etcd data and the volumes of its pods.
 
