@@ -1,0 +1,220 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+# Copyright The HeimdallOS Authors.
+"""Turn GitHub Actions runs into a test report for the website.
+
+Each job of each given run becomes a suite in the report. The script reads the
+job log to count results where it knows the format (go test packages,
+govulncheck and osv-scanner findings); otherwise the counts stay empty.
+Suites that the release pipeline is expected to run but that no job ran are
+added as "not-run", so the report shows what was not checked.
+
+    scripts/import-run.py --version main --run 48675045984 --run 48663731966
+    scripts/import-run.py --version v1.14.0 --run "$GITHUB_RUN_ID" \\
+        --scenario "First cluster in QEMU|pass|https://.../first-cluster.cast"
+
+The token comes from GH_TOKEN or GITHUB_TOKEN, or from `gh auth token`.
+The report format is described in reports/README.md.
+"""
+
+import argparse
+import datetime
+import json
+import os
+import pathlib
+import re
+import subprocess
+import sys
+import urllib.error
+import urllib.request
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+API = "https://api.github.com"
+SCHEMA_VERSION = 1
+
+# Suites that a release is checked with. A suite here that no job ran is listed
+# as not run. Keys are matched against "<workflow> / <job>" in lower case.
+EXPECTED = [
+    ("unit tests", "build-and-test / build"),
+    ("QEMU cluster tests", "e2e-qemu"),
+    ("Kubernetes conformance", "conformance"),
+    ("upgrade and rollback", "upgrade"),
+    ("govulncheck", "security / govulncheck"),
+    ("osv-scanner", "security / osv-scanner"),
+    ("CodeQL", "security / codeql"),
+]
+
+STATUS = {"success": "passed", "failure": "failed", "cancelled": "cancelled",
+          "skipped": "skipped", "timed_out": "failed", "neutral": "passed"}
+
+GO_PACKAGE = re.compile(r"(?:^|\s)(ok|FAIL|\?)\s*\t(\S+/\S+)", re.M)
+GOVULN = re.compile(r"Your code is affected by (\d+) vulnerabilit")
+GOVULN_NONE = re.compile(r"No vulnerabilities found")
+OSV = re.compile(r"Total \d+ packages? affected by (\d+) known vulnerabilit")
+OSV_NONE = re.compile(r"No issues found")
+
+
+def token():
+    for name in ("GH_TOKEN", "GITHUB_TOKEN"):
+        if os.environ.get(name):
+            return os.environ[name]
+    return subprocess.run(["gh", "auth", "token"], check=True, capture_output=True, text=True).stdout.strip()
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+def get(path, raw=False):
+    req = urllib.request.Request(API + path, headers={
+        "Authorization": f"Bearer {token()}", "Accept": "application/vnd.github+json",
+        "User-Agent": "heimdallos-import-run"})
+    opener = urllib.request.build_opener(NoRedirect)
+    try:
+        with opener.open(req, timeout=60) as resp:
+            data = resp.read()
+    except urllib.error.HTTPError as e:
+        if e.code in (301, 302, 307) and raw:
+            # Logs are served from blob storage, which rejects the API token.
+            with urllib.request.urlopen(e.headers["Location"], timeout=120) as resp:
+                return resp.read().decode("utf-8", "replace")
+        if e.code == 410 and raw:
+            return ""  # logs expired
+        raise SystemExit(f"GitHub API {path}: HTTP {e.code} {e.reason}")
+    return data.decode("utf-8", "replace") if raw else json.loads(data)
+
+
+def codeql_results(repo, sha, ref):
+    """Number of CodeQL results for the commit, from the code scanning API.
+    Reading it needs the security_events permission; without it the count
+    stays empty."""
+    try:
+        analyses = get(f"/repos/{repo}/code-scanning/analyses?tool_name=CodeQL&ref=refs/heads/{ref}&per_page=100")
+    except SystemExit:
+        return None
+    for a in analyses:
+        if a.get("commit_sha") == sha:
+            return a.get("results_count")
+    return None
+
+
+def count_from_log(log):
+    """Return (passed, failed, skipped, unit, note) for formats we recognise."""
+    packages = GO_PACKAGE.findall(log)
+    if packages:
+        seen = {}
+        for result, pkg in packages:
+            seen[pkg] = result
+        results = list(seen.values())
+        return (results.count("ok"), results.count("FAIL"), results.count("?"), "Go packages",
+                "Skipped packages have no test files.")
+    if m := GOVULN.search(log):
+        return None, int(m.group(1)), None, "vulnerabilities", "Reachable known vulnerabilities reported by govulncheck."
+    if GOVULN_NONE.search(log):
+        return None, 0, None, "vulnerabilities", ""
+    if m := OSV.search(log):
+        return None, int(m.group(1)), None, "vulnerabilities", "Known vulnerabilities in dependencies reported by osv-scanner."
+    if OSV_NONE.search(log):
+        return None, 0, None, "vulnerabilities", ""
+    return None, None, None, "", ""
+
+
+def suites_for_run(repo, run_id):
+    run = get(f"/repos/{repo}/actions/runs/{run_id}")
+    jobs = get(f"/repos/{repo}/actions/runs/{run_id}/jobs?per_page=100")["jobs"]
+    suites = []
+    for job in jobs:
+        if job["status"] != "completed":
+            status = "in-progress"
+        else:
+            status = STATUS.get(job["conclusion"], job["conclusion"] or "failed")
+        log = get(f"/repos/{repo}/actions/jobs/{job['id']}/logs", raw=True) if job["status"] == "completed" else ""
+        passed, failed, skipped, unit, note = count_from_log(log)
+        if "codeql" in job["name"].lower() and status == "passed":
+            failed = codeql_results(repo, run["head_sha"], run["head_branch"])
+            if failed is not None:
+                unit = "findings"
+                note = ("The analysis finished, and its findings for this commit are listed in the "
+                        "repository's Security tab. Findings count as failures here, as they do for the other scanners.")
+                if failed:
+                    status = "failed"
+        suites.append({
+            "name": f'{run["name"]} / {job["name"]}',
+            "status": status,
+            "passed": passed, "failed": failed, "skipped": skipped, "unit": unit,
+            "link": job["html_url"],
+            "commit": run["head_sha"], "ref": run["head_branch"],
+            "date": job.get("completed_at") or job.get("started_at"),
+            "notes": note,
+        })
+    return run, suites
+
+
+def parse_scenario(text):
+    parts = (text.split("|") + ["", "", "", ""])[:5]
+    name, verdict, recording, link, notes = (p.strip() for p in parts)
+    if verdict not in ("pass", "fail", "not-run"):
+        raise SystemExit(f"--scenario {text!r}: verdict must be pass, fail or not-run")
+    return {"name": name, "verdict": verdict, "recording": recording or None,
+            "link": link or None, "notes": notes}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--repo", default="HeimdallOS/heimdall")
+    parser.add_argument("--run", action="append", default=[], help="workflow run ID; repeat for several runs")
+    parser.add_argument("--version", required=True, help="release tag, or a branch name for unreleased code")
+    parser.add_argument("--commit", help="commit the report is about; defaults to the commit of the first run")
+    parser.add_argument("--id", help="report ID and file name; defaults to <date>-<version>-<commit>")
+    parser.add_argument("--title")
+    parser.add_argument("--notes", default="")
+    parser.add_argument("--scenario", action="append", default=[], help="name|verdict|recording URL|details URL|notes")
+    parser.add_argument("--coverage", type=float, help="statement coverage in percent")
+    parser.add_argument("--coverage-link")
+    parser.add_argument("--no-expected", action="store_true", help="do not add not-run entries for expected suites")
+    parser.add_argument("--out", default=str(ROOT / "reports"))
+    args = parser.parse_args()
+
+    suites, first = [], None
+    for run_id in args.run:
+        run, run_suites = suites_for_run(args.repo, run_id)
+        first = first or run
+        suites.extend(run_suites)
+
+    if not args.no_expected:
+        names = [s["name"].lower() for s in suites]
+        for label, key in EXPECTED:
+            if not any(key in n for n in names):
+                suites.append({"name": label, "status": "not-run", "passed": None, "failed": None,
+                               "skipped": None, "unit": "", "link": None,
+                               "notes": "No job in this report ran this suite."})
+
+    commit = args.commit or (first["head_sha"] if first else None)
+    if not commit:
+        raise SystemExit("give --run or --commit")
+    now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
+    date = now.isoformat().replace("+00:00", "Z")
+    report_id = args.id or f"{now:%Y-%m-%d}-{re.sub(r'[^A-Za-z0-9.-]+', '-', args.version)}-{commit[:7]}"
+    report = {
+        "schema": SCHEMA_VERSION,
+        "id": report_id,
+        "title": args.title or f"{args.version} at {commit[:7]}",
+        "version": args.version,
+        "repository": args.repo,
+        "commit": commit,
+        "date": date,
+        "runs": [f"https://github.com/{args.repo}/actions/runs/{r}" for r in args.run],
+        "notes": args.notes,
+        "suites": suites,
+        "scenarios": [parse_scenario(s) for s in args.scenario],
+        "coverage": {"percent": args.coverage, "link": args.coverage_link},
+    }
+    out = pathlib.Path(args.out) / f"{report_id}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print(f"wrote {out} with {len(suites)} suites", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()
