@@ -59,20 +59,16 @@ sections:
   configure:
     - title: The machine configuration
       path: explanation/machine-configuration.md
-      in_progress: docs/configuration
     - title: Patch and apply the configuration
       path: how-to/patch-and-apply.md
-      in_progress: docs/configuration
     - title: Configure the network (bonds, VLANs, virtual IPs)
       path: how-to/networking.md
-      in_progress: docs/configuration
     - title: Announce routes with BGP
       path: how-to/bgp.md
     - title: Connect nodes with WireGuard
       path: how-to/wireguard.md
     - title: Enable KubeSpan
       path: how-to/kubespan.md
-      in_progress: docs/configuration
     - title: Run the discovery service inside the cluster
       path: how-to/in-cluster-discovery.md
       in_progress: docs/in-cluster-discovery
@@ -83,7 +79,6 @@ sections:
       path: how-to/raid-and-lvm.md
     - title: Container registries and mirrors
       path: how-to/registries.md
-      in_progress: docs/configuration
     - title: Time synchronization
       path: how-to/time-sync.md
     - title: Rotate certificates
@@ -91,10 +86,8 @@ sections:
       in_progress: docs/day-2-operations
     - title: System extensions
       path: how-to/system-extensions.md
-      in_progress: docs/configuration
-    - title: Kernel arguments and kubelet settings
+    - title: Kernel modules, sysctls and kubelet settings
       path: how-to/kernel-and-kubelet.md
-      in_progress: docs/configuration
 
   operate:
     - title: Upgrades and rollback
