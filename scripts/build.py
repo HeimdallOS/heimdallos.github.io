@@ -820,6 +820,12 @@ def load_reports():
         bad += [s["name"] for s in data["scenarios"] if s.get("verdict") not in ("pass", "fail", "not-run")]
         if bad:
             sys.exit(f"{f}: unknown status or verdict in {bad}; see reports/README.md")
+        if data.get("kind", "tests") not in ("tests", "verification"):
+            sys.exit(f"{f}: unknown kind {data['kind']!r}; see reports/README.md")
+        bad = [m.get("config") for m in data.get("verification", [])
+               if m.get("expect") not in MODEL_OUTCOMES or m.get("outcome") not in MODEL_OUTCOMES + ("error",)]
+        if bad:
+            sys.exit(f"{f}: unknown expected outcome or outcome in {bad}; see reports/README.md")
         reports.append(data)
     reports.sort(key=lambda r: r["date"], reverse=True)
     return reports
@@ -842,6 +848,35 @@ def commit_link(repo, sha):
     if not sha:
         return "&ndash;"
     return link(f"https://github.com/{repo}/commit/{sha}", short(sha))
+
+
+MODEL_OUTCOMES = ("hold", "violation")
+
+
+def model_result(outcome, invariant):
+    if outcome == "violation":
+        return f"violates {invariant}"
+    return {"hold": "no violation", "error": "TLC did not finish"}.get(outcome, outcome)
+
+
+def model_rows(report, repo):
+    """One table row per model-checked configuration of a verification report."""
+    rows = []
+    for m in report["verification"]:
+        source = f"https://github.com/{repo}/blob/{report['commit']}/verification/tla/{m['config']}"
+        got = model_result(m["outcome"], m.get("violated"))
+        want = model_result(m["expect"], m.get("expectedInvariant"))
+        status = "passed" if got == want else "failed"
+        desc = f'<br><span class="muted">{html.escape(m["description"])}</span>' if m.get("description") else ""
+        rows.append(
+            f'<tr><td>{link(source, m["config"])}{desc}</td>'
+            f'<td>{html.escape(", ".join(m.get("invariants", [])))}</td>'
+            f'<td>{html.escape(want or "")}</td><td>{html.escape(got or "")} {badge(status)}</td>'
+            f'<td class="n">{num(m.get("distinctStates"))}</td><td class="n">{num(m.get("depth"))}</td>'
+            f'<td class="n">{num(m.get("seconds"))}</td></tr>')
+    return ('<div class="table-wrap"><table><thead><tr><th>Configuration</th><th>Invariants</th>'
+            '<th>Expected</th><th>Result</th><th>Distinct states</th><th>Depth</th><th>Seconds</th>'
+            '</tr></thead><tbody>' + "".join(rows) + "</tbody></table></div>")
 
 
 def build_report_page(report):
@@ -884,7 +919,12 @@ def build_report_page(report):
             f'commit {commit_link(repo, report["commit"])} of {link("https://github.com/" + repo, repo)}, '
             f'{html.escape(report["date"])}. '
             f'<a href="/reports/{html.escape(report["id"])}.json">Raw JSON</a></p>{notes}'
-            f'<h2>Suites</h2>{suites}<h2>Scenarios</h2>{scenarios}<h2>Coverage</h2>{coverage}</main>')
+            + (f'<h2>Model checking</h2><p>Each configuration was checked with TLC, the TLA+ model checker. '
+               f'A configuration that describes the code before a fix, or a known limit, is expected to '
+               f'violate an invariant; the result passes when TLC finds that violation.</p>'
+               f'{model_rows(report, repo)}</main>'
+               if report.get("kind") == "verification" else
+               f'<h2>Suites</h2>{suites}<h2>Scenarios</h2>{scenarios}<h2>Coverage</h2>{coverage}</main>'))
     return body
 
 
