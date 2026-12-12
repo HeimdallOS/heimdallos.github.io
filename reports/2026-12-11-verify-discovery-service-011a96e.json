@@ -1,0 +1,254 @@
+{
+  "schema": 1,
+  "kind": "verification",
+  "id": "2026-12-11-verify-discovery-service-011a96e",
+  "title": "Model checking of discovery-service",
+  "version": "main",
+  "repository": "HeimdallOS/discovery-service",
+  "commit": "011a96e05ffd20a5a1ff8b058b11e9305d21e424",
+  "date": "2026-12-11T21:37:41Z",
+  "runs": [
+    "https://github.com/HeimdallOS/discovery-service/actions/runs/48880755705"
+  ],
+  "notes": "TLC unknown; specifications in verification/tla.",
+  "suites": [
+    {
+      "name": "TLC discovery-state/MC.cfg",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "unit": "models",
+      "notes": "expected hold, got hold; 1977368 distinct states, depth 19"
+    },
+    {
+      "name": "TLC discovery-state/MC_crash.cfg",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "unit": "models",
+      "notes": "expected hold, got hold; 2061065 distinct states, depth 19"
+    },
+    {
+      "name": "TLC discovery-state/MC_merge.cfg",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "unit": "models",
+      "notes": "expected hold, got hold; 645516 distinct states, depth 16"
+    },
+    {
+      "name": "TLC discovery-state/MC_hunt_stale_clock.cfg",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "unit": "models",
+      "notes": "expected violation, got NoExpiredServed; 3510 distinct states, depth 8"
+    },
+    {
+      "name": "TLC discovery-state/MC_hunt_restore_foreign.cfg",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "unit": "models",
+      "notes": "expected violation, got OwnClusterOnly; 1477 distinct states, depth 8"
+    },
+    {
+      "name": "TLC discovery-state/MC_hunt_own_cluster_refused.cfg",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "unit": "models",
+      "notes": "expected violation, got OwnClusterAvailable; 6255 distinct states, depth 9"
+    },
+    {
+      "name": "TLC discovery-state/MC_hunt_crash_resurrection.cfg",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "unit": "models",
+      "notes": "expected violation, got NoResurrection; 13459 distinct states, depth 10"
+    }
+  ],
+  "scenarios": [],
+  "coverage": {
+    "percent": null
+  },
+  "verification": [
+    {
+      "target": "discovery-state",
+      "spec": "discovery-state/DiscoveryState.tla",
+      "config": "discovery-state/MC.cfg",
+      "description": "The code as it is after the fixes, graceful restarts only. Expected: no violation.",
+      "invariants": [
+        "TypeOK",
+        "NoForeignServed",
+        "NoExpiredServed",
+        "OwnClusterOnly",
+        "OwnClusterAvailable",
+        "NoResurrection",
+        "NoLifetimeExtension"
+      ],
+      "expect": "hold",
+      "expectedInvariant": null,
+      "outcome": "hold",
+      "violated": null,
+      "trace": [],
+      "statesGenerated": 42904342,
+      "distinctStates": 1977368,
+      "depth": 19,
+      "seconds": 49.6
+    },
+    {
+      "target": "discovery-state",
+      "spec": "discovery-state/DiscoveryState.tla",
+      "config": "discovery-state/MC_crash.cfg",
+      "description": "The code after the fixes; the process may also crash between snapshots. Expected: no violation.",
+      "invariants": [
+        "TypeOK",
+        "NoForeignServed",
+        "NoExpiredServed",
+        "OwnClusterOnly",
+        "OwnClusterAvailable",
+        "NoLifetimeExtension"
+      ],
+      "expect": "hold",
+      "expectedInvariant": null,
+      "outcome": "hold",
+      "violated": null,
+      "trace": [],
+      "statesGenerated": 45924761,
+      "distinctStates": 2061065,
+      "depth": 19,
+      "seconds": 48.0
+    },
+    {
+      "target": "discovery-state",
+      "spec": "discovery-state/DiscoveryState.tla",
+      "config": "discovery-state/MC_merge.cfg",
+      "description": "Endpoint merge: two endpoints of one affiliate in one cluster, crashes included. Expected: no violation.",
+      "invariants": [
+        "TypeOK",
+        "NoForeignServed",
+        "NoExpiredServed",
+        "OwnClusterOnly",
+        "OwnClusterAvailable",
+        "NoLifetimeExtension"
+      ],
+      "expect": "hold",
+      "expectedInvariant": null,
+      "outcome": "hold",
+      "violated": null,
+      "trace": [],
+      "statesGenerated": 13981032,
+      "distinctStates": 645516,
+      "depth": 16,
+      "seconds": 17.0
+    },
+    {
+      "target": "discovery-state",
+      "spec": "discovery-state/DiscoveryState.tla",
+      "config": "discovery-state/MC_hunt_stale_clock.cfg",
+      "description": "Hunt: List reads the clock before taking the lock (before the fix). Expected: NoExpiredServed is violated.",
+      "invariants": [
+        "NoExpiredServed"
+      ],
+      "expect": "violation",
+      "expectedInvariant": "NoExpiredServed",
+      "outcome": "violation",
+      "violated": "NoExpiredServed",
+      "trace": [
+        "Initial predicate",
+        "Tick",
+        "Start",
+        "Update",
+        "ListBegin",
+        "Tick",
+        "ListEnd"
+      ],
+      "statesGenerated": 13138,
+      "distinctStates": 3510,
+      "depth": 8,
+      "seconds": 1.1
+    },
+    {
+      "target": "discovery-state",
+      "spec": "discovery-state/DiscoveryState.tla",
+      "config": "discovery-state/MC_hunt_restore_foreign.cfg",
+      "description": "Hunt: ReadSnapshot restores every cluster (before the fix). Expected: OwnClusterOnly is violated.",
+      "invariants": [
+        "OwnClusterOnly",
+        "OwnClusterAvailable"
+      ],
+      "expect": "violation",
+      "expectedInvariant": "OwnClusterOnly",
+      "outcome": "violation",
+      "violated": "OwnClusterOnly",
+      "trace": [
+        "Initial predicate",
+        "Tick",
+        "Start",
+        "Update",
+        "GracefulStop",
+        "Start"
+      ],
+      "statesGenerated": 4818,
+      "distinctStates": 1477,
+      "depth": 8,
+      "seconds": 1.3
+    },
+    {
+      "target": "discovery-state",
+      "spec": "discovery-state/DiscoveryState.tla",
+      "config": "discovery-state/MC_hunt_own_cluster_refused.cfg",
+      "description": "Hunt: OwnClusterAvailable alone with the restore before the fix. Expected: violated.",
+      "invariants": [
+        "OwnClusterAvailable"
+      ],
+      "expect": "violation",
+      "expectedInvariant": "OwnClusterAvailable",
+      "outcome": "violation",
+      "violated": "OwnClusterAvailable",
+      "trace": [
+        "Initial predicate",
+        "Start",
+        "Update",
+        "GracefulStop",
+        "Start",
+        "Update"
+      ],
+      "statesGenerated": 26956,
+      "distinctStates": 6255,
+      "depth": 9,
+      "seconds": 1.2
+    },
+    {
+      "target": "discovery-state",
+      "spec": "discovery-state/DiscoveryState.tla",
+      "config": "discovery-state/MC_hunt_crash_resurrection.cfg",
+      "description": "Hunt: a crash between snapshots. Expected: NoResurrection is violated (a known limit of periodic snapshots).",
+      "invariants": [
+        "NoResurrection"
+      ],
+      "expect": "violation",
+      "expectedInvariant": "NoResurrection",
+      "outcome": "violation",
+      "violated": "NoResurrection",
+      "trace": [
+        "Initial predicate",
+        "Tick",
+        "Tick",
+        "Tick",
+        "Start",
+        "Update",
+        "SaveSnapshot",
+        "Delete",
+        "Crash",
+        "Start"
+      ],
+      "statesGenerated": 66500,
+      "distinctStates": 13459,
+      "depth": 10,
+      "seconds": 1.3
+    }
+  ]
+}
