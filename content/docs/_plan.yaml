@@ -112,7 +112,6 @@ sections:
       path: how-to/network-diagnostics.md
     - title: Manage nodes with kubectl
       path: how-to/manage-nodes-with-kubectl.md
-      in_progress: docs/kubectl-nodes
     - title: Logs and monitoring
       path: how-to/logs-and-monitoring.md
     - title: Troubleshooting
