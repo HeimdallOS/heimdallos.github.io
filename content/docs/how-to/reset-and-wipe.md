@@ -90,7 +90,7 @@ This cannot be undone.
 refusing to reset: etcd would keep 1 of 3 members (rq-controlplane-1 already does not answer), but it needs 2 to keep quorum, so the cluster would stop accepting changes; nothing was changed. Pass --force-quorum-loss to go ahead anyway
 ```
 
-A graceful reset of the same node and a reset of the third node `rq-controlplane-3` were refused in the same way. Earlier versions counted only the registered members, saw three of them and allowed this reset, which stopped the cluster ([HeimdallOS/heimdall#76](https://github.com/HeimdallOS/heimdall/issues/76)). Bring the missing node back, or remove its member with `talosctl etcd remove-member` and add a replacement, before you reset another control plane node.
+A graceful reset of the same node and a reset of the third node `rq-controlplane-3` were refused in the same way. Earlier versions counted only the registered members, saw three of them and allowed this reset, which stopped the cluster ([HeimdallOS/heimdall#76](https://github.com/HeimdallOS/heimdall/issues/76)). Bring the missing node back, or remove its member with `talosctl etcd remove-member` and add a replacement, before you reset another control plane node. A `Reset` object created with kubectl, as in [Manage nodes with kubectl](/docs/how-to/manage-nodes-with-kubectl/), is checked on the node by the same rules and refused with the same message.
 
 ![The paused control plane node and the refused resets, pauses shortened to three seconds](reset-member-down.gif)
 
