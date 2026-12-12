@@ -71,7 +71,6 @@ sections:
       path: how-to/kubespan.md
     - title: Run the discovery service inside the cluster
       path: how-to/in-cluster-discovery.md
-      in_progress: docs/in-cluster-discovery
       query: talos discovery service self-hosted
     - title: Disks and volumes
       path: how-to/disks-and-volumes.md
