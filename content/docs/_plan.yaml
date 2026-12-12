@@ -110,7 +110,6 @@ sections:
       path: how-to/recover-etcd-quorum.md
     - title: Diagnose the network from a node
       path: how-to/network-diagnostics.md
-      in_progress: docs/network-diagnostics
     - title: Manage nodes with kubectl
       path: how-to/manage-nodes-with-kubectl.md
     - title: Logs and monitoring
