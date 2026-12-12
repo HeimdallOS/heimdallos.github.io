@@ -171,6 +171,9 @@ sections:
       path: reference/releases.md
     - title: Release notes
       path: reference/release-notes.md
+    - title: HeimdallOS v1.15.0-heimdall.2
+      path: reference/releases/v1.15.0-heimdall.2.md
+      query: heimdallos release
 
   explanation:
     - title: Architecture

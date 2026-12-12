@@ -2,20 +2,17 @@
 title: Create your first cluster
 description: Start a Kubernetes cluster of two QEMU virtual machines running HeimdallOS on one Linux host, with talosctl from the Talos releases.
 weight: 10
-verified: v1.15.0-dev.8, 2026-12-11
+verified: v1.15.0-heimdall.1, 2026-12-12
 ---
-In this tutorial you start a small Kubernetes cluster on one Linux machine: one control plane node and one worker, each running HeimdallOS in its own QEMU virtual machine. `talosctl` creates the virtual machines, boots them from the HeimdallOS boot images, generates their configuration, bootstraps etcd and waits until Kubernetes is ready. On our test machine this took four and a half minutes, and downloading the files took one more.
+In this tutorial you start a small Kubernetes cluster on one Linux machine: one control plane node and one worker, each running HeimdallOS in its own QEMU virtual machine. `talosctl` creates the virtual machines, boots them from the HeimdallOS boot images, generates their configuration, bootstraps etcd and waits until Kubernetes is ready. On our test machine the cluster was ready four and a half minutes after the command started, and downloading the files took a few seconds.
 
-!!! note "Which version this page uses"
-    This page was recorded on HeimdallOS v1.15.0-dev.8, a test build of the release workflow made from commit [11b437f](https://github.com/HeimdallOS/heimdall/commit/11b437f84167fa0a5ae7b957d68d5b38a73a14ff). Its boot images are an artifact of that [workflow run](https://github.com/HeimdallOS/heimdall/actions/runs/48755981729), and its images in `ghcr.io/heimdallos` are not public, so the test machine pulled them through a registry mirror that holds a GitHub token. The tutorial will be recorded again on v1.15.0-heimdall.1, the first release, whose files and images anyone can download.
-
-Every command and every output on this page comes from one run on 11 December 2026. The recordings below the steps are that run; you can download the `.cast` files and replay them with `asciinema play`.
+The page uses [HeimdallOS v1.15.0-heimdall.1](/docs/reference/releases/v1.15.0-heimdall.1/), the first release. Its files and images are public, so you download them with `curl` and the nodes pull the installer from `ghcr.io` without credentials. Every command and every output on this page comes from one run on 12 December 2026. The recordings below the steps are that run; you can download the `.cast` files and replay them with `asciinema play`.
 
 ## What you need
 
-You need a Linux machine with an x86-64 processor, hardware virtualization (the `/dev/kvm` device), root access through `sudo`, and at least 4 GB of free memory, because each of the two virtual machines gets 2 GB. We ran the tutorial on Ubuntu 26.04 in a virtual machine with 8 vCPUs and 16 GB of memory, with nested virtualization enabled.
+You need a Linux machine with an x86-64 processor, hardware virtualization (the `/dev/kvm` device), root access through `sudo`, and at least 4 GB of free memory, because each of the two virtual machines gets 2 GB. We ran the tutorial on Ubuntu 26.04 in a virtual machine with 10 vCPUs and 28 GB of memory, with nested virtualization enabled.
 
-You also need QEMU to run the virtual machines and `curl` to download files. Our test machine had the Ubuntu packages `qemu-system-x86`, `qemu-utils`, `ovmf` and `curl`, and its user was a member of the `kvm` group. The GitHub CLI `gh` downloads the files of the test build; with a published release you download them with `curl` from the release page instead.
+You also need QEMU to run the virtual machines and `curl` to download files. Our test machine had the Ubuntu packages `qemu-system-x86`, `qemu-utils`, `ovmf` and `curl`, and its user was a member of the `kvm` group.
 
 ## Download talosctl, kubectl and the boot images
 
@@ -28,23 +25,23 @@ $ curl -fsSLo kubectl https://dl.k8s.io/release/v1.38.0-rc.0/bin/linux/amd64/kub
 $ sudo install -m 0755 kubectl /usr/local/bin/kubectl
 ```
 
-Download the files of the HeimdallOS build and check them against the checksums that the release workflow wrote and signed. The virtual machines boot from `vmlinuz-amd64` and `initramfs-amd64.xz`, which `talosctl` passes to QEMU directly, and `images.txt` names the installer image that each node writes to its disk:
+Download the files of the release and check them against the checksums that the release workflow wrote. The virtual machines boot from `vmlinuz-amd64` and `initramfs-amd64.xz`, which `talosctl` passes to QEMU directly, and `images.txt` names the installer image that each node writes to its disk:
 
 ```console
-$ gh run download 48755981729 --repo HeimdallOS/heimdall --name release-files --dir heimdallos
+$ mkdir heimdallos
 $ cd heimdallos
+$ for f in vmlinuz-amd64 initramfs-amd64.xz sha256sum.txt images.txt; do curl -fsSLO https://github.com/HeimdallOS/heimdall/releases/download/v1.15.0-heimdall.1/$f; done
 $ sha256sum --check --ignore-missing sha256sum.txt
 vmlinuz-amd64: OK
 initramfs-amd64.xz: OK
-metal-amd64.iso: OK
-metal-amd64.raw.zst: OK
-heimdall-amd64.spdx.json: OK
 images.txt: OK
 $ cat images.txt
-ghcr.io/heimdallos/installer:v1.15.0-dev.8@sha256:aaaff34324c123c76951054447a05599be65f73ed0222c05d7b6bb587f6fa3b5
-ghcr.io/heimdallos/installer-base:v1.15.0-dev.8@sha256:a9f3f7a0b08a11f69be55b1e0dabac808e1cd05e4dda26a2ff8075fa06440045
-ghcr.io/heimdallos/imager:v1.15.0-dev.8@sha256:77c3f112dab57e881faeb1b26cea08099330462ed2c66444dc9b7dc81ac3ca6c
+ghcr.io/heimdallos/installer:v1.15.0-heimdall.1@sha256:e1edcddc8464acc9f30bdac6ade2c2dc05841cff71b9ff4031e91e0e9f4963b4
+ghcr.io/heimdallos/installer-base:v1.15.0-heimdall.1@sha256:097c2661c9c11e0382785d54baf8ce1f4968b603b8680cf41c80b8f9a947918e
+ghcr.io/heimdallos/imager:v1.15.0-heimdall.1@sha256:9bd2dc37b0adfc2a3312b13a76d182b24f669b40485468b41187388f2cda9433
 ```
+
+The checksums show that the files arrived intact. To check that the release workflow of HeimdallOS made them, verify the signature of `sha256sum.txt` with `cosign`, as the [release page](/docs/reference/releases/v1.15.0-heimdall.1/#verify-the-signatures-and-the-sbom) shows.
 
 ## Keep the cluster away from the hosted discovery service
 
@@ -70,11 +67,12 @@ Recording: [download.cast](download.cast).
 ```console
 $ sudo --preserve-env=HOME talosctl cluster create dev --name first --controlplanes 1 --workers 1 \
     --vmlinuz-path vmlinuz-amd64 --initrd-path initramfs-amd64.xz \
-    --install-image ghcr.io/heimdallos/installer:v1.15.0-dev.8 \
+    --install-image ghcr.io/heimdallos/installer:v1.15.0-heimdall.1 \
     --config-patch @no-hosted-discovery.yaml \
-    --registry-mirror ghcr.io=http://10.5.0.1:5000 \
     --with-uefi=false
 generating PKI and tokens
+...
+downloading CNI bundle from "https://github.com/siderolabs/talos/releases/download/v1.15.0-rc.0/talosctl-cni-bundle-amd64.tar.gz" to "/home/demo/.talos/cni/bin"
 creating state directory in "/home/demo/.talos/clusters/first"
 creating network first
 creating load balancer
@@ -114,10 +112,9 @@ The flags do the following:
 - `--vmlinuz-path` and `--initrd-path` point at the HeimdallOS boot images you downloaded.
 - `--install-image` is the image that each node writes to its disk on first boot. Without it, `talosctl` from the Talos releases installs Talos Linux.
 - `--config-patch` applies the patch that removes the hosted discovery service.
-- `--registry-mirror` sends the nodes' requests for `ghcr.io` to the mirror on our test machine, because the images of the test build are private. Leave it out for a published release.
 - `--with-uefi=false` boots the virtual machines with BIOS instead of UEFI firmware. Our test machine is itself a virtual machine, and under nested virtualization the UEFI firmware took more than five minutes to start in earlier runs, so the cluster creation timed out. On a physical machine you can leave the flag out.
 
-While the nodes boot, `talosctl` checks the cluster step by step, from etcd to CoreDNS, and prints each check when it passes. Then it adds the cluster to `~/.kube/config` and prints the addresses of the nodes: the control plane node is `10.5.0.2` and the worker is `10.5.0.3`.
+While the nodes boot, `talosctl` checks the cluster step by step, from etcd to CoreDNS, and prints each check when it passes. Errors such as `etcd is waiting to join the cluster` or `connection refused` appear in the progress lines while the nodes are still starting; they are expected and go away on their own. Then it adds the cluster to `~/.kube/config` and prints the addresses of the nodes: the control plane node is `10.5.0.2` and the worker is `10.5.0.3`.
 
 ![Creating the cluster and checking it, played at three times the real speed](cluster.gif)
 
@@ -143,8 +140,8 @@ Client:
 	OS/Arch:     linux/amd64
 Server:
 	NODE:        10.5.0.2
-	Tag:         v1.15.0-dev.8
-	SHA:         11b437f8
+	Tag:         v1.15.0-heimdall.1
+	SHA:         e8bb4e4e
 	Built:       
 	Go version:  go1.27.5
 	OS/Arch:     linux/amd64
@@ -155,33 +152,33 @@ Check that the node has no discovery service, and look at the cluster members:
 
 ```console
 $ talosctl --nodes 10.5.0.2 get discoveryconfigs -o jsonpath={.spec.serviceEndpoints}
-WARNING: 10.5.0.2: server version 1.15.0-dev.8 is older than client version 1.15.0-rc.0
+WARNING: 10.5.0.2: server version 1.15.0-heimdall.1 is older than client version 1.15.0-rc.0
 []
 $ talosctl --nodes 10.5.0.2 get members
-WARNING: 10.5.0.2: server version 1.15.0-dev.8 is older than client version 1.15.0-rc.0
+WARNING: 10.5.0.2: server version 1.15.0-heimdall.1 is older than client version 1.15.0-rc.0
 NODE   NAMESPACE   TYPE   ID   VERSION   HOSTNAME   MACHINE TYPE   OS   ADDRESSES
 ```
 
-The list of endpoints is empty, so the node talks to no discovery service, and for the same reason the member list is empty: `talosctl get members` shows what the nodes learn through discovery. Kubernetes does not need it, and the cluster works without it. You need discovery for KubeSpan, the encrypted mesh between nodes, and for the member list; the [migration guide](/docs/how-to/move-from-talos/#switch-discovery-to-the-cluster-itself) shows how to run the discovery service inside the cluster. The warning appears because `talosctl` compares the version strings, and `dev.8` sorts before `rc.0`; it does not affect any command.
+The list of endpoints is empty, so the node talks to no discovery service, and for the same reason the member list is empty: `talosctl get members` shows what the nodes learn through discovery. Kubernetes does not need it, and the cluster works without it. You need discovery for KubeSpan, the encrypted mesh between nodes, and for the member list; the [migration guide](/docs/how-to/move-from-talos/#switch-discovery-to-the-cluster-itself) shows how to run the discovery service inside the cluster. The warning appears because `talosctl` compares the version strings, and `heimdall.1` sorts before `rc.0` in alphabetical order; both are builds of 1.15, and the warning does not affect any command.
 
 Kubernetes sees both nodes as ready, and both run HeimdallOS:
 
 ```console
 $ kubectl get nodes -o wide
 NAME                   STATUS   ROLES           AGE   VERSION        INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                     KERNEL-VERSION        CONTAINER-RUNTIME
-first-controlplane-1   Ready    control-plane   47s   v1.38.0-rc.0   10.5.0.2      <none>        HeimdallOS (v1.15.0-dev.8)   7.3.8-talos (amd64)   containerd://2.3.8
-first-worker-1         Ready    <none>          60s   v1.38.0-rc.0   10.5.0.3      <none>        HeimdallOS (v1.15.0-dev.8)   7.3.8-talos (amd64)   containerd://2.3.8
+first-controlplane-1   Ready    control-plane   29s   v1.38.0-rc.0   10.5.0.2      <none>        HeimdallOS (v1.15.0-heimdall.1)   7.3.8-talos (amd64)   containerd://2.3.8
+first-worker-1         Ready    <none>          39s   v1.38.0-rc.0   10.5.0.3      <none>        HeimdallOS (v1.15.0-heimdall.1)   7.3.8-talos (amd64)   containerd://2.3.8
 $ kubectl get pods -A
 NAMESPACE     NAME                                           READY   STATUS    RESTARTS   AGE
-kube-system   coredns-55bf4867fd-998lj                       1/1     Running   0          61s
-kube-system   coredns-55bf4867fd-pf2wq                       1/1     Running   0          61s
-kube-system   kube-apiserver-first-controlplane-1            1/1     Running   0          32s
-kube-system   kube-controller-manager-first-controlplane-1   1/1     Running   0          32s
-kube-system   kube-flannel-4jrtc                             1/1     Running   0          47s
-kube-system   kube-flannel-pwjzr                             1/1     Running   0          60s
-kube-system   kube-proxy-pcrkt                               1/1     Running   0          47s
-kube-system   kube-proxy-r86lg                               1/1     Running   0          60s
-kube-system   kube-scheduler-first-controlplane-1            1/1     Running   0          32s
+kube-system   coredns-55bf4867fd-285rn                       1/1     Running   0          45s
+kube-system   coredns-55bf4867fd-jvpzm                       1/1     Running   0          45s
+kube-system   kube-apiserver-first-controlplane-1            1/1     Running   0          23s
+kube-system   kube-controller-manager-first-controlplane-1   1/1     Running   0          23s
+kube-system   kube-flannel-7tg9h                             1/1     Running   0          39s
+kube-system   kube-flannel-dfnjw                             1/1     Running   0          29s
+kube-system   kube-proxy-j8dj2                               1/1     Running   0          29s
+kube-system   kube-proxy-lm9s5                               1/1     Running   0          39s
+kube-system   kube-scheduler-first-controlplane-1            1/1     Running   0          23s
 ```
 
 ![The terminal after the checks: both nodes run HeimdallOS and all system pods are Running](cluster-ready.png)

@@ -1,8 +1,9 @@
-{"version": 2, "width": 120, "height": 34, "timestamp": 1796995579, "env": {"SHELL": "/bin/bash", "TERM": "tmux-256color"}}
-[0.186326, "o", "\u001b[1;32m$\u001b[0m sudo --preserve-env=HOME talosctl cluster destroy --name first\r\n"]
-[0.296884, "o", "stopping VMs\r\nstopping VM first-worker-1\r\nstopping VM first-controlplane-1\r\n"]
-[0.802134, "o", "removing dhcpd\r\n"]
-[0.903068, "o", "removing image cache\r\nremoving virtiofsd\r\nremoving dnsd\r\n"]
-[1.003644, "o", "removing load balancer\r\n"]
-[1.104509, "o", "removing kms\r\nremoving bgp\r\nremoving NFS server\r\nremoving lldp\r\nremoving network\r\n"]
-[1.151702, "o", "removing siderolink agent\r\nremoving state directory\r\nremoving json logs\r\n"]
+{"version":2,"width":120,"height":34,"timestamp":1797079799,"command":"bash /home/demo/rel/tut-4-destroy.sh","env":{"SHELL":"/bin/bash"}}
+[0.007458, "o", "\u001b[1;32m$\u001b[0m sudo --preserve-env=HOME talosctl cluster destroy --name first\r\n"]
+[0.176724, "o", "stopping VMs\r\nstopping VM first-worker-1\r\nstopping VM first-controlplane-1\r\n"]
+[0.68432, "o", "removing dhcpd\r\n"]
+[0.78171, "o", "removing image cache\r\nremoving virtiofsd\r\nremoving dnsd\r\n"]
+[0.982747, "o", "removing load balancer\r\n"]
+[1.085931, "o", "removing kms\r\nremoving bgp\r\nremoving NFS server\r\nremoving lldp\r\nremoving network\r\n"]
+[1.124061, "o", "removing siderolink agent\r\nremoving state directory\r\nremoving json logs\r\n"]
+[1.22984, "x", "0"]
