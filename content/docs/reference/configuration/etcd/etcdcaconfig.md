@@ -1,7 +1,7 @@
 ---
 title: EtcdCAConfig
 description: "EtcdCAConfig configures etcd PKI (certificate authority). The etcd CA is used to issue the certificates for the etcd members (server and peer), and the etcd clients (e.g. kube-apiserver, Talos itself). The accepted CAs are trusted by the etcd members (for client and peer connections), and by the etcd clients (for server connections), in addition to the issuing CA. This document should only be present on the controlplane machines."
-generated_from: https://github.com/HeimdallOS/heimdall/blob/f3c63eb18a9c2b9c1db808cf3aaca1d932eb8113/website/content/v1.15/reference/configuration/etcd/etcdcaconfig.md
+generated_from: https://github.com/HeimdallOS/heimdall/blob/cac505f7eaa9fa209298ffbef167b059c0d74aec/website/content/v1.15/reference/configuration/etcd/etcdcaconfig.md
 ---
 <!-- Generated from HeimdallOS/heimdall by scripts/import-reference.py. Licensed under MPL-2.0. Do not edit by hand. -->
 

@@ -1,7 +1,7 @@
 ---
 title: ImageVerificationConfig
 description: "ImageVerificationConfig configures image signature verification policy. Rules are evaluated in order, and the first rule matching the image applies. An image which matches no rule is allowed without verification. This makes a policy which only lists the registries to verify or to deny a way to catch mistakes, not a security boundary: the same image can be pulled under a different name from a registry alias, from a pull-through mirror, or from a copy pushed to any other registry, and none of those names match the rule. To enforce the policy against anyone able to choose the image reference (e.g. to create a pod), end the list with a catch-all rule denying every image not matched by the rules in front of it: ```yaml rules: # ... the rules for the allowed images - image: '*' deny: true ``` With such a rule in place, the images Talos itself runs (e.g. the kubelet, etcd, the installer) have to be matched by one of the rules in front of it as well."
-generated_from: https://github.com/HeimdallOS/heimdall/blob/f3c63eb18a9c2b9c1db808cf3aaca1d932eb8113/website/content/v1.15/reference/configuration/security/imageverificationconfig.md
+generated_from: https://github.com/HeimdallOS/heimdall/blob/cac505f7eaa9fa209298ffbef167b059c0d74aec/website/content/v1.15/reference/configuration/security/imageverificationconfig.md
 ---
 <!-- Generated from HeimdallOS/heimdall by scripts/import-reference.py. Licensed under MPL-2.0. Do not edit by hand. -->
 

@@ -1,7 +1,7 @@
 ---
 title: VolumeConfig
 description: "VolumeConfig is a system volume configuration document. Note: at the moment, only `STATE`, `EPHEMERAL`, `IMAGECACHE`, `ETCD`, `CRI`, `KUBELET` and `LOG` system volumes are supported. The `ETCD`, `CRI`, `KUBELET` and `LOG` volumes default to a directory under `EPHEMERAL`, and can be placed on a dedicated partition by specifying `provisioning`. The backing of these volumes (directory vs. dedicated partition) can only be chosen at cluster creation time: changing it on an already-provisioned node is not supported."
-generated_from: https://github.com/HeimdallOS/heimdall/blob/f3c63eb18a9c2b9c1db808cf3aaca1d932eb8113/website/content/v1.15/reference/configuration/block/volumeconfig.md
+generated_from: https://github.com/HeimdallOS/heimdall/blob/cac505f7eaa9fa209298ffbef167b059c0d74aec/website/content/v1.15/reference/configuration/block/volumeconfig.md
 ---
 <!-- Generated from HeimdallOS/heimdall by scripts/import-reference.py. Licensed under MPL-2.0. Do not edit by hand. -->
 

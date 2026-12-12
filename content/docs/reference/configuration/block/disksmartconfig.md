@@ -1,7 +1,7 @@
 ---
 title: DiskSMARTConfig
 description: "DiskSMARTConfig is a disk SMART monitoring configuration document. Disk SMART monitoring periodically collects SMART (Self-Monitoring, Analysis and Reporting Technology) health information from disks, exposed via the `SMARTStatus` resource (`talosctl get smart`). SMART collection is performed whenever this document is present in the machine configuration; remove the document to disable it. Disks in standby are never spun up just to be probed."
-generated_from: https://github.com/HeimdallOS/heimdall/blob/f3c63eb18a9c2b9c1db808cf3aaca1d932eb8113/website/content/v1.15/reference/configuration/block/disksmartconfig.md
+generated_from: https://github.com/HeimdallOS/heimdall/blob/cac505f7eaa9fa209298ffbef167b059c0d74aec/website/content/v1.15/reference/configuration/block/disksmartconfig.md
 ---
 <!-- Generated from HeimdallOS/heimdall by scripts/import-reference.py. Licensed under MPL-2.0. Do not edit by hand. -->
 

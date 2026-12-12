@@ -1,7 +1,7 @@
 ---
 title: FilesystemScrubConfig
 description: "FilesystemScrubConfig is a filesystem scrub configuration document. Filesystem scrub periodically checks mounted filesystems which support online scrubbing (currently XFS, via `xfs_scrub`) for metadata errors. Scrubbing is disabled by default; this document can adjust the default interval or enable scrubbing globally. Individual volumes can override the global settings via the `scrub` section of the volume configuration. Each volume is scrubbed at a stable, hash-derived time within the interval, which is different for each volume and each node, so that scrubs are spread out over time."
-generated_from: https://github.com/HeimdallOS/heimdall/blob/f3c63eb18a9c2b9c1db808cf3aaca1d932eb8113/website/content/v1.15/reference/configuration/block/filesystemscrubconfig.md
+generated_from: https://github.com/HeimdallOS/heimdall/blob/cac505f7eaa9fa209298ffbef167b059c0d74aec/website/content/v1.15/reference/configuration/block/filesystemscrubconfig.md
 ---
 <!-- Generated from HeimdallOS/heimdall by scripts/import-reference.py. Licensed under MPL-2.0. Do not edit by hand. -->
 
