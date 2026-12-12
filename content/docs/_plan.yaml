@@ -52,8 +52,8 @@ sections:
     - title: Install without internet access, from a local registry
       path: how-to/install-air-gapped.md
       query: talos image factory offline
-    - title: Build your own boot images
-      path: how-to/build-custom-images.md
+    - title: Build custom images from a recipe
+      path: how-to/custom-images.md
       query: talos image factory offline
 
   configure:
