@@ -58,6 +58,44 @@ refusing to reset: etcd would keep 1 of 3 members, but it needs 2 to keep quorum
 
 To reset control plane nodes one after another, reset one, let the cluster settle, and replace it as shown in [Replace a failed control plane node](/docs/how-to/replace-control-plane-node/) before you reset the next. Pass `--force-quorum-loss` only when you mean to destroy the cluster data, as in the drill in [Back up etcd and restore it](/docs/how-to/back-up-and-restore-etcd/).
 
+### When a control plane node does not answer
+
+etcd keeps a member in its list after the node behind it loses power or after a reset with `--graceful=false`. That member still counts towards the majority, although it no longer takes part in it. Before a reset, `talosctl` therefore asks every other etcd member for its status through the node it talks to, and counts a member that does not answer within four seconds as lost.
+
+We recorded this on 12 December 2026 on a second cluster of three control plane nodes (10.7.0.2 to 10.7.0.4) and one worker running HeimdallOS v1.15.0-dev.8 and Kubernetes v1.37.1, with `talosctl` built from [HeimdallOS/heimdall#80](https://github.com/HeimdallOS/heimdall/pull/80). To simulate a power loss, we paused the virtual machine of `rq-controlplane-1`. Twenty seconds later etcd still listed all three members:
+
+```console
+$ sudo pkill -STOP -f '[q]emu-system.*rq-controlplane-1'
+$ sleep 20
+$ talosctl -n 10.7.0.3 etcd members
+NODE       ID                 HOSTNAME            PEER URLS               CLIENT URLS             LEARNER
+10.7.0.3   12edff1177863181   rq-controlplane-2   https://10.7.0.3:2380   https://10.7.0.3:2379   false
+10.7.0.3   ab8c4cb3d6f590a7   rq-controlplane-3   https://10.7.0.4:2380   https://10.7.0.4:2379   false
+10.7.0.3   ebfbe8a7f88d4bc5   rq-controlplane-1   https://10.7.0.2:2380   https://10.7.0.2:2379   false
+```
+
+A reset of one more control plane node now leaves a single working member, and `talosctl` refuses it, naming the member that does not answer:
+
+```console
+$ talosctl -n 10.7.0.3 reset --graceful=false
+You are about to RESET (wipe) 1 node:
+
+  node      10.7.0.3  (rq-controlplane-2, control plane, one of 3 etcd members, version v1.15.0-dev.8)
+  before    stops all pods without draining the Kubernetes node (--graceful=false); the etcd member stays registered, remove it afterwards with talosctl etcd remove-member
+  wipes     the whole system disk /dev/vda  (every partition: boot files, machine configuration and all data)
+  after     the node shuts down and leaves the cluster; with no installed system left, it starts only from installation media or network boot
+
+Warning: after this, etcd will have 1 of 3 members (rq-controlplane-1 already does not answer) and loses quorum.
+This cannot be undone.
+refusing to reset: etcd would keep 1 of 3 members (rq-controlplane-1 already does not answer), but it needs 2 to keep quorum, so the cluster would stop accepting changes; nothing was changed. Pass --force-quorum-loss to go ahead anyway
+```
+
+A graceful reset of the same node and a reset of the third node `rq-controlplane-3` were refused in the same way. Earlier versions counted only the registered members, saw three of them and allowed this reset, which stopped the cluster ([HeimdallOS/heimdall#76](https://github.com/HeimdallOS/heimdall/issues/76)). Bring the missing node back, or remove its member with `talosctl etcd remove-member` and add a replacement, before you reset another control plane node. A `Reset` object created with kubectl, as in [Manage nodes with kubectl](/docs/how-to/manage-nodes-with-kubectl/), is checked on the node by the same rules and refused with the same message.
+
+![The paused control plane node and the refused resets, pauses shortened to three seconds](reset-member-down.gif)
+
+Recording: [reset-member-down.cast](reset-member-down.cast).
+
 ## Confirm a reset
 
 Without `--dry-run` and `--yes`, `talosctl` asks you to type the name of the node. For several nodes at once it asks for the text `reset N nodes`, with N the number of nodes, and any other answer cancels the command. Here we typed the wrong word first:
@@ -142,6 +180,9 @@ A reset or a wipe cannot be undone. To bring a reset node back, boot it from ins
 
 `refusing to reset: etcd would keep 1 of 3 members`
 : The reset would break etcd quorum. Reset fewer control plane nodes at once, or add a replacement first.
+
+`refusing to reset: etcd would keep 1 of 3 members (cp-1 already does not answer)`
+: Another control plane node is already lost. Bring it back, or remove its etcd member and add a replacement, then reset.
 
 `not confirmed: expected "...", got "..."`
 : You typed something other than the requested text. Nothing was changed; run the command again.
