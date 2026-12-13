@@ -1,0 +1,77 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright The HeimdallOS Authors.
+name: import-supply-chain
+"on":
+  schedule:
+    - cron: "43 * * * *"
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Completed source run; empty imports recent release and weekly check attempts
+        default: ""
+  pull_request:
+    paths:
+      - scripts/import-supply-chain.py
+      - scripts/test_import_supply_chain.py
+      - .github/workflows/import-supply-chain.yaml
+permissions:
+  contents: read
+concurrency:
+  group: import-supply-chain
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s scripts -p test_import_supply_chain.py
+  import:
+    if: github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - name: import current-attempt evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_RUN_ID: ${{ inputs.run_id }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if [[ -n "${INPUT_RUN_ID}" ]]; then
+            [[ "${INPUT_RUN_ID}" =~ ^[0-9]+$ ]] || exit 1
+            runs="${INPUT_RUN_ID}"
+          else
+            runs="$(for workflow in heimdall-release.yaml heimdall-release-verification.yaml heimdall-reproducible.yaml heimdall-scorecard.yaml; do
+              gh run list -R HeimdallOS/heimdall --workflow "${workflow}" --status completed --limit 20 --json databaseId,event --jq '.[] | select(.event != "pull_request") | .databaseId'
+            done)"
+          fi
+          branch="reports/supply-chain-$(date -u +%G-W%V)"
+          if git ls-remote --exit-code --heads origin "${branch}" >/dev/null; then
+            git fetch origin "${branch}"
+            git checkout -b "${branch}" FETCH_HEAD
+            git merge --no-edit --signoff origin/main -m 'chore(reports): merge main' -m 'Assisted-by: LLM'
+          else
+            git checkout -b "${branch}"
+          fi
+          for run in ${runs}; do
+            python3 scripts/import-supply-chain.py --run "${run}"
+          done
+          git add reports
+          git diff --cached --quiet && exit 0
+          git commit -s -m 'feat(reports): import supply-chain check attempts' -m 'Assisted-by: LLM'
+          git push origin "${branch}"
+          gh workflow run site.yaml -R HeimdallOS/heimdallos.github.io --ref "${branch}"
+          if [[ -z "$(gh pr list -R HeimdallOS/heimdallos.github.io --head "${branch}" --state open --json number --jq '.[].number')" ]]; then
+            gh pr create -R HeimdallOS/heimdallos.github.io --base main --head "${branch}" \
+              --title 'feat(reports): import supply-chain evidence' \
+              --body 'Imports completed release, verification, Scorecard and reproducibility attempts. Preserves current-attempt scanner output and comparison artifacts; failed preparation does not imply that the checks ran.'
+          fi
