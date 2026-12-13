@@ -86,6 +86,10 @@ sections:
       in_progress: docs/day-2-operations
     - title: System extensions
       path: how-to/system-extensions.md
+    - title: The HeimdallOS kernel candidate
+      path: explanation/our-kernel.md
+    - title: Build a module extension for the kernel candidate
+      path: how-to/build-kernel-extensions.md
     - title: Kernel modules, sysctls and kubelet settings
       path: how-to/kernel-and-kubelet.md
 

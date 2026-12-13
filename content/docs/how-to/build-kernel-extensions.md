@@ -20,6 +20,15 @@ For a persistent identity, a maintainer must enroll the public certificate and p
 
 The `kernel-candidate` workflow builds one native architecture per manual run. It builds the kernel twice with the same key, compares installed file contents, then builds the extension against that build tree. The kernel, SDK and extension are published only when publication is selected and all preceding steps pass.
 
+To start a reviewed candidate build, select its source ref and one architecture:
+
+```bash
+gh workflow run heimdall-kernel.yaml -R HeimdallOS/heimdall \
+  --ref "$REVIEWED_REF" -f architecture=arm64 -f publish=true
+```
+
+Use `amd64` for a separate native run. Keep only one kernel or board run active at a time. Inspect the completed job and retain its `kernel-<architecture>-<run-id>` evidence artifact before using any package reference. A failed or cancelled run is not a published candidate.
+
 The template lives under `kernel/extensions/v4l2loopback/`. Its compilation stage has no signing secret. A clean SDK stage receives only the compiled module and licence file; it checks the module format before mounting the key for signing. Review all source and build steps before granting access to a persistent identity.
 
 Use the resulting `kernel.release`, configuration, `Module.symvers`, certificate fingerprint and immutable package references as one set. Never substitute an SDK merely because its numeric kernel version matches. Configuration and exported symbol versions are part of compatibility.
