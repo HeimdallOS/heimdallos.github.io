@@ -19,7 +19,7 @@ gh workflow run import-supply-chain.yaml -R HeimdallOS/heimdallos.github.io -f r
 
 A report ID includes both the source run ID and attempt number. Pull-request checks and all-skipped registration runs are excluded. A rerun receives a new report, and scanner or comparison artifacts created before that attempt are rejected. Expired or oversized artifacts are reported as unavailable, not as passing checks.
 
-For release scans, the public report retains the raw scanner archive and counts remaining fixable HIGH/CRITICAL findings after applicable VEX. Unknown and lower severities remain available in that archive. For reproducibility checks, it retains the comparison archive, including diffoscope output when produced.
+For release scans, the public report retains the raw scanner archive and counts remaining fixable HIGH/CRITICAL findings after applicable VEX. Unknown and lower severities remain available in that archive. For reproducibility checks, it retains the comparison archive, including diffoscope output when produced. Scorecard SARIF and release-verification logs are retained when available.
 
 ## Verified import
 
@@ -27,7 +27,7 @@ The importer was run in Rivendell `dev2` against [candidate attempt 49087745598]
 
 [Terminal recording](import.cast) and [imported report](/reports/supply-chain-49087745598-1/).
 
-The workflow remains proposed until its accompanying pull request merges. Its first manual workflow execution is recorded separately; the pod import above does not prove that a schedule has fired.
+The [manual workflow run](https://github.com/HeimdallOS/heimdallos.github.io/actions/runs/49088962659) also passed and opened a report pull request for the earlier failed release dry-run. This verifies dispatch and report creation; it does not prove that a schedule has fired.
 
 ## Reviewing and undoing an import
 
