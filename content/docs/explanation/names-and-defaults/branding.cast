@@ -1,0 +1,6 @@
+{"version": 2, "width": 120, "height": 30, "timestamp": 1797134150, "env": {"SHELL": "/bin/bash", "TERM": "unknown"}}
+[0.140911, "o", "NAME=\"HeimdallOS\"\r\n"]
+[0.142928, "o", "ID_LIKE=talos\r\n"]
+[0.26549, "o", "$ talosctl read /etc/os-release\r\nNAME=\"HeimdallOS\"\r\nID=heimdallos\r\nID_LIKE=talos\r\nVERSION_ID=v1.15.0-e2e.136\r\nPRETTY_NAME=\"HeimdallOS (v1.15.0-e2e.136)\"\r\nHOME_URL=\"https://heimdallos.github.io/\"\r\nBUG_REPORT_URL=\"https://github.com/HeimdallOS/heimdall/issues\"\r\nVENDOR_NAME=\"The HeimdallOS Authors\"\r\nVENDOR_URL=\"https://heimdallos.github.io/\"\r\n$ talosctl get kubeletspec -o jsonpath={.spec.image}\r\nghcr.io/siderolabs/kubelet:v1.38.0-rc.1\r\n$ talosctl version\r\n"]
+[0.312741, "o", "Client:\r\n\tTag:         v1.15.0-e2e.136\r\n\tSHA:         de714598\r\n\tBuilt:       \r\n\tGo version:  go1.27.5\r\n\tOS/Arch:     linux/amd64\r\nServer:\r\n"]
+[0.332269, "o", "\tNODE:        172.20.1.2\r\n\tTag:         v1.15.0-e2e.136\r\n\tSHA:         de714598\r\n\tBuilt:       \r\n\tGo version:  go1.27.5\r\n\tOS/Arch:     linux/amd64\r\n\tEnabled:     RBAC\r\n"]
