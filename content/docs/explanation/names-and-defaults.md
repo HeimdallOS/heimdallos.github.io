@@ -4,11 +4,15 @@ description: Why new HeimdallOS nodes get heimdall- hostnames and run the kubele
 weight: 30
 verified: v1.15.0-e2e.109, 2026-12-12
 ---
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Copyright The HeimdallOS Authors. -->
 A new HeimdallOS node that generates its own hostname calls itself `heimdall-xxx-yyy`, and a new machine configuration runs the kubelet from `ghcr.io/heimdallos/kubelet`. A node that you upgrade from Talos, keeps its `talos-xxx-yyy` hostname and the kubelet image its configuration names. Names that belong to the API, such as the `*.talos.dev` resource types, `talosctl` and the configuration fields, have not changed at all.
 
 HeimdallOS changed these names for two reasons. Talos is a trademark of Sidero Labs, so HeimdallOS does not present itself to users as Talos: not in hostnames, not in boot menus and not in its messages. And a node should not pull its software from Sidero's registry unless its configuration asks for that, which is why HeimdallOS builds its own kubelet image. Everything an existing cluster depends on stays as it was, because changing node identities during an upgrade would disrupt the cluster.
 
 This page explains each change and shows what we saw in the end-to-end test that checks it. The fresh-install and Talos v1.14.8 migration checks passed in [run 48977757172](https://github.com/HeimdallOS/heimdall/actions/runs/48977757172) on 12 December 2026, using v1.15.0-e2e.109. The full run failed while creating the separate previous-HeimdallOS cluster; it does not establish that upgrade path.
+
+![Generated hostnames on a fresh install](names-and-defaults/fresh-hostname.gif)
 
 ## Generated hostnames
 
