@@ -66,7 +66,7 @@ def main():
     artifacts = api(f"repos/{REPO}/actions/runs/{run['id']}/artifacts?per_page=100")["artifacts"]
     retained = []
     for artifact in artifacts:
-        if artifact["name"] not in {"release-security-evidence", "reproducibility-comparison"} or not current_artifact(artifact, run):
+        if artifact["name"] not in {"release-security-evidence", "reproducibility-comparison", "scorecard", "release-verification"} or not current_artifact(artifact, run):
             continue
         raw = subprocess.check_output(["gh", "api", f"repos/{REPO}/actions/artifacts/{artifact['id']}/zip"])
         target = ROOT / "reports/evidence" / report_id / f"{artifact['name']}.zip"
@@ -76,6 +76,13 @@ def main():
         link = f"/reports/evidence/{report_id}/{target.name}"
         report.setdefault("evidence", []).append({"name": artifact["name"], "link": link})
         retained.append(artifact["name"])
+        if artifact["name"] == "scorecard":
+            with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+                count = sum(len(run.get("results", [])) for name in archive.namelist() if name.endswith(".sarif")
+                            for run in json.loads(archive.read(name)).get("runs", []))
+            report["suites"].append({"name": "OpenSSF Scorecard findings", "status": "failed" if count else "passed",
+                                     "passed": 0, "failed": count, "skipped": 0, "unit": "SARIF entries",
+                                     "link": link, "notes": "Repository-practice findings, not a count of distinct CVEs."})
         if artifact["name"] != "release-security-evidence":
             continue
         with zipfile.ZipFile(io.BytesIO(raw)) as archive:
