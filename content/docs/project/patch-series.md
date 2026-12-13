@@ -2,7 +2,7 @@
 title: Why HeimdallOS keeps features outside the base OS
 description: The 48-patch audit, its measured upstream exposure, and the checks required before moving features into extensions or separate services.
 weight: 35
-verified: main, 2026-12-13
+verified:
 ---
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <!-- Copyright The HeimdallOS Authors. -->
@@ -19,11 +19,13 @@ The node API could become an extension beside apid. Today it calls machined hand
 
 The kubelet image recipe already runs outside node code. Moving it to image-builder would reduce repository wiring, while keeping upstream Kubernetes binaries. Discovery and branding follow-ups must wait for the release owners' changes. The audit describes these moves; it does not claim they have shipped.
 
+This source audit has no release verification badge: it did not run a release on a cluster.
+
 ## What was checked
 
-On 13 December, the audit's 48 file and line totals were checked against Git in development pod `dev`; their union contained 692 paths. The complete series merged textually with upstream main `322dbaec6899773660400d44b533c0038314f0f7` in a `git merge-tree` probe. That probe returned tree `12c62f33b57c43f0daaec74a4c07dd8d29a87876` with exit status 0. The [terminal recording](patch-series/audit.cast) also records the documentation commit and passing lint and license checks.
+On 13 December, the audit's 48 file and line totals were checked against Git in development pod `dev`; their union contained 692 paths. The complete series merged textually with upstream main `322dbaec6899773660400d44b533c0038314f0f7` in a `git merge-tree` probe. That probe returned tree `12c62f33b57c43f0daaec74a4c07dd8d29a87876` with exit status 0. The [terminal recording](/docs/project/patch-series/audit.cast) also records the documentation commit and passing lint and license checks.
 
-![Recorded merge probe and documentation checks](patch-series/audit.gif)
+![Recorded merge probe and documentation checks](/docs/project/patch-series/audit.gif)
 
 A clean textual merge does not prove compilation, boot or individual patch replay. The audit measures upstream path activity from 13 September through the recorded upstream revision as a prioritization aid. It does not call those edits conflicts. See the [imported audit checks](/reports/w3-slim-audit-2026-12-13/) for CI evidence; OS suites that did not run remain marked as not run.
 
