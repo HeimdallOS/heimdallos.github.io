@@ -17,7 +17,10 @@ public checks, with its own build, signing and release pipeline.
 [PR 108](https://github.com/HeimdallOS/heimdall/pull/108) merged after thirteen
 tooling tests, lint, license checks, the full Go unit suite and the registry
 resolver race test passed. The [recovered validation report](/reports/upstream-sync-validation-recovered/)
-retains the earlier GHCR failures as history. The workflow is installed on main;
+retains the earlier GHCR failures as history. The post-merge main build passed
+its full unit suite, but its race-test prerequisite hit a GHCR TLS handshake
+timeout; that infrastructure failure is included in the same report.
+The workflow is installed on main;
 the first explicit main-branch trial completed on 13 December 2026.
 Scheduled execution remains unverified while GitHub cron delivery is unavailable.
 
