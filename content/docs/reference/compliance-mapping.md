@@ -34,7 +34,7 @@ A Kubernetes conformance result concerns Kubernetes behavior. It is not a securi
 
 CIS results retain raw pass, fail and warning counts. A file-path mismatch is still a finding until someone verifies the effective configuration. The versioned `tests/compliance/cis-exceptions.yaml` annotates the absent kubeadm service drop-in for check 4.1.1. The raw failure remains visible; equivalent service controls still need review. Warnings require review and appear in the report's skipped column.
 
-Kubescape counts controls separately for NSA/CISA, MITRE ATT&CK and CIS. Some controls need host sensor data or manual review; skipped controls do not provide positive evidence. The inspected Kubescape 4.0.21 framework catalogue has no DISA STIG policy. DISA STIG remains a gap pending a reviewed policy source.
+Kubescape counts controls separately for NSA/CISA, MITRE ATT&CK and CIS. Some controls need host sensor data or manual review; skipped controls do not provide positive evidence. The inspected Kubescape 4.0.21 framework catalogue has no DISA STIG policy. DISA STIG is not covered: no reviewed policy source is available. No rules are invented, and CIS results do not substitute for DISA STIG.
 
 FIPS 140-3 userspace verification is also a gap. The [design note](https://github.com/HeimdallOS/heimdall/blob/ci/compliance/docs/design/fips-userspace.md) describes the optional build and per-service runtime work still required. An ordinary release is not described as FIPS-enabled.
 
