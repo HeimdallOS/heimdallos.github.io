@@ -1,0 +1,7 @@
+{"version": 2, "width": 80, "height": 24, "timestamp": 1797132988, "env": {"SHELL": null, "TERM": null}}
+[0.010087, "o", "7b1bf5b3544a7a273b7a253fcfd18e999fe21c33\r\n"]
+[0.047969, "o", "12c62f33b57c43f0daaec74a4c07dd8d29a87876\r\n"]
+[0.066765, "o", "No HeimdallOS Go files to lint.\r\n"]
+[0.076771, "o", "Checking DCO sign-off for 250074e734eb92e468d78d5ed675eb1d01f5e37d..HEAD\r\n"]
+[0.105877, "o", "Checking license headers for 250074e734eb92e468d78d5ed675eb1d01f5e37d..HEAD\r\n"]
+[0.171805, "o", "DCO and license headers are in order.\r\n"]

@@ -19,6 +19,35 @@ REPO = "HeimdallOS/heimdall"
 ARTIFACTS = {"scenarios": "scenario-report", "redteam": "redteam-report", "agent-role-review": None}
 
 
+
+def publish_recordings(public, artifacts, run_id):
+    recordings = {str(a["id"]): a for a in artifacts
+                  if a["name"].startswith("recording-") and not a["expired"]}
+    for scenario in public.get("scenarios", []):
+        url = scenario.get("recording")
+        if not url or "/artifacts/" not in url:
+            continue
+        artifact_id = url.rsplit("/", 1)[-1]
+        scenario["recording"] = None
+        if artifact_id not in recordings:
+            scenario["notes"] += " Recording artifact is unavailable."
+            continue
+        data = import_run.get(f"/repos/{REPO}/actions/artifacts/{artifact_id}/zip", binary=True)
+        if not data:
+            scenario["notes"] += " Recording artifact is unavailable."
+            continue
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            names = [n for n in archive.namelist() if n.endswith(".cast")]
+            if len(names) != 1 or archive.getinfo(names[0]).file_size > 50_000_000:
+                raise SystemExit("expected one bounded terminal recording")
+            recording = archive.read(names[0])
+        name = f"run-{run_id}-artifact-{artifact_id}.cast"
+        target = ROOT / "content/docs/project/testing" / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(recording)
+        scenario["recording"] = f"https://heimdallos.github.io/docs/project/testing/{name}"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=int)
@@ -44,6 +73,7 @@ def main():
                     if len(names) != 1 or archive.getinfo(names[0]).file_size > 10_000_000:
                         raise SystemExit("expected one bounded public report JSON")
                     public = json.loads(archive.read(names[0]))
+                publish_recordings(public, artifacts, args.run)
     version = (public or {}).get("version", "main")
     notes = "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes."
     if artifact_name and public is None:

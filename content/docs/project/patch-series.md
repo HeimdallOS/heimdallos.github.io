@@ -1,0 +1,46 @@
+---
+title: Why HeimdallOS keeps features outside the base OS
+description: The 48-patch audit, its measured upstream exposure, and the checks required before moving features into extensions or separate services.
+weight: 35
+verified:
+---
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Copyright The HeimdallOS Authors. -->
+
+HeimdallOS puts its features in separate services, system extensions, clients and cluster add-ons wherever those interfaces can preserve behavior. Keeping the inherited OS changes small makes upstream updates easier to review. Runtime patches remain for bug fixes and requirements that external interfaces cannot meet.
+
+The [patch audit](https://github.com/HeimdallOS/heimdall/blob/7cdfbc913/docs/process/patch-series.md) reviews 48 first-parent patches at source `8c1630f5b09e4c51e73c22f9aab28dd5993e4858`. Together they touch 692 distinct files. Each row gives a placement decision, added and deleted lines, and upstream activity; the appendix lists every touched file. These are measurements of that snapshot, not a count of the current release's patches.
+
+## What the audit found
+
+The hypervisor removal touches 426 files and has the greatest measured overlap with upstream changes. HeimdallOS excluded it to reduce base-node scope and avoid its new, unstable test surface; optional virtualization belongs in a separately installed extension or cluster add-on. A smaller build switch could preserve dormant upstream source, but it must still reject unsupported configuration and API requests and avoid starting hypervisor services. This switch has not been implemented or boot-tested.
+
+The node API could become an extension beside apid. Today it calls machined handlers directly and reads local credentials. Moving it requires authenticated API adapters and separately provisioned credentials, with tests for authorization, rotation and operation during a Kubernetes API outage.
+
+The kubelet image recipe already runs outside node code. Moving it to image-builder would reduce repository wiring, while keeping upstream Kubernetes binaries. Discovery and branding follow-ups must wait for the release owners' changes. The audit describes these moves; it does not claim they have shipped.
+
+This source audit has no release verification badge: it did not run a release on a cluster.
+
+## What was checked
+
+On 13 December, the audit's 48 file and line totals were checked against Git in development pod `dev`; their union contained 692 paths. The complete series merged textually with upstream main `322dbaec6899773660400d44b533c0038314f0f7` in a `git merge-tree` probe. That probe returned tree `12c62f33b57c43f0daaec74a4c07dd8d29a87876` with exit status 0. The [terminal recording](/docs/project/patch-series/audit.cast) also records the documentation commit and passing lint and license checks.
+
+![Recorded merge probe and documentation checks](/docs/project/patch-series/audit.gif)
+
+A separate pod check applied all 48 deltas in order with `git apply --3way --cached` in an isolated index. Each application exited 0 and the final tree matched the merge probe. These textual checks do not prove compilation or boot. The audit measures upstream path activity from 13 September through the recorded upstream revision as a prioritization aid. It does not call those edits conflicts. See the [imported audit checks](/reports/w3-slim-audit-2026-12-13/) for CI evidence; OS suites that did not run remain marked as not run.
+
+The first hypervisor reduction has a prerequisite: the compliance checker currently rejects an unchanged upstream MPL source file restored as an added path. An isolated pod probe reproduced that failure. The compliance owner must add provenance-aware restoration handling; inherited files must keep their MPL notice.
+
+## Frequently asked questions
+
+### Does this change an existing cluster?
+
+No. The audit changes documentation. Each implementation needs its own tests and recorded live run before release.
+
+### Will moving files reduce the historical patch count?
+
+Appending another commit does not remove earlier commits. The series report must compare a normalized active series or the remaining inherited-file delta at the same base and target. A lower historical patch count is not claimed here.
+
+### What stays compatible?
+
+The node API and machine configuration formats remain compatible. Machine-readable identifiers stay intact; user-facing names use HeimdallOS. Moving a service must preserve its authorization and failure behavior as well as successful requests.
