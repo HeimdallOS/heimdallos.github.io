@@ -1,0 +1,74 @@
+---
+title: How HeimdallOS is tested
+description: What inventory, unit tests, QEMU scenarios, security attacks, formal models, and compliance checks prove, and where to read their results.
+weight: 30
+verified: v1.15.0-heimdall.1, 2026-12-13
+---
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Copyright The HeimdallOS Authors. -->
+
+HeimdallOS combines code checks with tests on running clusters because a passing unit test cannot show that a node boots or that a cluster survives losing its etcd leader. The [test reports](/reports/) name the commit and workflow behind each result. A missing run is shown as not run; a scheduled workflow is not evidence that a check passed.
+
+## What each check covers
+
+| Check | What it establishes | Limit |
+|---|---|---|
+| Feature inventory | Maps API methods, configuration fields, controllers, resources, and commands to tests | An inventory entry alone does not prove that the feature works |
+| Unit tests and linters | Exercise functions, check race conditions where enabled, and check code and license rules | They do not boot the operating system |
+| QEMU end-to-end tests | Boot real nodes and exercise their APIs and Kubernetes | Nested virtual machines do not cover every physical device |
+| Fault scenarios | Run workloads while nodes lose power, network connectivity, storage space, or configuration | Each verdict applies to the recorded topology and faults |
+| Security stand | Tests authentication, authorization, secret exposure, and workload isolation on release images | A round with no findings is not a proof of absence of vulnerabilities |
+| Formal verification | Checks the stated invariants of bounded models, including reset quorum decisions | The model's assumptions and correspondence to code remain review obligations |
+| Compliance and conformance | Compare cluster behavior or configuration with a named test suite | Certification requires the corresponding completed run and evidence |
+
+The [source inventory](https://github.com/HeimdallOS/heimdall/blob/main/tests/inventory/inventory.yaml) records the surfaces under test. Formal verification reports are included in [the report index](/reports/); each names its model, configuration, expected outcome, and explored states. An expected counterexample tests whether the model detects a known unsafe behavior.
+
+## A recorded fault run
+
+The [scenario report](/reports/2026-12-13-v1.15.0-dev.8-832b170/) preserves both passes and failures. The [12 December scenario run](https://github.com/HeimdallOS/heimdall/actions/runs/48977274753) tested v1.15.0-dev.8. The `etcd.partition` and `storage.ephemeral-full` scenarios passed. Six scenarios failed: bad-patch rollback, etcd member loss, etcd quorum loss, reboot under load, KubeSpan NAT, and upgrade rollback. These results do not describe the later heimdall.1 release.
+
+![Etcd partition scenario on v1.15.0-dev.8](etcd-partition.gif)
+
+The [etcd partition recording](etcd-partition.cast) comes from that run. It records the cluster operations and invariant checks. The scenario runner also saves a verdict, probe measurements, and node logs. The faults and runner are being reviewed in [PR #50](https://github.com/HeimdallOS/heimdall/pull/50); the failed checks remain unresolved until a corrected run supplies evidence.
+
+A failure can expose an operating-system defect or a mistaken test. In this run, rebooting a worker failed when the client tried to fetch a kubeconfig from the worker API, which only serves kubeconfigs on control plane nodes. The useful result is the reproducible failure and its cause, not a green badge obtained by relaxing an invariant.
+
+## Security evidence
+
+The [13 December deterministic round](https://github.com/HeimdallOS/heimdall/actions/runs/49057973309) completed successfully against v1.15.0-heimdall.1. It recorded 78 passes, four informational checks, no errors, and no findings across 82 attempts. The agent did not run. Its [report](/reports/2026-12-13-v1.15.0-heimdall.1-6026b1b/) records the workflow outcome.
+
+The security stand creates disposable QEMU clusters and runs deterministic attacks against their node and Kubernetes APIs. Detailed findings remain private until a fix ships. Public reports contain counts and outcomes; encrypted artifacts are for the maintainers listed as recipients.
+
+Agent exploration is additional coverage. Without a configured provider token, deterministic checks must still run and the report must state that the agent was skipped. The [security stand design](https://github.com/HeimdallOS/heimdall/blob/main/docs/design/0003-security-stand.md) describes the threat models and handling of findings.
+
+## Advisory PR reviews
+
+[PR #104](https://github.com/HeimdallOS/heimdall/pull/104) adds agent-proof role reviews. Security and SRE cover node API, machine configuration, installer, reset, upgrade, and boot changes. Red-team covers workflow and tooling changes. Maintainer covers other changes above 200 changed lines.
+
+The [manual no-token run](https://github.com/HeimdallOS/heimdall/actions/runs/49058904884) completed successfully and posted one comment on the PR:
+
+> Selected roles: red-team.
+>
+> Skipped: neither agent token is configured. Deterministic CI still runs.
+
+With a token, the review uses Claude Code or Copilot CLI. It accepts a finding only when its quoted source matches the named file and line at the reviewed commit. This checks the evidence location, not the truth of the model's conclusion. Review failures and findings are advisory. Forks do not receive provider secrets.
+
+## Where checks run
+
+Builds, tests, and linters run on Linux development pods or CI runners. QEMU jobs use runners with KVM and destroy their test clusters afterward. Pull-request checks provide fast feedback; full fault scenarios and deterministic security rounds are intended to run nightly. Weekly and release-candidate checks add agent exploration.
+
+Read the workflow's actual run before relying on its schedule. Scheduled workflows had stopped firing in December; manual dispatch is needed to verify them. Release jobs take priority over fault and security experiments on shared runners.
+
+## Frequently asked questions
+
+### Does a green workflow mean the release passed every check?
+
+No. Check the suites in the report. Skipped and not-run suites provide no evidence of a pass. A report-generation job can succeed even when a scenario in the same workflow fails.
+
+### Does the security stand publish working attacks?
+
+No. Public summaries omit undisclosed vulnerability details. Maintainers receive encrypted results and disclose confirmed findings with the release that fixes them.
+
+### Can a scenario be quarantined?
+
+Only with a tracking issue and evidence explaining the failure. Quarantine does not turn a failed scenario into a passing one.
