@@ -1,0 +1,207 @@
+{
+  "schema": 1,
+  "id": "scenarios-49069168637-3",
+  "title": "v1.15.0-heimdall.1 at 7a656db",
+  "version": "v1.15.0-heimdall.1",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "7a656dbc76f070dd94b99a785f84c4c26fcab822",
+  "date": "2026-12-13T08:17:45Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49069168637"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes.",
+  "suites": [
+    {
+      "name": "scenarios / storage.ephemeral-full",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49069168637/job/150980421816",
+      "commit": "7a656dbc76f070dd94b99a785f84c4c26fcab822",
+      "ref": "feat/scenario-runner",
+      "date": "2026-12-13T07:50:34Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49069168637/job/150980422288",
+      "commit": "7a656dbc76f070dd94b99a785f84c4c26fcab822",
+      "ref": "feat/scenario-runner",
+      "date": "2026-12-13T05:00:51Z",
+      "notes": "Skipped packages have no test files."
+    },
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49069168637/job/150980422291",
+      "commit": "7a656dbc76f070dd94b99a785f84c4c26fcab822",
+      "ref": "feat/scenario-runner",
+      "date": "2026-12-13T04:57:25Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / upgrade.rollback",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49069168637/job/150980422465",
+      "commit": "7a656dbc76f070dd94b99a785f84c4c26fcab822",
+      "ref": "feat/scenario-runner",
+      "date": "2026-12-13T06:53:37Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / network.kubespan-nat",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49069168637/job/150980422553",
+      "commit": "7a656dbc76f070dd94b99a785f84c4c26fcab822",
+      "ref": "feat/scenario-runner",
+      "date": "2026-12-13T06:37:32Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / etcd.quorum-loss",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49069168637/job/150980422971",
+      "commit": "7a656dbc76f070dd94b99a785f84c4c26fcab822",
+      "ref": "feat/scenario-runner",
+      "date": "2026-12-13T06:09:02Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / lifecycle.reboot-under-load",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49069168637/job/150980423042",
+      "commit": "7a656dbc76f070dd94b99a785f84c4c26fcab822",
+      "ref": "feat/scenario-runner",
+      "date": "2026-12-13T06:22:38Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / etcd.member-loss",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49069168637/job/150980446887",
+      "commit": "7a656dbc76f070dd94b99a785f84c4c26fcab822",
+      "ref": "feat/scenario-runner",
+      "date": "2026-12-13T05:23:05Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / etcd.partition",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49069168637/job/150980457513",
+      "commit": "7a656dbc76f070dd94b99a785f84c4c26fcab822",
+      "ref": "feat/scenario-runner",
+      "date": "2026-12-13T05:54:12Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / report",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49069168637/job/150984807489",
+      "commit": "7a656dbc76f070dd94b99a785f84c4c26fcab822",
+      "ref": "feat/scenario-runner",
+      "date": "2026-12-13T07:50:50Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [
+    {
+      "name": "etcd.member-loss: Lose the control plane node that leads etcd and bring it back",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-49069168637-artifact-16657838271.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49069168637",
+      "notes": "Cluster: QEMU, ha-3cp-3w, 172.20.20.0/24. HeimdallOS v1.15.0-heimdall.1. Took 13m0s."
+    },
+    {
+      "name": "etcd.partition: Cut the etcd leader off from the other control plane nodes and heal the partition",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-49069168637-artifact-16659486670.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49069168637",
+      "notes": "Cluster: QEMU, ha-3cp-3w, 172.20.21.0/24. HeimdallOS v1.15.0-heimdall.1. Took 11m0s."
+    },
+    {
+      "name": "etcd.quorum-loss: Lose two of three control plane nodes with their disks and restore etcd from a snapshot",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-49069168637-artifact-16659676880.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49069168637",
+      "notes": "Cluster: QEMU, ha-3cp-3w, 172.20.22.0/24. HeimdallOS v1.15.0-heimdall.1. Took 11m0s."
+    },
+    {
+      "name": "lifecycle.reboot-under-load: Reboot every node in turn while the workloads run",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-49069168637-artifact-16660690797.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49069168637",
+      "notes": "Cluster: QEMU, ha-3cp-3w, 172.20.23.0/24. HeimdallOS v1.15.0-heimdall.1. Took 11m0s."
+    },
+    {
+      "name": "network.kubespan-nat: Join a worker behind NAT to the cluster through KubeSpan",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-49069168637-artifact-16660896803.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49069168637",
+      "notes": "Cluster: QEMU, ha-3cp-3w, 172.20.24.0/24. HeimdallOS v1.15.0-heimdall.1. Took 13m0s."
+    },
+    {
+      "name": "storage.ephemeral-full: Fill the EPHEMERAL volume of a worker; the node evicts pods, stays up and recovers",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-49069168637-artifact-16663257739.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49069168637",
+      "notes": "Cluster: QEMU, ha-3cp-3w, 172.20.25.0/24. HeimdallOS v1.15.0-heimdall.1. Took 15m0s."
+    },
+    {
+      "name": "upgrade.rollback: Upgrade every node under load, then roll a control plane node and a worker back",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-49069168637-artifact-16660907596.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49069168637",
+      "notes": "Cluster: QEMU, ha-3cp-3w, 172.20.26.0/24. HeimdallOS v1.15.0-dev.8. Took 12m0s."
+    }
+  ],
+  "coverage": {
+    "percent": 2.65,
+    "link": null,
+    "verified_live": {
+      "percent": 2.65,
+      "covered": 82,
+      "total": 3088,
+      "notes": "inventory elements named in covers: of scenarios that passed on a live cluster"
+    }
+  }
+}

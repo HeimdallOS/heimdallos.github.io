@@ -30,4 +30,5 @@ The [configuration report](/reports/2026-12-13-config-corpus/) and
 | Cluster API Talos providers | Controllers generate configuration that a booted node accepts | Configuration generation/apply fallback; no infrastructure lifecycle claim |
 
 The migration guide links the terminal recordings and lists the pinned tool
-versions. Omni is outside this matrix.
+versions. Client generation uses the legacy 1.13 configuration contract;
+ecosystem tools generate their own document formats. Omni is outside this matrix.
