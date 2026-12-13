@@ -58,6 +58,8 @@ CIS check 4.1.1 looked for `/etc/systemd/system/kubelet.service.d/10-kubeadm.con
 
 ![Live control-plane service and file inspection](compliance-checks/cis-layout.gif)
 
+![Live worker service and file inspection](compliance-checks/cis-layout-worker.gif)
+
 Download the [control-plane recording](compliance-checks/cis-layout.cast) and [worker recording](compliance-checks/cis-layout-worker.cast). These are read-only inspections of the disposable test cluster.
 
 ## Schedule and publication
