@@ -63,10 +63,10 @@ python3 hack/heimdall/upstream/sync.py --branch main --dry-run --output /tmp/w3-
 {"clean": 49}
 ```
 
-![Recorded patch-series trial](upstream-sync/trial.gif)
+![Recorded patch-series trial](trial.gif)
 
-Download the [terminal recording](upstream-sync/trial.cast) and
-[full patch report](upstream-sync/patch-series.json). The
+Download the [terminal recording](trial.cast) and
+[full patch report](patch-series.json). The
 [workflow report](/reports/upstream-trial-49062016792/) comes from an explicit
 Actions dispatch. Scheduled workflows had not fired since 11 December; a cron
 configuration alone is not evidence of execution.
