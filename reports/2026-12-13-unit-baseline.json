@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "id": "2026-12-13-unit-baseline",
+  "title": "Unit test baseline before the compatibility fixes",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "588cdd2201556595115fed62d2038218876d96a1",
+  "date": "2026-12-13T03:07:37Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49058280255"
+  ],
+  "notes": "Full unit suite at the start of wave 3. Kubernetes template and imager profile expectations still used upstream names; the image tag resolver test failed on a GHCR TLS handshake timeout. No tests were quarantined. This run does not establish client, booted-node, or ecosystem compatibility.",
+  "suites": [
+    {
+      "name": "build-and-test / build",
+      "status": "failed",
+      "passed": 347,
+      "failed": 3,
+      "skipped": 22,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49058280255/job/150903561691",
+      "commit": "588cdd2201556595115fed62d2038218876d96a1",
+      "ref": "ci/own-runner-build",
+      "date": "2026-12-13T02:59:47Z",
+      "notes": "Skipped packages have no test files."
+    },
+    {
+      "name": "QEMU cluster tests",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "Kubernetes conformance",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "upgrade and rollback",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "govulncheck",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "osv-scanner",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "CodeQL",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    }
+  ],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
