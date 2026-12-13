@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "kernel-board-49074975284",
+  "title": "Arm64 image assembly: extension archive format failure",
+  "version": "kernel-candidate",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "dde759c24043fb1fbb688e7813ffdc7395dcfbd9",
+  "date": "2026-12-13T06:15:57Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49074975284"
+  ],
+  "notes": "The native imager built successfully with the published HeimdallOS kernel. Image assembly then rejected the OCI/Docker archive supplied to tarballPath, which expects filesystem contents. Pi structure and generic QEMU boot checks did not run. The workflow is being corrected to export the extension filesystem; kernel and signed module bytes are unchanged.",
+  "suites": [
+    {
+      "name": "raspberrypi-candidate / images",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49074975284/job/150956775016",
+      "commit": "dde759c24043fb1fbb688e7813ffdc7395dcfbd9",
+      "ref": "ci/w3-kernel-dispatch",
+      "date": "2026-12-13T06:15:12Z",
+      "notes": ""
+    }
+  ],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
