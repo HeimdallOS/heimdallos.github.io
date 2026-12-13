@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "2026-12-13-branding-unit-recovery",
+  "title": "Branding assertions: complete unit build passed",
+  "version": "test/w3-branding-assertions",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "002decf651425762abe6e01e2c14deb759f665f0",
+  "date": "2026-12-13T07:40:45Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49068193848"
+  ],
+  "notes": "Attempt 3 passed after two earlier GHCR TLS failures, which are retained in the release-build-network report. PR 122 changes assertions only and is now merged. Its tested tree is identical to its main merge; the redundant intermediate main build was cancelled. The final main build and QEMU gates after PR 55 remain required.",
+  "suites": [
+    {
+      "name": "build-and-test / build",
+      "status": "passed",
+      "passed": 351,
+      "failed": 0,
+      "skipped": 22,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49068193848/job/150961960006",
+      "commit": "002decf651425762abe6e01e2c14deb759f665f0",
+      "ref": "test/w3-branding-assertions",
+      "date": "2026-12-13T06:38:48Z",
+      "notes": "Skipped packages have no test files."
+    },
+    {
+      "name": "QEMU cluster tests",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "Kubernetes conformance",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "upgrade and rollback",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "govulncheck",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "osv-scanner",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "CodeQL",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
