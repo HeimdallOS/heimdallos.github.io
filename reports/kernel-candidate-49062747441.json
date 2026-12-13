@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "id": "kernel-candidate-49062747441",
+  "title": "Kernel candidate: arm64 frontend compatibility check",
+  "version": "kernel-candidate",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "de56fd931acb3f5aa7a8ea35a5d0ea23a73423c3",
+  "date": "2026-12-13T03:45:21Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49062747441"
+  ],
+  "notes": "Key enrollment and signature-verification checks passed. The native arm64 build stopped because Dockerfile frontend 1.7 could not consume the source.http.header capability in the upstream bldr result. Compilation, reproducibility, boot and extension loading did not run.",
+  "suites": [
+    {
+      "name": "kernel-candidate / build",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49062747441/job/150917937800",
+      "commit": "de56fd931acb3f5aa7a8ea35a5d0ea23a73423c3",
+      "ref": "feat/w3-kernel",
+      "date": "2026-12-13T03:42:19Z",
+      "notes": ""
+    },
+    {
+      "name": "unit tests",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "QEMU cluster tests",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "Kubernetes conformance",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "upgrade and rollback",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "govulncheck",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "osv-scanner",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "CodeQL",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "Raspberry Pi 5 hardware boot",
+      "verdict": "not-run",
+      "recording": null,
+      "link": null,
+      "notes": "needs: Raspberry Pi 5 boards"
+    }
+  ],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
