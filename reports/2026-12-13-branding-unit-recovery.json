@@ -9,7 +9,7 @@
   "runs": [
     "https://github.com/HeimdallOS/heimdall/actions/runs/49068193848"
   ],
-  "notes": "Attempt 3 passed after two earlier GHCR TLS failures, which are retained in the release-build-network report. PR 122 changes assertions only and is now merged. Its tested tree is identical to its main merge; the redundant intermediate main build was cancelled. The final main build and QEMU gates after PR 55 remain required.",
+  "notes": "Attempt 3 passed after two earlier GHCR TLS failures, which are retained in the release-build-network report. PR 122 changes assertions only and is now merged. Its tested tree is identical to its main merge; the redundant intermediate main build was cancelled. The final main build and QEMU gates after PR 55 remain required. The successful attempt ran on heimdall-ws-runner-3 in workshop.",
   "suites": [
     {
       "name": "build-and-test / build",
