@@ -1,0 +1,362 @@
+{
+  "schema": 1,
+  "id": "2026-12-13-client-matrix",
+  "title": "Client compatibility matrix",
+  "version": "v1.15.0-heimdall.1",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "e8bb4e4e47b3fde1b6d61b786f093d90bdc33d75",
+  "date": "2026-12-13T05:34:20Z",
+  "runs": [],
+  "notes": "Recorded pod-driven checks against disposable QEMU VMs. Upstream clients: 1.15.0-rc.0 and 1.14.8. HeimdallOS client built from f41d24350. OS upgrade means reinstallation of the pinned release; Kubernetes upgrade means 1.36.0 to 1.36.1. Unsupported commands are explicit, never counted as passed.",
+  "suites": [
+    {
+      "name": "unit tests",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "QEMU cluster tests",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "Kubernetes conformance",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "upgrade and rollback",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "govulncheck",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "osv-scanner",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "CodeQL",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "upstream-same-heimdall: gen-config",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-upstream-same-start.cast",
+      "link": null,
+      "notes": "The initial recording shows generated files and successful metal-mode validation before apply."
+    },
+    {
+      "name": "upstream-same-heimdall: apply-config",
+      "verdict": "pass",
+      "notes": "The command completed successfully.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-upstream-same-start.cast"
+    },
+    {
+      "name": "upstream-same-heimdall: bootstrap",
+      "verdict": "pass",
+      "notes": "The command completed successfully.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-upstream-same.cast"
+    },
+    {
+      "name": "upstream-same-heimdall: health",
+      "verdict": "pass",
+      "notes": "The command completed successfully.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-upstream-same.cast"
+    },
+    {
+      "name": "upstream-same-heimdall: version",
+      "verdict": "pass",
+      "notes": "The command completed successfully.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-upstream-same.cast"
+    },
+    {
+      "name": "upstream-same-heimdall: etcd-snapshot",
+      "verdict": "pass",
+      "notes": "The command completed successfully.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-upstream-same.cast"
+    },
+    {
+      "name": "upstream-same-heimdall: logs",
+      "verdict": "pass",
+      "notes": "The command completed successfully.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-upstream-same.cast"
+    },
+    {
+      "name": "upstream-same-heimdall: dmesg",
+      "verdict": "pass",
+      "notes": "The command completed successfully.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-upstream-same.cast"
+    },
+    {
+      "name": "upstream-same-heimdall: reset-dry-run",
+      "verdict": "not-run",
+      "notes": "This released client has no reset --dry-run flag; no reset was sent.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-upstream-same.cast"
+    },
+    {
+      "name": "upstream-same-heimdall: upgrade-k8s",
+      "verdict": "pass",
+      "notes": "The command completed successfully.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-upstream-same.cast"
+    },
+    {
+      "name": "upstream-same-heimdall: health-after-k8s",
+      "verdict": "pass",
+      "notes": "The command completed successfully.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-upstream-same.cast"
+    },
+    {
+      "name": "upstream-same-heimdall: upgrade-reinstall",
+      "verdict": "pass",
+      "notes": "Reinstallation of the pinned version through the upgrade API, not an OS version transition.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-upstream-same.cast"
+    },
+    {
+      "name": "upstream-same-heimdall: health-after-upgrade",
+      "verdict": "pass",
+      "notes": "The command completed successfully.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-upstream-same.cast"
+    },
+    {
+      "name": "upstream-previous-heimdall: gen-config",
+      "verdict": "pass",
+      "notes": "The command completed successfully.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-upstream-previous.cast"
+    },
+    {
+      "name": "upstream-previous-heimdall: apply-config",
+      "verdict": "pass",
+      "notes": "The command completed successfully.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-upstream-previous.cast"
+    },
+    {
+      "name": "upstream-previous-heimdall: bootstrap",
+      "verdict": "pass",
+      "notes": "The command completed successfully.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-upstream-previous.cast"
+    },
+    {
+      "name": "upstream-previous-heimdall: health",
+      "verdict": "pass",
+      "notes": "The command completed successfully.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-upstream-previous.cast"
+    },
+    {
+      "name": "upstream-previous-heimdall: version",
+      "verdict": "pass",
+      "notes": "The command completed successfully.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-upstream-previous.cast"
+    },
+    {
+      "name": "upstream-previous-heimdall: etcd-snapshot",
+      "verdict": "pass",
+      "notes": "The command completed successfully.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-upstream-previous.cast"
+    },
+    {
+      "name": "upstream-previous-heimdall: logs",
+      "verdict": "pass",
+      "notes": "The command completed successfully.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-upstream-previous.cast"
+    },
+    {
+      "name": "upstream-previous-heimdall: dmesg",
+      "verdict": "pass",
+      "notes": "The command completed successfully.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-upstream-previous.cast"
+    },
+    {
+      "name": "upstream-previous-heimdall: reset-dry-run",
+      "verdict": "not-run",
+      "notes": "This released client has no reset --dry-run flag; no reset was sent.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-upstream-previous.cast"
+    },
+    {
+      "name": "upstream-previous-heimdall: upgrade-k8s",
+      "verdict": "not-run",
+      "notes": "The previous-minor client refused this server version before upgrading Kubernetes: HeimdallOS/heimdall#123.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-upstream-previous.cast"
+    },
+    {
+      "name": "upstream-previous-heimdall: health-after-k8s",
+      "verdict": "not-run",
+      "notes": "The client refused the Kubernetes upgrade before changing the cluster; issue #123.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-upstream-previous.cast"
+    },
+    {
+      "name": "upstream-previous-heimdall: upgrade-reinstall",
+      "verdict": "pass",
+      "notes": "Reinstallation of the pinned version through the upgrade API, not an OS version transition.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-upstream-previous.cast"
+    },
+    {
+      "name": "upstream-previous-heimdall: health-after-upgrade",
+      "verdict": "pass",
+      "notes": "The command completed successfully.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-upstream-previous.cast"
+    },
+    {
+      "name": "heimdall-upstream: gen-config",
+      "verdict": "pass",
+      "notes": "The command completed successfully.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-heimdall-upstream.cast"
+    },
+    {
+      "name": "heimdall-upstream: apply-config",
+      "verdict": "pass",
+      "notes": "The command completed successfully.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-heimdall-upstream.cast"
+    },
+    {
+      "name": "heimdall-upstream: bootstrap",
+      "verdict": "pass",
+      "notes": "The command completed successfully.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-heimdall-upstream.cast"
+    },
+    {
+      "name": "heimdall-upstream: health",
+      "verdict": "pass",
+      "notes": "The command completed successfully.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-heimdall-upstream.cast"
+    },
+    {
+      "name": "heimdall-upstream: version",
+      "verdict": "pass",
+      "notes": "The command completed successfully.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-heimdall-upstream.cast"
+    },
+    {
+      "name": "heimdall-upstream: etcd-snapshot",
+      "verdict": "pass",
+      "notes": "The command completed successfully.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-heimdall-upstream.cast"
+    },
+    {
+      "name": "heimdall-upstream: logs",
+      "verdict": "pass",
+      "notes": "The command completed successfully.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-heimdall-upstream.cast"
+    },
+    {
+      "name": "heimdall-upstream: dmesg",
+      "verdict": "pass",
+      "notes": "The command completed successfully.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-heimdall-upstream.cast"
+    },
+    {
+      "name": "heimdall-upstream: reset-dry-run",
+      "verdict": "pass",
+      "notes": "The command completed successfully.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-heimdall-upstream.cast"
+    },
+    {
+      "name": "heimdall-upstream: upgrade-k8s",
+      "verdict": "pass",
+      "notes": "The command completed successfully.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-heimdall-upstream.cast"
+    },
+    {
+      "name": "heimdall-upstream: health-after-k8s",
+      "verdict": "pass",
+      "notes": "The command completed successfully.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-heimdall-upstream.cast"
+    },
+    {
+      "name": "heimdall-upstream: upgrade-reinstall",
+      "verdict": "pass",
+      "notes": "Reinstallation of the pinned version through the upgrade API, not an OS version transition.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-heimdall-upstream.cast"
+    },
+    {
+      "name": "heimdall-upstream: health-after-upgrade",
+      "verdict": "pass",
+      "notes": "The command completed successfully.",
+      "link": null,
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-heimdall-upstream.cast"
+    }
+  ],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

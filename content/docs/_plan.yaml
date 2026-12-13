@@ -122,6 +122,10 @@ sections:
       path: how-to/troubleshooting.md
 
   security:
+    - title: Compliance evidence and gaps
+      path: reference/compliance-mapping.md
+    - title: Run and interpret compliance checks
+      path: how-to/compliance-checks.md
     - title: Harden the nodes
       path: how-to/harden-nodes.md
     - title: Secure Boot

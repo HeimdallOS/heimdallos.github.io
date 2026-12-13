@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "id": "2026-12-13-ecosystem",
+  "title": "Released ecosystem tools against HeimdallOS",
+  "version": "v1.15.0-heimdall.1",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "e8bb4e4e47b3fde1b6d61b786f093d90bdc33d75",
+  "date": "2026-12-13T04:54:15Z",
+  "runs": [],
+  "notes": "Live checks in task-owned QEMU VMs on Rivendell. Terraform completed cluster bootstrap and health; talhelper and talm generated and applied configurations. CAPI used its configuration-generation/apply fallback. These were recorded pod-driven checks, not a CI workflow. Private configs and state were removed.",
+  "suites": [
+    {
+      "name": "unit tests",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "QEMU cluster tests",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "Kubernetes conformance",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "upgrade and rollback",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "govulncheck",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "osv-scanner",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "CodeQL",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "Terraform provider 0.13.0-beta.1",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-terraform.cast",
+      "link": null,
+      "notes": "OpenTofu 1.13.11: configuration, apply, bootstrap and cluster health. Typed installer patch with /dev/vda."
+    },
+    {
+      "name": "talhelper 3.1.17",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-talhelper.cast",
+      "link": null,
+      "notes": "Generated with the 1.14.8 contract and a compatibility warning; its generated apply command used the HeimdallOS client. The 1.15.0-rc.0 contract was rejected by this tool."
+    },
+    {
+      "name": "talm 0.36.0",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-talm.cast",
+      "link": null,
+      "notes": "Offline full template, HeimdallOS validation and native talm apply."
+    },
+    {
+      "name": "Cluster API Talos providers",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-capi.cast",
+      "link": null,
+      "notes": "Core 1.10.10, bootstrap 0.6.13, control-plane 0.5.14: real controller reconciliation generated a machine payload accepted by a separate VM. Infrastructure lifecycle was not tested."
+    }
+  ],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

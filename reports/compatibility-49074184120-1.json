@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "compatibility-49074184120-1",
+  "title": "v1.15.0-heimdall.1 at 4136b91",
+  "version": "v1.15.0-heimdall.1",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "4136b91e82047b66b3dfa6b385d2c46d4cf0ae8b",
+  "date": "2026-12-13T06:03:15Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49074184120"
+  ],
+  "notes": "No command recording with tested-version metadata is available; job status does not establish compatibility.",
+  "suites": [
+    {
+      "name": "compatibility / select",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49074184120/job/150954324398",
+      "commit": "4136b91e82047b66b3dfa6b385d2c46d4cf0ae8b",
+      "ref": "ci/w3-compat",
+      "date": "2026-12-13T05:57:36Z",
+      "notes": ""
+    },
+    {
+      "name": "compatibility / check",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49074184120/job/150954347799",
+      "commit": "4136b91e82047b66b3dfa6b385d2c46d4cf0ae8b",
+      "ref": "ci/w3-compat",
+      "date": "2026-12-13T05:58:50Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
