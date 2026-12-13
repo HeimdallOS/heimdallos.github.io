@@ -10,6 +10,8 @@ verified: v1.15.0-heimdall.1, 2026-12-13
 
 The `compliance` workflow boots a disposable HeimdallOS cluster and preserves the evidence from Kubernetes conformance, Pod Security admission, kube-bench and Kubescape. Use its [report](/reports/compliance-latest/) to distinguish passing tests, benchmark findings and checks that did not run. The [compliance mapping](/docs/reference/compliance-mapping/) explains the limits of this evidence.
 
+The live checks described here run from `ci/compliance` in [implementation PR #103](https://github.com/HeimdallOS/heimdall/pull/103). The [release gate in PR #118](https://github.com/HeimdallOS/heimdall/pull/118) is not merged yet. Until those changes reach the default branch, use the explicit branch in the command below; release publication is not yet protected by this gate.
+
 ## Prerequisites
 
 You need a published installer and imager for the same release, permission to dispatch workflows in `HeimdallOS/heimdall`, and an available runner with the `self-hosted`, `heimdall` and `kvm` labels. The workflow builds the matching CLI and CNI bundle on that runner. It requires at least 25 GiB of free space before creating sparse VM disks.
@@ -36,7 +38,7 @@ The full run [49061101194](https://github.com/HeimdallOS/heimdall/actions/runs/4
 Will run 467 of 3303 specs
 ```
 
-This line describes the selection; the final report determines whether it passed.
+The completed [report](/reports/compliance-49061101194/) records 467 passed, zero failed and zero skipped among the selected conformance tests. The 2836 skipped specs in the raw log are outside that selection. The full suite took 1 hour 59 minutes.
 
 ## Verify the result
 
@@ -44,9 +46,22 @@ Open the run's summary and the corresponding entry under [Test reports](/reports
 
 The conformance artifact preserves `e2e.log` and JUnit. The report importer copies those files beneath `/reports/evidence/<run-id>/` and links them from the report. Raw benchmark JSON and terminal recordings remain in the `compliance-results` workflow artifact. Artifact retention is 90 days; a report with an unavailable artifact says so rather than inventing counts.
 
-The release gate calls the full workflow before GitHub release publication. The release includes `heimdallos-conformance-<version>.tar.gz` and its verification bundle. The archive is also listed in the signed SHA-256 and SHA-512 checksum files. Its notes link the reports index and source run while the report PR is being published.
+The proposed release gate calls the full workflow before GitHub release publication. Once that gate is merged, the release includes `heimdallos-conformance-<version>.tar.gz` and its verification bundle. The archive is also listed in the signed SHA-256 and SHA-512 checksum files. Its notes link the reports index and source run while the report PR is being published.
 
 Pod Security probes check four cases: an ordinary baseline pod is accepted with a restricted warning, a privileged pod is refused by the default baseline policy, a privileged pod is refused in an explicitly restricted namespace, and a restricted-compliant pod is accepted there. They use server-side dry runs and delete their temporary namespace.
+
+The same run passed all four probes:
+
+```text
+PASS: default accepts baseline and warns restricted
+PASS: default refuses privileged
+PASS: restricted refuses privileged
+PASS: restricted accepts compliant pod
+```
+
+![Live Pod Security admission probes](pss.gif)
+
+Download the [admission recording](pss.cast). The raw results include the API server’s baseline and restricted refusal messages.
 
 CIS and Kubescape findings stay visible even when the collection job succeeds. A green job requires passing conformance and PSS checks and usable scanner evidence; it does not mean every benchmark control passed.
 
@@ -64,7 +79,7 @@ Download the [control-plane recording](cis-layout.cast) and [worker recording](c
 
 ## Schedule and publication
 
-Full checks run for release tags through the release dependency graph and weekly on the latest published edge image, Sunday at 01:00 UTC. Manual dispatch is also available. While scheduled triggers are unreliable, maintainers must dispatch and inspect the runs explicitly.
+The workflow configures full checks weekly on the latest published edge image, Sunday at 01:00 UTC; the release gate adds full checks to the release dependency graph. These automatic triggers take effect after the implementation PRs merge. Manual dispatch is also available. While scheduled triggers are unreliable, maintainers must dispatch and inspect the runs explicitly.
 
 The site's importer polls hourly. It opens one report PR per completed release run and batches standalone runs into one PR per UTC week. Site CI validates the report before it is merged. This polling uses the site's token and does not require a cross-repository secret. The stable latest-report link selects the newest source run, even if older evidence was imported later.
 
