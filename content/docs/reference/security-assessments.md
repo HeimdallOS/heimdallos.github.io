@@ -2,7 +2,7 @@
 title: OpenSSF security assessments
 description: Read the Scorecard results and distinguish automated repository checks from the Best Practices application.
 weight: 65
-verified: main, 2026-12-13
+verified: v1.15.0-heimdall.1, 2026-12-13
 ---
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <!-- Copyright The HeimdallOS Authors. -->
