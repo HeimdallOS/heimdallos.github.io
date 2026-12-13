@@ -2,7 +2,7 @@
 title: Test the Raspberry Pi 5 candidate
 description: Prepare a Pi 5 or CM5 hardware acceptance run and distinguish generic arm64 checks from physical board support.
 weight: 45
-verified: ""
+verified: "v1.15.0-kernel.49076497653, 2026-12-13"
 status: draft
 ---
 <!-- SPDX-License-Identifier: Apache-2.0 -->
@@ -14,7 +14,27 @@ The Raspberry Pi 5 profile is an experimental arm64 image path for the HeimdallO
 
 Use a dedicated Pi 5 or CM5 test board, suitable power supply, spare storage, serial or HDMI capture, and a network where a failed experiment will not affect an existing cluster. Record the board model and revision, memory, EEPROM version, storage model and power supply before the run.
 
-The `raspberrypi-candidate` workflow needs a published HeimdallOS kernel package by immutable digest and its exact `kernel.release`. It builds a native arm64 imager, assembles the Pi profile and a separate generic virt profile, checks the Pi image structure, and boots only the generic image in QEMU. These are workflow capabilities; this draft awaits completed build evidence.
+The `raspberrypi-candidate` workflow needs a published HeimdallOS kernel package by immutable digest and its exact `kernel.release`. It builds a native arm64 imager, assembles the Pi profile and a separate generic virt profile, checks the Pi image structure, and boots only the generic image in QEMU. The [recorded candidate run](/reports/kernel-board-49076497653/) passed these automated checks on `v1.15.0-kernel.49076497653`. The verification version on this page refers to those checks, not physical installation.
+
+## Recorded candidate
+
+The hosted arm64 run built both raw images with Linux `7.3.8-heimdall` and the final signed v4l2loopback extension. The Pi image passed GPT, Pi 5/CM5 device-tree, U-Boot and arm64 EFI-loader checks. The generic virt image enabled the extension and reached the maintenance API certificate stage. It did not create or validate a Kubernetes cluster.
+
+![Generic arm64 image boot check](generic-boot.gif)
+
+The GIF shortens idle time; the [terminal recording](generic-boot.cast) retains the original timing. The first poll preceded creation of the serial log and printed a missing-file message; the subsequent boot checks passed. The current helper creates that log before polling. Download the [full serial log](generic-serial.log), [Pi structure result](pi-structure.txt) and [EFI file inventory](pi-efi-files.txt).
+
+The [workflow run](https://github.com/HeimdallOS/heimdall/actions/runs/49076497653) retains `arm64-candidate-images-49076497653`, containing `raspberrypi-5.raw.xz`, `virt-arm64.raw.xz` and `sha256sum.txt`. These are candidate workflow artifacts, not release assets. Keep the matching [kernel and extension references](/docs/explanation/our-kernel/arm64-references.txt) with them. The image uses an ephemeral signing identity and must not become a production default.
+
+Download the recorded artifacts into a new directory:
+
+```bash
+gh run download 49076497653 -R HeimdallOS/heimdall \
+  --name arm64-candidate-images-49076497653 \
+  --dir /tmp/w3-kernel-board-images
+```
+
+In that directory, run `sha256sum -c sha256sum.txt` before decompression or writing any medium. Both downloaded files passed this check in the development pod. Retain the [checksums](sha256sum.txt) and [verification recording](image-checksums.cast).
 
 ## Image contents and licences
 

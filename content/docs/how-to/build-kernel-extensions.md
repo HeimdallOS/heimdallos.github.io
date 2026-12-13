@@ -2,13 +2,12 @@
 title: Build a module extension for the kernel candidate
 description: Build an out-of-tree module with the candidate kernel build tree and understand its signing and loading requirements.
 weight: 75
-verified: ""
-status: draft
+verified: "v1.15.0-kernel.49076497653, 2026-12-13"
 ---
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <!-- Copyright The HeimdallOS Authors. -->
 
-A module extension must use the exact kernel build tree and a signing identity that kernel trusts. The candidate template builds v4l2loopback v0.15.4, strips its debugging information, signs the module, checks the appended signature and packages a system extension. The recorded arm64 candidate compiled and passed module-loading checks in a minimal QEMU guest. Full image and physical-board acceptance remain separate; this is not a production installation recommendation.
+A module extension must use the exact kernel build tree and a signing identity that kernel trusts. The candidate template builds v4l2loopback v0.15.4, strips its debugging information, signs the module, checks the appended signature and packages a system extension. The recorded arm64 candidate compiled and passed module-loading checks in a minimal QEMU guest. The matching generic arm64 image also enabled the extension and reached the maintenance API certificate stage. Physical-board acceptance remains separate; this is not a production installation recommendation.
 
 ## Prerequisites
 

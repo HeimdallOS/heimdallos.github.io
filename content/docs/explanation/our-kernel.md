@@ -2,7 +2,7 @@
 title: The HeimdallOS kernel candidate
 description: Why HeimdallOS builds a kernel candidate, how module signing works, and which checks remain before it can become the default.
 weight: 60
-verified: ""
+verified: "v1.15.0-kernel.49076497653, 2026-12-13"
 ---
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <!-- Copyright The HeimdallOS Authors. -->
@@ -70,7 +70,7 @@ That historical identity includes the candidate branch. Do not substitute `main`
 
 ## Release gates
 
-The arm64 native builds, file comparison and cryptographic checks have passed. The [minimal arm64 QEMU guest](/reports/kernel-module-49074370136/) also loaded the signed module and rejected unsigned and wrong-key copies. Native amd64 and a generic arm64 image boot still need their own results. Before it becomes the default, the QEMU integration suite, scenarios and the security stand must also pass on that exact kernel. Raspberry Pi hardware acceptance is separate: **needs: Raspberry Pi 5 boards**. A QEMU virt result cannot establish Pi firmware, Ethernet or storage compatibility.
+The arm64 native builds, file comparison and cryptographic checks have passed. The [minimal arm64 QEMU guest](/reports/kernel-module-49074370136/) also loaded the signed module and rejected unsigned and wrong-key copies. The [generic arm64 image](/reports/kernel-board-49076497653/) also booted with the final extension enabled and reached the maintenance API certificate stage. Native amd64 and the combined architecture index still need their own results. Before it becomes the default, the QEMU integration suite, scenarios and the security stand must also pass on that exact kernel. Raspberry Pi hardware acceptance is separate: **needs: Raspberry Pi 5 boards**. A QEMU virt result cannot establish Pi firmware, Ethernet or storage compatibility.
 
 ## Frequently asked questions
 

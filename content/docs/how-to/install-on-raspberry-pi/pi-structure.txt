@@ -1,0 +1,7 @@
+/home/runner/work/_temp/rpi-image/metal-arm64.raw:
+No errors detected.
+Header version: 1.0
+Using 4 out of 128 partitions.
+A total of 292831 free sectors is available in 1 segment.
+PASS: partition table, EFI partition, Pi 5/CM5 device trees, U-Boot and arm64 EFI loader exist.
+Structure only; this does not establish hardware boot or kernel/firmware compatibility.

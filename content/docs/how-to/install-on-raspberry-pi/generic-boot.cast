@@ -1,0 +1,4 @@
+{"version": 2, "width": 80, "height": 24, "timestamp": 1797143499, "env": {"SHELL": "/bin/bash", "TERM": null}}
+[0.012202, "o", "Formatting '/home/runner/work/heimdall/heimdall/evidence/qemu/guest.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=2355101696 backing_file=/home/runner/work/_temp/virt-image/metal-arm64.raw backing_fmt=raw lazy_refcounts=off refcount_bits=16\r\n"]
+[0.016737, "o", "grep: /home/runner/work/heimdall/heimdall/evidence/qemu/serial.log: No such file or directory\r\n"]
+[155.136036, "o", "PASS: expected arm64 kernel reached the maintenance API certificate stage on QEMU virt.\r\nThis does not test Raspberry Pi firmware or physical peripherals.\r\n"]
