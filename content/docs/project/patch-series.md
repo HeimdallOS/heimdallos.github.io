@@ -9,7 +9,7 @@ verified:
 
 HeimdallOS puts its features in separate services, system extensions, clients and cluster add-ons wherever those interfaces can preserve behavior. Keeping the inherited OS changes small makes upstream updates easier to review. Runtime patches remain for bug fixes and requirements that external interfaces cannot meet.
 
-The [patch audit](https://github.com/HeimdallOS/heimdall/blob/docs/w3-slim-audit/docs/process/patch-series.md) reviews 48 first-parent patches at source `8c1630f5b09e4c51e73c22f9aab28dd5993e4858`. Together they touch 692 distinct files. Each row gives a placement decision, added and deleted lines, and upstream activity; the appendix lists every touched file. These are measurements of that snapshot, not a count of the current release's patches.
+The [patch audit](https://github.com/HeimdallOS/heimdall/blob/7cdfbc913/docs/process/patch-series.md) reviews 48 first-parent patches at source `8c1630f5b09e4c51e73c22f9aab28dd5993e4858`. Together they touch 692 distinct files. Each row gives a placement decision, added and deleted lines, and upstream activity; the appendix lists every touched file. These are measurements of that snapshot, not a count of the current release's patches.
 
 ## What the audit found
 
@@ -27,7 +27,9 @@ On 13 December, the audit's 48 file and line totals were checked against Git in 
 
 ![Recorded merge probe and documentation checks](/docs/project/patch-series/audit.gif)
 
-A clean textual merge does not prove compilation, boot or individual patch replay. The audit measures upstream path activity from 13 September through the recorded upstream revision as a prioritization aid. It does not call those edits conflicts. See the [imported audit checks](/reports/w3-slim-audit-2026-12-13/) for CI evidence; OS suites that did not run remain marked as not run.
+A separate pod check applied all 48 deltas in order with `git apply --3way --cached` in an isolated index. Each application exited 0 and the final tree matched the merge probe. These textual checks do not prove compilation or boot. The audit measures upstream path activity from 13 September through the recorded upstream revision as a prioritization aid. It does not call those edits conflicts. See the [imported audit checks](/reports/w3-slim-audit-2026-12-13/) for CI evidence; OS suites that did not run remain marked as not run.
+
+The first hypervisor reduction has a prerequisite: the compliance checker currently rejects an unchanged upstream MPL source file restored as an added path. An isolated pod probe reproduced that failure. The compliance owner must add provenance-aware restoration handling; inherited files must keep their MPL notice.
 
 ## Frequently asked questions
 
