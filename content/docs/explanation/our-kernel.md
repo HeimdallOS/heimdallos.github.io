@@ -45,7 +45,7 @@ The [native arm64 run](/reports/kernel-candidate-49064209640/) built `7.3.8-heim
 
 This is the final 12 seconds of the first build, with its original output and timing. Download the [excerpt recording](arm64-build.cast) or the [complete recording, compressed](arm64-build-full.cast.gz).
 
-The initial extension put its GPL notice in a path the system-extension validator does not allow. A [separate layout correction](/reports/kernel-extension-layout-49072702678/) moved only that notice to `/usr/local/share/licenses`, preserved the signed module bytes, verified the module signature and signed the corrected container. Use the corrected extension in the [arm64 package references](arm64-references.txt); the [original references](arm64-original-references.txt) are retained as historical evidence, not installation instructions.
+The initial extension put its GPL notice in a path the system-extension validator does not allow. The [first correction](/reports/kernel-extension-layout-49072702678/) moved that notice but retained top-level metadata that the extension loader also rejects. The [final layout correction](/reports/kernel-extension-layout-49076387326/) keeps only `manifest.yaml` and `rootfs` at the top level, places the notice under `/usr/local/share/licenses`, preserves the signed module bytes, verifies the module signature and signs the corrected container. Public certificates remain in build evidence and the kernel package. Use the corrected extension in the [arm64 package references](arm64-references.txt); the [original references](arm64-original-references.txt) are retained as historical evidence, not installation instructions.
 
 The [public module certificate](arm64-module-certificate.pem) has SHA-256 fingerprint:
 

@@ -41,7 +41,7 @@ A separate `kernel-module-candidate` workflow can verify the published SDK and e
 
 ![Signed module loading and rejection checks](/docs/explanation/our-kernel/arm64-module-boot.gif)
 
-Download the [terminal recording](/docs/explanation/our-kernel/arm64-module-boot.cast) and [guest serial log](/docs/explanation/our-kernel/arm64-module-boot.log). The test loads and unloads v4l2loopback; it does not test video streaming or a complete HeimdallOS installation. Use the matching [kernel, SDK and corrected extension references](/docs/explanation/our-kernel/arm64-references.txt).
+Download the [terminal recording](/docs/explanation/our-kernel/arm64-module-boot.cast) and [guest serial log](/docs/explanation/our-kernel/arm64-module-boot.log). The test loads and unloads v4l2loopback; it does not test video streaming or a complete HeimdallOS installation. The final extension container removes incompatible packaging metadata; its signed module bytes were compared with the tested package and are unchanged. Use the matching [kernel, SDK and corrected extension references](/docs/explanation/our-kernel/arm64-references.txt).
 
 ## Undo
 
