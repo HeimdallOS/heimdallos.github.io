@@ -34,7 +34,7 @@ Release signatures, installer SPDX attestation and checksums verified.
 
 [Download the terminal recording](verify.cast). The recording was made in the `dev` pod on Rivendell on 13 December 2026 against the published release. Changing `images.txt` or using the wrong certificate identity caused the check to fail in separate negative tests.
 
-The release workflow runs the same check before uploading the release assets. A failed check stops release creation. Images have already been pushed at this stage; this check does not make registry tags private while verification runs.
+The release workflow runs the same check before uploading the release assets. A failed check stops release creation. Images are uploaded under candidate tags first. Release tags are assigned only after verification succeeds. Candidate bytes remain accessible in the registry; verification does not make them private. A manual `dry-run=true` build requires a `v0.0.0-test.N` version and skips release-tag promotion and GitHub release creation.
 
 To repeat the published-release check in CI, dispatch `heimdall-release-verification.yaml` with `version=v1.15.0-heimdall.1`. The [manual run](https://github.com/HeimdallOS/heimdall/actions/runs/49058632284) passed on 13 December 2026. Its `release-verification` artifact contains the verification log.
 
