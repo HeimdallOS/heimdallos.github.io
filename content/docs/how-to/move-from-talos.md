@@ -11,7 +11,7 @@ This guide follows one recorded run on 11 December 2026. We created a Talos v1.1
 !!! note "Which version this page uses"
     The run used HeimdallOS v1.15.0-dev.8, a test build of the release workflow made from commit [11b437f](https://github.com/HeimdallOS/heimdall/commit/11b437f84167fa0a5ae7b957d68d5b38a73a14ff). The images of that build are not public, so the test machine pulled them from `ghcr.io` through a registry mirror that holds a GitHub token. A public release needs no mirror. This guide will be recorded again on v1.15.0-heimdall.1, the first release.
 
-Every command and every output on this page comes from that run. The recordings below the steps are the run itself; download the `.cast` files and replay them with `asciinema play`.
+The migration commands and output below come from that run. The compatibility sections record separate checks on 13 December 2026. The recordings below the steps are the run itself; download the `.cast` files and replay them with `asciinema play`.
 
 ## The test cluster
 
@@ -126,6 +126,28 @@ Recording: [compat-corpus.cast](compat-corpus.cast).
 
 ## Client compatibility limits
 
+The [client matrix report](/reports/2026-12-13-client-matrix/) records each
+command against HeimdallOS `v1.15.0-heimdall.1`. The built HeimdallOS client
+identifies source commit `f41d24350`.
+
+<!-- compatibility-table:start -->
+| Command | Upstream 1.15.0-rc.0 → HeimdallOS | Upstream 1.14.8 → HeimdallOS | HeimdallOS client → upstream 1.15.0-rc.0 |
+| --- | --- | --- | --- |
+| `gen-config` | Passed | Passed | Passed |
+| `apply-config` | Passed | Passed | Passed |
+| `bootstrap` | Passed | Passed | Passed |
+| `health` | Passed | Passed | Passed |
+| `version` | Passed | Passed | Passed |
+| `etcd-snapshot` | Passed | Passed | Passed |
+| `logs` | Passed | Passed | Passed |
+| `dmesg` | Passed | Passed | Passed |
+| `reset-dry-run` | Unsupported | Unsupported | Passed |
+| `upgrade-k8s` | Passed | Unsupported | Passed |
+| `health-after-k8s` | Passed | Not run | Passed |
+| `upgrade-reinstall` | Passed | Passed | Passed |
+| `health-after-upgrade` | Passed | Passed | Passed |
+<!-- compatibility-table:end -->
+
 The upstream `v1.14.8` client generated and applied a configuration to
 HeimdallOS `v1.15.0-heimdall.1`, bootstrapped the cluster, checked health, took an
 etcd snapshot, and read logs and dmesg. Its Kubernetes upgrade command refused
@@ -137,7 +159,18 @@ apply; bootstrap was retried when the installation became ready.
 [Issue #123](https://github.com/HeimdallOS/heimdall/issues/123) tracks this
 previous-minor restriction. Neither tested upstream client provides
 `reset --dry-run`, so the matrix records that command as unsupported and never
-substitutes a real reset.
+substitutes a real reset. The [previous-minor recording](compat-upstream-previous.cast)
+also confirms that reinstalling the same OS release through `upgrade` completed
+and the cluster became healthy again.
+
+The HeimdallOS client also completed all thirteen checks against upstream
+`v1.15.0-rc.0`, including Kubernetes 1.36.0 to 1.36.1, a same-version OS
+reinstall, and health after both operations. Its `reset --dry-run` reported the
+single-node quorum risk and confirmed that nothing was changed.
+
+![HeimdallOS client checking upstream Talos, at eight times speed](compat-heimdall-upstream.gif)
+
+Recording: [HeimdallOS client against upstream Talos](compat-heimdall-upstream.cast).
 
 ## Ecosystem tools checked on the published release
 
@@ -199,7 +232,7 @@ etcd snapshot saved to "etcd.snapshot" (2490400 bytes)
 snapshot info: hash f4bfe7fb, revision 1094, total keys 491, total size 2490368
 ```
 
-HeimdallOS does not ship its own `talosctl`. Use `talosctl` of the matching minor version from the [Talos releases](https://github.com/siderolabs/talos/releases), here v1.15.0-rc.0, because it knows the configuration format of v1.15:
+The migration recording uses upstream `talosctl` of the matching minor version from the [Talos releases](https://github.com/siderolabs/talos/releases), here v1.15.0-rc.0, because it knows the configuration format of v1.15:
 
 ```console
 $ curl -fsSLo talosctl https://github.com/siderolabs/talos/releases/download/v1.15.0-rc.0/talosctl-linux-amd64

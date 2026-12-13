@@ -88,6 +88,11 @@ Today you manage the nodes with `talosctl`, which has its own configuration file
 HeimdallOS keeps the Talos API and the machine configuration format compatible. You can move a cluster from Talos to HeimdallOS node by node and move it back the same way; the [migration guide](/docs/how-to/move-from-talos/) describes the steps. If something that works on Talos does not work on HeimdallOS, it is a bug, and the project wants to hear about it in the [issue tracker](https://github.com/HeimdallOS/heimdall/issues).
 
 
+The [client matrix](/docs/how-to/move-from-talos/#client-compatibility-limits)
+checks both client directions and records the previous-minor Kubernetes upgrade
+restriction. The [differences table](/docs/project/differences/#compatibility-checked-on-13-december-2026)
+separates successful commands from unsupported operations.
+
 ### How configuration compatibility is checked
 
 The [machine configuration corpus](/docs/how-to/move-from-talos/#machine-configuration-compatibility-checks)
