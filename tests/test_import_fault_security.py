@@ -28,5 +28,21 @@ class WorkflowIdentityTests(unittest.TestCase):
                                    "path": ".github/workflows/heimdall-redteam.yaml"})
 
 
+class AttemptEvidenceTests(unittest.TestCase):
+    def test_previous_attempt_cannot_supply_current_verdict(self):
+        old = {"name": "scenario-report", "expired": False, "id": 1,
+               "created_at": "2026-12-13T05:33:08Z"}
+        self.assertIsNone(importer.current_report([old], "scenario-report", "2026-12-13T05:40:00Z"))
+
+    def test_newest_current_report_is_selected(self):
+        old = {"name": "scenario-report", "expired": False, "id": 1,
+               "created_at": "2026-12-13T05:33:08Z"}
+        fresh = dict(old, id=2, created_at="2026-12-13T06:30:00Z")
+        expired = dict(fresh, id=3, expired=True)
+        unrelated = dict(fresh, id=4, name="private-results")
+        self.assertEqual(importer.current_report([old, fresh, expired, unrelated],
+                         "scenario-report", "2026-12-13T05:40:00Z"), fresh)
+
+
 if __name__ == "__main__":
     unittest.main()
