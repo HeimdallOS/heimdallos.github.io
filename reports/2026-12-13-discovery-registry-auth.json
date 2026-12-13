@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "2026-12-13-discovery-registry-auth",
+  "title": "Discovery gate: registry authentication failure",
+  "version": "feat/discoveryd",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "5145960922bf3e501ffe4e3a8246042f58751776",
+  "date": "2026-12-13T08:35:53Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49086640227"
+  ],
+  "notes": "Attempt 1 on heimdall-ws-runner-2 failed with HTTP 401 while fetching the public libpopt and openssl package manifests, before unit tests executed. The preceding candidate passed its complete unit build; the intervening main merge changed redteam tooling only, with no Go/build/QEMU input changes. The build workflow does not isolate Docker credentials as the QEMU workflow does; this is a diagnostic lead, not proof of the cause. No runner credentials were changed. A subsequent anonymous-pull manifest probe from dev2 returned HTTP 200 for both images; this does not prove the workshop credential path is healthy.",
+  "suites": [
+    {
+      "name": "build-and-test / build",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49086640227/job/150993474675",
+      "commit": "5145960922bf3e501ffe4e3a8246042f58751776",
+      "ref": "feat/discoveryd",
+      "date": "2026-12-13T08:33:36Z",
+      "notes": ""
+    },
+    {
+      "name": "QEMU cluster tests",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "Kubernetes conformance",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "upgrade and rollback",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "govulncheck",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "osv-scanner",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "CodeQL",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
