@@ -77,6 +77,12 @@ CIS check 4.1.1 looked for `/etc/systemd/system/kubelet.service.d/10-kubeadm.con
 
 Download the [control-plane recording](cis-layout.cast) and [worker recording](cis-layout-worker.cast). These are read-only inspections of the disposable test cluster.
 
+## Reusable workflow diagnostic
+
+The [integration report](/reports/compliance-49072078589/) records a separate quick run through the reusable release-workflow call. Release building and publication were disabled. The run passed the single selected e2e test and all four PSS probes, then scanned NSA, MITRE and CIS together in one Kubescape invocation. Its JSON retains separate framework results and the DISA STIG/FIPS gaps.
+
+Sonobuoy reported eight passed cases: one e2e test and seven suite lifecycle hooks. Reports retain those counts with the unit `reported cases`; they are not eight conformance tests. This quick run does not replace the full result above. When a reusable call has a skipped sibling job, imported suites link to the executed job. Ambiguous job matches link to the whole run.
+
 ## Schedule and publication
 
 The workflow configures full checks weekly on the latest published edge image, Sunday at 01:00 UTC; the release gate adds full checks to the release dependency graph. These automatic triggers take effect after the implementation PRs merge. Manual dispatch is also available. While scheduled triggers are unreliable, maintainers must dispatch and inspect the runs explicitly.

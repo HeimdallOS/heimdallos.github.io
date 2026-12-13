@@ -223,7 +223,11 @@ def compliance_suites(run, job_suites, summary):
     The job's own status says only whether the conformance tests passed, so
     the suites from the summary carry the counts. Each suite links to the job
     log, where the tool output is."""
-    job = next((s for s in job_suites if s["name"].endswith(f"/ {summary.get('job', 'compliance')}")), None)
+    candidates = [s for s in job_suites
+                  if s["name"].endswith(f"/ {summary.get('job', 'compliance')}") and s["status"] != "skipped"]
+    # Reusable calls can leave a skipped sibling with the same final job name.
+    # If several calls executed, link the run instead of guessing the source.
+    job = candidates[0] if len(candidates) == 1 else None
     others = [s for s in job_suites if s is not job]
     context = summary.get("context") or {}
     cluster = summary.get("cluster") or {}
@@ -231,15 +235,20 @@ def compliance_suites(run, job_suites, summary):
              f"workers in QEMU, Kubernetes {context.get('kubernetes', '?')}, installer {context.get('installer', '?')}.")
     suites = []
     for s in summary["suites"]:
+        unit = s.get("unit", "")
+        notes = s.get("notes", "")
+        if "Sonobuoy" in s["name"] and unit == "tests":
+            unit = "reported cases"
+            notes += " Sonobuoy counts include suite lifecycle hooks, not only selected e2e tests."
         suites.append({
             "name": f'{run["name"]} / {s["name"]}',
             "status": s["status"],
             "passed": s.get("passed"), "failed": s.get("failed"), "skipped": s.get("skipped"),
-            "unit": s.get("unit", ""),
+            "unit": unit,
             "link": job["link"] if job else run["html_url"],
             "commit": summary.get("commit") or run["head_sha"], "ref": summary.get("version") or run["head_branch"],
             "date": job["date"] if job else run.get("updated_at"),
-            "notes": f'{s.get("notes", "")} {setup}'.strip(),
+            "notes": f'{notes} {setup}'.strip(),
         })
     return others + suites
 
