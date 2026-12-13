@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "id": "2026-12-13-release-build-network",
+  "title": "Release gate blocked by registry TLS failures",
+  "version": "test/w3-branding-assertions",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "002decf651425762abe6e01e2c14deb759f665f0",
+  "date": "2026-12-13T05:14:41Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49068193848"
+  ],
+  "notes": "Attempt 2 failed fetching GHCR package manifests before unit tests could execute; attempt 1 failed fetching the tools image. This is infrastructure failure evidence, not a failing assertion or successful test result. Affected-package race tests passed separately in dev, but the complete CI build remains unverified.",
+  "suites": [
+    {
+      "name": "build-and-test / build",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49068193848/job/150939099528",
+      "commit": "002decf651425762abe6e01e2c14deb759f665f0",
+      "ref": "test/w3-branding-assertions",
+      "date": "2026-12-13T05:09:12Z",
+      "notes": ""
+    },
+    {
+      "name": "QEMU cluster tests",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "Kubernetes conformance",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "upgrade and rollback",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "govulncheck",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "osv-scanner",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "CodeQL",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    }
+  ],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
