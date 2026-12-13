@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "id": "upstream-sync-validation-49065877012",
+  "title": "Upstream sync implementation: validation blocked",
+  "version": "ci/w3-sync",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "2d5dc48d7006b95fd920b28bb9280b5c2f995166",
+  "date": "2026-12-13T04:50:48Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49065877012",
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49065877216"
+  ],
+  "notes": "The patch-series tooling passed its twelve tests. Full Go unit validation failed in TestLogsVirtualMachineKindUnsupported, TestWorkloadResourceKubeletConflict and TestValidateKubernetesVersions because error text differed from expectations. PR 108 remains unmerged; its default-branch schedule is not installed. No stable-tag replay or QEMU success is claimed.",
+  "suites": [
+    {
+      "name": "build-and-test / build",
+      "status": "failed",
+      "passed": 348,
+      "failed": 3,
+      "skipped": 22,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49065877012/job/150927951356",
+      "commit": "2d5dc48d7006b95fd920b28bb9280b5c2f995166",
+      "ref": "ci/w3-sync",
+      "date": "2026-12-13T04:42:43Z",
+      "notes": "Skipped packages have no test files."
+    },
+    {
+      "name": "heimdall-upstream / sync",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49065877216/job/150927951863",
+      "commit": "2d5dc48d7006b95fd920b28bb9280b5c2f995166",
+      "ref": "ci/w3-sync",
+      "date": "2026-12-13T04:18:02Z",
+      "notes": ""
+    },
+    {
+      "name": "QEMU cluster tests",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "Kubernetes conformance",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "upgrade and rollback",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "govulncheck",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "osv-scanner",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "CodeQL",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    }
+  ],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

@@ -12,6 +12,15 @@ base. The upstream kernel, siderolabs/pkgs package base, default kubelet image
 and talosctl remain in use. HeimdallOS adds open service replacements, fixes and
 public checks, with its own build, signing and release pipeline.
 
+## Implementation status
+
+The implementation in [PR 108](https://github.com/HeimdallOS/heimdall/pull/108)
+is awaiting a passing full build and unit suite. Its twelve tooling tests pass,
+but three Go test groups fail on error-message expectations. See the
+[validation report](/reports/upstream-sync-validation-49065877012/).
+The weekly schedule described below is not installed on the default branch yet.
+The recorded main trial below was dispatched from the implementation branch.
+
 ## The current base
 
 The versioned base is commit `60990b12d8c5914b9ae0cdfd45632d81d3342342`. It is
@@ -35,9 +44,11 @@ and reason in `skip.yaml`. Empty applications without that evidence need review.
 
 For a stable tag, real replay stops at the first conflict and opens a draft on
 `heimdall/<tag>`. Complete candidates advance the versioned base on that branch.
-The bot dispatches build and unit tests, then QEMU, one runner job at a time;
+The bot first checks author sign-offs and licenses, then dispatches build and
+unit tests followed by QEMU, one runner job at a time;
 a waiting release takes priority. Missing or failing validation leaves the PR
-draft with its result. The bot never merges proposals.
+draft with its result. A missing author sign-off keeps the proposal draft; the bot does not invent
+another author's attestation. The bot never merges proposals.
 
 Candidate branches are immutable. Retrying reuses the ledger and PR, including
 closed proposals. Keep an unmerged branch until its proposal is resolved.
@@ -89,8 +100,10 @@ Merge resolutions are retained without counting topic commits twice.
 | kubectl node API | 20 |
 
 The hypervisor removal is a carried patch, not a separate kernel or package
-base. Its base-system VM lifecycle integration is replaced by optional
-virtualization through KubeVirt/Cozystack. Its size makes it the largest review
+base. The patch removes the feature because its tests were unstable and its VM
+shutdown step affected even nodes without VMs. Virtualization remains available
+through KubeVirt/Cozystack, with an optional system extension planned for nodes
+that need it. Its size makes it the largest review
 surface in this snapshot. Each patch's original reason and full file list are
 in the JSON report; commit messages still need human review for adequate reasons.
 
