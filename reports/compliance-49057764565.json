@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "compliance-49057764565",
+  "title": "v1.15.0-heimdall.1 at 348e613",
+  "version": "v1.15.0-heimdall.1",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "348e613e247d976ad133ce0212810ce05ba0379b",
+  "date": "2026-12-13T02:52:31Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49057764565"
+  ],
+  "notes": "Diagnostic run cancelled during CLI preparation after the previous run was traced to runner disk exhaustion. No cluster boot, conformance or security benchmark result was produced.",
+  "suites": [
+    {
+      "name": "compliance / compliance",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49057764565/job/150901893425",
+      "commit": "348e613e247d976ad133ce0212810ce05ba0379b",
+      "ref": "ci/compliance",
+      "date": "2026-12-13T02:49:39Z",
+      "notes": ""
+    }
+  ],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
