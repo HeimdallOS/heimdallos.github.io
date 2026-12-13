@@ -35,9 +35,15 @@ A separate pod check applied all 48 deltas in order with `git apply --3way --cac
 
 The live probe in `dev2` restored `internal/pkg/libvirt/client.go`, which carries MPL, and `api/machine/hypervisor.proto`, which has no per-file header upstream. Both matched commit `60990b12d8c5914b9ae0cdfd45632d81d3342342` and passed without changing their bytes. The earlier audit described the proto as carrying an MPL notice; that description was incorrect. Its provenance comes from the upstream object, not a notice in that file.
 
-Fourteen regression tests passed. They cover older upstream versions, renamed paths, unrelated and modified MPL additions, missing history, mixed notices, new headerless code, symlinks, mutable refs and Git replacement objects. The [terminal recording](/docs/project/patch-series/licenses.cast) shows the tests and the two real restorations. The [CI report](/reports/w3-slim-license-provenance/) records the automated check; it does not claim a node build or a hypervisor extraction.
+The initial fourteen regression tests passed. They cover older upstream versions, renamed paths, unrelated and modified MPL additions, missing history, mixed notices, new headerless code, symlinks, mutable refs and Git replacement objects. The [terminal recording](/docs/project/patch-series/licenses.cast) shows the tests and the two real restorations. The [CI report](/reports/w3-slim-license-provenance/) records the automated check; it does not claim a node build or a hypervisor extraction.
 
 ![License provenance checks and upstream restoration](/docs/project/patch-series/licenses.gif)
+
+A follow-up review added three cases, bringing the suite to **17 passing tests**: a file introduced only by an upstream merge commit, a changed MPL copy that Git recognizes by similarity, and an exact upstream copy. Merge-only history is searched; copy similarity alone never grants a new file an exception. The updated checker also passed against the dormant-source candidate and printed upstream provenance for 227 source paths. This remains a source check, not evidence that a node boots.
+
+The [follow-up recording](/docs/project/patch-series/licenses-17.cast) shows the 17 tests and the candidate check. The [CI report](/reports/w3-slim-license-provenance/) now points to the updated automated run.
+
+![Merge and copy provenance regression checks](/docs/project/patch-series/licenses-17.gif)
 
 ## Frequently asked questions
 
