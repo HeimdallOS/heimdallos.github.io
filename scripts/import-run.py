@@ -9,9 +9,15 @@ govulncheck and osv-scanner findings); otherwise the counts stay empty.
 Suites that the release pipeline is expected to run but that no job ran are
 added as "not-run", so the report shows what was not checked.
 
+A run of the compliance workflow leaves a compliance-summary artifact with
+the results of the conformance tests and the security benchmarks. When a run
+has one, its suites replace the job's own entry, and the version and commit
+default to the ones the run checked.
+
     scripts/import-run.py --version main --run 48675045984 --run 48663731966
     scripts/import-run.py --version v1.14.0 --run "$GITHUB_RUN_ID" \\
         --scenario "First cluster in QEMU|pass|https://.../first-cluster.cast"
+    scripts/import-run.py --run 48771044785 --id compliance-48771044785 --no-expected
 
 The token comes from GH_TOKEN or GITHUB_TOKEN, or from `gh auth token`.
 The report format is described in reports/README.md.
@@ -19,6 +25,7 @@ The report format is described in reports/README.md.
 
 import argparse
 import datetime
+import io
 import json
 import os
 import pathlib
@@ -27,6 +34,7 @@ import subprocess
 import sys
 import urllib.error
 import urllib.request
+import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 API = "https://api.github.com"
@@ -47,6 +55,9 @@ EXPECTED = [
 STATUS = {"success": "passed", "failure": "failed", "cancelled": "cancelled",
           "skipped": "skipped", "timed_out": "failed", "neutral": "passed"}
 
+COMPLIANCE_ARTIFACT = "compliance-summary"
+COMPLIANCE_FORMAT = "heimdall-compliance/1"
+
 GO_PACKAGE = re.compile(r"(?:^|\s)(ok|FAIL|\?)\s*\t(\S+/\S+)", re.M)
 GOVULN = re.compile(r"Your code is affected by (\d+) vulnerabilit")
 GOVULN_NONE = re.compile(r"No vulnerabilities found")
@@ -66,7 +77,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def get(path, raw=False):
+def get(path, raw=False, binary=False):
     req = urllib.request.Request(API + path, headers={
         "Authorization": f"Bearer {token()}", "Accept": "application/vnd.github+json",
         "User-Agent": "heimdallos-import-run"})
@@ -75,13 +86,16 @@ def get(path, raw=False):
         with opener.open(req, timeout=60) as resp:
             data = resp.read()
     except urllib.error.HTTPError as e:
-        if e.code in (301, 302, 307) and raw:
-            # Logs are served from blob storage, which rejects the API token.
+        if e.code in (301, 302, 307) and (raw or binary):
+            # Logs and artifacts are served from blob storage, which rejects the API token.
             with urllib.request.urlopen(e.headers["Location"], timeout=120) as resp:
-                return resp.read().decode("utf-8", "replace")
-        if e.code == 410 and raw:
-            return ""  # logs expired
+                data = resp.read()
+                return data if binary else data.decode("utf-8", "replace")
+        if e.code == 410 and (raw or binary):
+            return b"" if binary else ""  # logs or artifacts expired
         raise SystemExit(f"GitHub API {path}: HTTP {e.code} {e.reason}")
+    if binary:
+        return data
     return data.decode("utf-8", "replace") if raw else json.loads(data)
 
 
@@ -151,6 +165,51 @@ def suites_for_run(repo, run_id):
     return run, suites
 
 
+def compliance_summary(repo, run_id):
+    """The summary.json of the run's compliance-summary artifact, or None
+    when the run has none (it is not a compliance run, or the artifact expired)."""
+    artifacts = get(f"/repos/{repo}/actions/runs/{run_id}/artifacts?per_page=100")["artifacts"]
+    artifact = next((a for a in artifacts if a["name"] == COMPLIANCE_ARTIFACT and not a["expired"]), None)
+    if not artifact:
+        return None
+    archive = get(f"/repos/{repo}/actions/artifacts/{artifact['id']}/zip", binary=True)
+    if not archive:
+        return None
+    with zipfile.ZipFile(io.BytesIO(archive)) as z:
+        summary = json.loads(z.read("summary.json"))
+    if summary.get("format") != COMPLIANCE_FORMAT:
+        raise SystemExit(f"run {run_id}: {COMPLIANCE_ARTIFACT} has format {summary.get('format')!r}, "
+                         f"this script reads {COMPLIANCE_FORMAT!r}")
+    return summary
+
+
+def compliance_suites(run, job_suites, summary):
+    """Replace the job entry of a compliance run with one suite per check.
+
+    The job's own status says only whether the conformance tests passed, so
+    the suites from the summary carry the counts. Each suite links to the job
+    log, where the tool output is."""
+    job = next((s for s in job_suites if s["name"].endswith(f"/ {summary.get('job', 'compliance')}")), None)
+    others = [s for s in job_suites if s is not job]
+    context = summary.get("context") or {}
+    cluster = summary.get("cluster") or {}
+    setup = (f"Checked on {cluster.get('controlplanes', '?')} control planes and {cluster.get('workers', '?')} "
+             f"workers in QEMU, Kubernetes {context.get('kubernetes', '?')}, installer {context.get('installer', '?')}.")
+    suites = []
+    for s in summary["suites"]:
+        suites.append({
+            "name": f'{run["name"]} / {s["name"]}',
+            "status": s["status"],
+            "passed": s.get("passed"), "failed": s.get("failed"), "skipped": s.get("skipped"),
+            "unit": s.get("unit", ""),
+            "link": job["link"] if job else run["html_url"],
+            "commit": run["head_sha"], "ref": run["head_branch"],
+            "date": job["date"] if job else run.get("updated_at"),
+            "notes": f'{s.get("notes", "")} {setup}'.strip(),
+        })
+    return others + suites
+
+
 def parse_scenario(text):
     parts = (text.split("|") + ["", "", "", ""])[:5]
     name, verdict, recording, link, notes = (p.strip() for p in parts)
@@ -164,7 +223,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--repo", default="HeimdallOS/heimdall")
     parser.add_argument("--run", action="append", default=[], help="workflow run ID; repeat for several runs")
-    parser.add_argument("--version", required=True, help="release tag, or a branch name for unreleased code")
+    parser.add_argument("--version", help="release tag, or a branch name for unreleased code; "
+                        "defaults to the version a compliance run checked")
     parser.add_argument("--commit", help="commit the report is about; defaults to the commit of the first run")
     parser.add_argument("--id", help="report ID and file name; defaults to <date>-<version>-<commit>")
     parser.add_argument("--title")
@@ -176,11 +236,23 @@ def main():
     parser.add_argument("--out", default=str(ROOT / "reports"))
     args = parser.parse_args()
 
-    suites, first = [], None
+    suites, first, checked = [], None, None
     for run_id in args.run:
         run, run_suites = suites_for_run(args.repo, run_id)
         first = first or run
+        summary = compliance_summary(args.repo, run_id)
+        if summary:
+            run_suites = compliance_suites(run, run_suites, summary)
+            checked = checked or summary
         suites.extend(run_suites)
+
+    # A compliance run checks images built from an earlier commit, so the
+    # report is about that commit, not the one the workflow ran from.
+    version = args.version or (checked or {}).get("version")
+    if not version and first and first.get("name") == "compliance":
+        version = first["head_branch"]
+    if not version:
+        raise SystemExit("give --version; no compliance run named the version it checked")
 
     if not args.no_expected:
         names = [s["name"].lower() for s in suites]
@@ -190,17 +262,17 @@ def main():
                                "skipped": None, "unit": "", "link": None,
                                "notes": "No job in this report ran this suite."})
 
-    commit = args.commit or (first["head_sha"] if first else None)
+    commit = args.commit or (checked or {}).get("commit") or (first["head_sha"] if first else None)
     if not commit:
         raise SystemExit("give --run or --commit")
     now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
     date = now.isoformat().replace("+00:00", "Z")
-    report_id = args.id or f"{now:%Y-%m-%d}-{re.sub(r'[^A-Za-z0-9.-]+', '-', args.version)}-{commit[:7]}"
+    report_id = args.id or f"{now:%Y-%m-%d}-{re.sub(r'[^A-Za-z0-9.-]+', '-', version)}-{commit[:7]}"
     report = {
         "schema": SCHEMA_VERSION,
         "id": report_id,
-        "title": args.title or f"{args.version} at {commit[:7]}",
-        "version": args.version,
+        "title": args.title or f"{version} at {commit[:7]}",
+        "version": version,
         "repository": args.repo,
         "commit": commit,
         "date": date,
