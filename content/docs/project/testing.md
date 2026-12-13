@@ -33,6 +33,12 @@ The [etcd partition recording](etcd-partition.cast) comes from that run. It reco
 
 The [heimdall.1 rerun](/reports/scenarios-49060938180-1/) failed two checks: the network patch did not disconnect the node, and the writer stalled through the QEMU proxy during an etcd partition. Kubelet try rollback passed. Direct API and web probes stayed available throughout the partition, and all acknowledged writes survived. These results motivated corrections to the harness; they do not establish that the corrected scenarios pass.
 
+A [second configuration run](https://github.com/HeimdallOS/heimdall/actions/runs/49063778438) identified an operating-system defect in heimdall.1: `LinkConfig` with `up: false` was accepted, but merging it with the DHCP link specification kept the interface up. The node still answered its API thirty seconds later. [Issue #121](https://github.com/HeimdallOS/heimdall/issues/121) tracks the defect and its regression test. The scenario is quarantined against the affected release, with an explicit manual run available to reproduce it; the successful kubelet rollback does not imply that network rollback passed.
+
+![The network patch is accepted but the node still answers](link-down-heimdall-1.gif)
+
+This excerpt shows steps 7–9 of the [complete configuration recording](link-down-heimdall-1.cast). It records the affected release, not a validation of the proposed fix.
+
 A failure can expose an operating-system defect or a mistaken test. In this run, rebooting a worker failed when the client tried to fetch a kubeconfig from the worker API, which only serves kubeconfigs on control plane nodes. The useful result is the reproducible failure and its cause, not a green badge obtained by relaxing an invariant.
 
 ## Security evidence
