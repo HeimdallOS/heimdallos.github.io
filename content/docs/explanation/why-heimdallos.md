@@ -33,7 +33,7 @@ The test pipeline is still growing: the reports show the unit tests and the secu
 
 ## Releases are built, tested and signed in the open
 
-A HeimdallOS release is built by a public GitHub Actions workflow on the project's own CI runners, from a git tag, and never on a maintainer's laptop. The workflow builds the kernel, the boot images and the installer, boots them in a QEMU cluster of a control plane node and a worker, and runs the short integration tests on that cluster. If a test fails, nothing is published.
+A HeimdallOS release is built by a public GitHub Actions workflow on the project's own CI runners, from a git tag, and never on a maintainer's laptop. The workflow uses the upstream kernel and package base to build the boot images and installer, boots them in a QEMU cluster of a control plane node and a worker, and runs the short integration tests on that cluster. If a test fails, nothing is published.
 
 When the tests pass, the workflow pushes the images to `ghcr.io/heimdallos`, signs them with Sigstore keyless signing, attaches an SPDX software bill of materials to the installer image as a signed attestation, and publishes the boot images, the checksums and their signatures as a GitHub release. The signature names the workflow that made the release, so you can check with `cosign verify` that an image came from that workflow and was not built somewhere else. The release notes list the exact commands.
 

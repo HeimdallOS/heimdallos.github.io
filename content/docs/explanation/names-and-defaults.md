@@ -33,11 +33,12 @@ The kubelet default remains `ghcr.io/siderolabs/kubelet`, and `upgrade-k8s` keep
 HeimdallOS keeps the Talos API and the machine configuration format compatible, so every name that a client, a configuration file or a running node depends on stays as it is:
 
 - the resource types and API groups under `*.talos.dev`, such as `members.cluster.talos.dev`, and the labels and annotations `talos.dev/*`, `networking.talos.dev/*`, `cluster.talos.dev/*` and `extensions.talos.dev/*` that the node puts on Kubernetes objects;
-- the "Talos API" itself and its certificate authority, which is what `talosctl rotate-ca --talos` rotates;
+- the API wire format and its certificate authority, including the `--talos` selector accepted by the old client;
 - `talosctl`, its flags such as `--talos-version`, the `talosconfig` file, the `~/.talos` directory and the `TALOSCONFIG` variable;
 - the machine configuration fields and the kernel parameters such as `talos.config` and `talos.platform`;
 - the Kubernetes objects that the node creates and finds again by name: the `talos` Service in the `default` namespace, the `talos-bootstrap-manifests-inventory` ConfigMap and the `talos` field manager of server-side apply;
 - `ID_LIKE=talos` in `/etc/os-release` (its `NAME` and `ID` are HeimdallOS), and the `talos-time`, `talos-level` and `talos-service` fields of the JSON logs that a node sends, which log pipelines parse;
+- UKI filenames that the bootloader uses to select existing installations and rollback images; the UEFI menu description can change while those paths remain valid;
 - the `-talos` suffix of the kernel version, which comes from the kernel package that HeimdallOS still takes from Sidero and which system extensions are built against.
 
 The Go module path, proto packages, gRPC metadata keys and other wire identifiers remain unchanged. They are compatibility contracts, not product branding.
