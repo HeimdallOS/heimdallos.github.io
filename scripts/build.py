@@ -34,7 +34,7 @@ TODAY = datetime.date.today()
 # Files and directories that are sources or tooling, not part of the website.
 NOT_PUBLISHED = {".git", ".github", "_site", "content", "scripts", "reports",
                  "README.md", "requirements.txt", ".gitignore", "node_modules",
-                 "redirects.yaml", "versions.yaml"}
+                 "redirects.yaml", "versions.yaml", "tests"}
 
 NAV = [
     ("Docs", "/docs/"),
@@ -913,12 +913,16 @@ def build_report_page(report):
     else:
         coverage = f'<p>Unit tests covered {cov["percent"]:.1f}% of statements. {link(cov.get("link"), "Coverage report")}</p>'
     notes = f'<p>{html.escape(report["notes"])}</p>' if report.get("notes") else ""
+    evidence = ""
+    if report.get("evidence"):
+        evidence = "<h2>Test evidence</h2><ul>" + "".join(
+            f'<li>{link(item["link"], item["name"])}</li>' for item in report["evidence"]) + "</ul>"
     body = (f'<main class="wide-main"><p class="crumbs"><a href="/reports/">Test reports</a></p>'
             f'<h1>{html.escape(report.get("title") or report["version"])}</h1>'
             f'<p class="meta">Version <strong>{html.escape(report["version"])}</strong>, '
             f'commit {commit_link(repo, report["commit"])} of {link("https://github.com/" + repo, repo)}, '
             f'{html.escape(report["date"])}. '
-            f'<a href="/reports/{html.escape(report["id"])}.json">Raw JSON</a></p>{notes}'
+            f'<a href="/reports/{html.escape(report["id"])}.json">Raw JSON</a></p>{notes}{evidence}'
             + (f'<h2>Model checking</h2><p>Each configuration was checked with TLC, the TLA+ model checker. '
                f'A configuration that describes the code before a fix, or a known limit, is expected to '
                f'violate an invariant; the result passes when TLC finds that violation.</p>'
@@ -933,6 +937,8 @@ def build_reports(out):
     (out / "reports").mkdir(parents=True, exist_ok=True)
     for f in REPORTS.glob("*.json"):
         shutil.copy2(f, out / "reports" / f.name)
+    if (REPORTS / "evidence").is_dir():
+        shutil.copytree(REPORTS / "evidence", out / "reports" / "evidence", dirs_exist_ok=True)
     versions = {}
     for r in reports:
         versions.setdefault(r["version"], []).append(r)
@@ -963,6 +969,12 @@ def build_reports(out):
         target.write_text(page(r.get("title") or f'Test report {r["id"]}',
                                f'Test results for HeimdallOS {r["version"]}.',
                                build_report_page(r), active="Test reports"), encoding="utf-8")
+    compliance = [r for r in reports if re.fullmatch(r"compliance-\d+", r["id"])]
+    if compliance:
+        latest = max(compliance, key=lambda r: int(r["id"].removeprefix("compliance-")))
+        target = out / "reports" / "compliance-latest" / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(redirect_page(f'/reports/{latest["id"]}/'), encoding="utf-8")
     return len(reports)
 
 

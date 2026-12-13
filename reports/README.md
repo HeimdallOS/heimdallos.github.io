@@ -21,19 +21,19 @@ The token comes from `GH_TOKEN`, `GITHUB_TOKEN` or `gh auth token`.
 
 The proposed `compliance` workflow checks a published installer in QEMU using
 Hydrophone or Sonobuoy, Pod Security admission, kube-bench and Kubescape.
-Its triggers cover completed releases, weekly edge runs and manual dispatch.
+Its triggers cover the release dependency graph, weekly edge runs and manual dispatch.
 These are workflow capabilities; a report only records checks that actually ran.
 The diagnostic run `49057764565` was cancelled before cluster boot and supplies
 no conformance or benchmark result.
 
 When `import-run.py` finds a `compliance-summary` artifact, it imports one suite
 per check and takes the tested version and source commit from the artifact.
-Without that evidence it retains the job outcome and the workflow branch.
+Without that evidence a green compliance job is unverified (`not-run`); a failed or cancelled job retains its outcome. The report uses the workflow branch when the tested version is unknown.
 If GitHub has removed a job log, the report keeps the status from the Jobs API,
 leaves counts empty and records that the log is unavailable.
 
 The compliance importer polls completed runs hourly and groups new reports in
-one pull request per UTC week. A manual `run_id` uses a separate pull request.
+one pull request per UTC week. Completed release runs that contain the compliance job are dispatched to individual report PRs. A manual `run_id` also uses a separate pull request.
 Preparation failures are retained even when there is no summary artifact; in
 that case the report names the workflow branch and does not invent a tested
 release or test counts. Scheduled execution must be verified with
@@ -41,9 +41,11 @@ release or test counts. Scheduled execution must be verified with
 
 The importer reads the public source repository with the site's own token.
 A release workflow cannot dispatch it across repositories with its default
-`GITHUB_TOKEN`. Direct release dispatch remains an integration gap until the
-maintainers choose an authorization mechanism. No secret is created by this
-workflow.
+`GITHUB_TOKEN`. The site therefore discovers completed releases at its next hourly poll and opens their report PRs with its own token. No secret is created by this workflow.
+
+`/reports/compliance-latest/` points to the highest source run ID, regardless of when older evidence was imported.
+
+The importer also retains `e2e.log` and JUnit files from the dedicated conformance artifact under `/reports/evidence/<run-id>/`. Each report links those files in its optional `evidence` list (`name`, `link`). Expired artifacts cannot be recovered.
 
 `summary.json` has the format `heimdall-compliance/1`:
 
