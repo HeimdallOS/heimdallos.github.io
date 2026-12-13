@@ -29,7 +29,21 @@ On 13 December, the audit's 48 file and line totals were checked against Git in 
 
 A separate pod check applied all 48 deltas in order with `git apply --3way --cached` in an isolated index. Each application exited 0 and the final tree matched the merge probe. These textual checks do not prove compilation or boot. The audit measures upstream path activity from 13 September through the recorded upstream revision as a prioritization aid. It does not call those edits conflicts. See the [imported audit checks](/reports/w3-slim-audit-2026-12-13/) for CI evidence; OS suites that did not run remain marked as not run.
 
-The first hypervisor reduction has a prerequisite: the compliance checker currently rejects an unchanged upstream MPL source file restored as an added path. An isolated pod probe reproduced that failure. The compliance owner must add provenance-aware restoration handling; inherited files must keep their MPL notice.
+## Restoring upstream files without changing their license
+
+[PR #128](https://github.com/HeimdallOS/heimdall/pull/128) replaces the added-file blocker with a provenance check. A restored file must be byte-identical to a regular file in the pinned upstream fork point or an ancestor. The checker prints the matching commit and preserves the original header. Every other new source file still needs Apache-2.0; an unrelated MPL notice does not grant an exception.
+
+The live probe in `dev2` restored `internal/pkg/libvirt/client.go`, which carries MPL, and `api/machine/hypervisor.proto`, which has no per-file header upstream. Both matched commit `60990b12d8c5914b9ae0cdfd45632d81d3342342` and passed without changing their bytes. The earlier audit described the proto as carrying an MPL notice; that description was incorrect. Its provenance comes from the upstream object, not a notice in that file.
+
+The initial fourteen regression tests passed. They cover older upstream versions, renamed paths, unrelated and modified MPL additions, missing history, mixed notices, new headerless code, symlinks, mutable refs and Git replacement objects. The [terminal recording](/docs/project/patch-series/licenses.cast) shows the tests and the two real restorations. The [CI report](/reports/w3-slim-license-provenance/) records the automated check; it does not claim a node build or a hypervisor extraction.
+
+![License provenance checks and upstream restoration](/docs/project/patch-series/licenses.gif)
+
+A follow-up review added three cases, bringing the suite to **17 passing tests**: a file introduced only by an upstream merge commit, a changed MPL copy that Git recognizes by similarity, and an exact upstream copy. Merge-only history is searched; copy similarity alone never grants a new file an exception. The updated checker also passed against the dormant-source candidate and printed upstream provenance for 227 source paths. This remains a source check, not evidence that a node boots.
+
+The [follow-up recording](/docs/project/patch-series/licenses-17.cast) shows the 17 tests and the candidate check. The [CI report](/reports/w3-slim-license-provenance/) now points to the updated automated run.
+
+![Merge and copy provenance regression checks](/docs/project/patch-series/licenses-17.gif)
 
 ## Frequently asked questions
 

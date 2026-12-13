@@ -68,6 +68,8 @@ def scenarios(recording, suite, conclusion, link, recording_url):
             notes = "Client validation and booted-node API acceptance; configured feature operation is not tested."
         if key[1] == "upgrade-reinstall" and verdict == "pass":
             notes = "Reinstallation of the pinned version through the upgrade API, not an OS version transition."
+        if key == ("ecosystem", "terraform-generation") and verdict == "pass":
+            notes = 'Provider initialization, validation and plan completed; machine configuration is generated during the separate apply check.'
         if key[1].startswith("capi-") and verdict == "pass":
             notes = "Released bootstrap/control-plane providers: configuration generation and apply fallback, not infrastructure lifecycle."
         result.append({"name": ": ".join(key), "verdict": verdict, "notes": notes,

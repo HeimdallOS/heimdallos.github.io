@@ -29,7 +29,7 @@ The [scenario report](/reports/2026-12-13-v1.15.0-dev.8-832b170/) preserves both
 
 ![Etcd partition scenario on v1.15.0-dev.8](etcd-partition.gif)
 
-The [etcd partition recording](etcd-partition.cast) comes from that run. It records the cluster operations and invariant checks. The scenario runner also saves a verdict, probe measurements, and node logs. The faults and runner are being reviewed in [PR #50](https://github.com/HeimdallOS/heimdall/pull/50); the failed checks remain unresolved until a corrected run supplies evidence.
+The [etcd partition recording](etcd-partition.cast) comes from that run. It records the cluster operations and invariant checks. The scenario runner also saves a verdict, probe measurements, and node logs. The faults and runner are being reviewed in [PR #50](https://github.com/HeimdallOS/heimdall/pull/50); the results below distinguish corrected tests from an operating-system defect.
 
 The [heimdall.1 rerun](/reports/scenarios-49060938180-1/) failed two checks: the network patch did not disconnect the node, and the writer stalled through the QEMU proxy during an etcd partition. Kubelet try rollback passed. Direct API and web probes stayed available throughout the partition, and all acknowledged writes survived. These results motivated corrections to the harness; they do not establish that the corrected scenarios pass.
 
@@ -40,6 +40,25 @@ A [second configuration run](https://github.com/HeimdallOS/heimdall/actions/runs
 This excerpt shows steps 7–9 of the [complete configuration recording](link-down-heimdall-1.cast). It records the affected release, not a validation of the proposed fix.
 
 A failure can expose an operating-system defect or a mistaken test. In this run, rebooting a worker failed when the client tried to fetch a kubeconfig from the worker API, which only serves kubeconfigs on control plane nodes. The useful result is the reproducible failure and its cause, not a green badge obtained by relaxing an invariant.
+
+## Faults rerun on heimdall.1
+
+The [full rerun report](/reports/scenarios-49069168637-3/) uses direct control-plane API endpoints for its writer. The QEMU proxy had retained a failed backend during a partition, creating an apparent write outage while the cluster remained available. The corrected writer retries the same object through another control plane; it does not relax the thirty-second write-gap bound.
+
+| Scenario | Live result | What changed or remains wrong |
+|---|---|---|
+| `config.bad-patch-rollback` | Fail; quarantined with issue #121 | Correct multi-document patches exposed the OS link-merge defect described above; a fixed published image still needs a live check |
+| `etcd.member-loss` | Pass | Writer routing corrected; all 3068 acknowledged writes survived, with a maximum gap of 2.2 seconds |
+| `etcd.partition` | Pass | Direct writer endpoints removed the proxy-induced outage; API and web availability remained 100% |
+| `etcd.quorum-loss` | Pass | The harness waits for membership state `joining` before recovery; restoration retained all 1892 expected writes and dropped 150 writes made after the snapshot, as expected |
+| `lifecycle.reboot-under-load` | Pass | Worker operations fetch kubeconfig through a reachable control-plane endpoint; every node rebooted in turn under the original availability and write-gap bounds |
+| `network.kubespan-nat` | Pass | An owned, pinned HeimdallOS discovery service replaces the unsupported legacy discovery configuration; peer recovery, firewall hits and pod reachability passed, including a worker reboot |
+| `upgrade.rollback` | Pass | Worker routing and workload readiness corrected; all nodes upgraded from dev.8 to heimdall.1, then one control plane and one worker rolled back; all 2894 writes survived, maximum gap 1.2 seconds |
+| `storage.ephemeral-full` | Pass | The first attempt was interrupted during cluster startup; retry on the same runner removed the leftover cluster, then completed the unchanged disk-fill and recovery checks |
+
+The [short PR-path run](/reports/scenarios-49073511280-1/) also passed partition and reboot-under-load, including report generation and cleanup. The [next short run](/reports/scenarios-49082588711-1/) passed again after KubeSpan quarantine was removed.
+
+The member-loss case completed before the run was cancelled to give a queued release job priority. GitHub reused that successful case when the remaining jobs resumed. Each scenario's recording and timestamps identify when its evidence was collected.
 
 ## Security evidence
 
@@ -83,7 +102,7 @@ Agent rounds allow 60 minutes and default to `claude-sonnet-5-5`. They use Claud
 
 The site's `import-fault-security` workflow checks completed scenario, security stand, and role-review runs hourly. It uses `scripts/import-run.py` for job evidence and adds the public verdict artifact when one exists. It opens a report PR for review; merging that PR publishes the result. It publishes scenario terminal recordings next to this page, because GitHub artifact links require authentication and eventually expire. It never downloads the encrypted private findings artifact.
 
-The importer identifies a workflow by its file path. A candidate tag in the displayed run title does not change the report identity or prevent publication. A public report artifact must have been created during the current attempt; a partial report left by an earlier cancelled attempt cannot supply a new verdict. When rerunning failed scenario jobs, rerun the report job after they finish so it can collect the completed cases.
+The importer identifies a workflow by its file path. A candidate tag in the displayed run title does not change the report identity or prevent publication. A public report artifact must have been created during the current attempt; a partial report left by an earlier cancelled attempt cannot supply a new verdict. After rerunning failed scenario jobs, check that the dependent report job also completed and wrote a fresh artifact. GitHub regenerated it automatically in the full rerun above; if no fresh report exists, rerun that job before importing.
 
 To import one completed run manually, dispatch `import-fault-security.yaml` in `HeimdallOS/heimdallos.github.io` with its numeric `run_id`. A missing or expired public artifact is stated in the report. Advisory review jobs do not count as completed agent reviews: their PR comments say whether the provider ran or was skipped.
 

@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "id": "2026-12-13-discovery-registry-auth",
+  "title": "Discovery gate: repeated registry authentication failures",
+  "version": "feat/discoveryd",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "5145960922bf3e501ffe4e3a8246042f58751776",
+  "date": "2026-12-13T09:05:03Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49086640227"
+  ],
+  "notes": "Both attempts stopped before unit tests could execute on two different workshop runners. After attempt 1, the anonymous registry pull flow from dev2 returned HTTP 200 for libpopt and openssl; this does not prove the workshop credential path is healthy. The build workflow does not isolate Docker credentials as the QEMU workflow does, which is a diagnostic lead rather than a proven cause. No runner credentials were inspected or changed. The current merge gate remains blocked pending build-environment repair; an earlier candidate with unchanged node sources passed its full unit build and QEMU checks.",
+  "suites": [
+    {
+      "name": "build-and-test / build (attempt 1)",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49086640227/job/150993474675",
+      "commit": "5145960922bf3e501ffe4e3a8246042f58751776",
+      "ref": "feat/discoveryd",
+      "date": "2026-12-13T08:33:36Z",
+      "notes": "ws-runner-2: libpopt and openssl manifest requests returned HTTP 401 before unit execution."
+    },
+    {
+      "name": "build-and-test / build (attempt 2)",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49086640227/job/150997818992",
+      "commit": "5145960922bf3e501ffe4e3a8246042f58751776",
+      "ref": "feat/discoveryd",
+      "date": "2026-12-13T08:59:45Z",
+      "notes": "ws-runner-3: systemd-udevd, mdadm-pkg, zlib, libpopt and libattr manifest requests returned HTTP 401 before unit execution."
+    },
+    {
+      "name": "QEMU cluster tests",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "Kubernetes conformance",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "upgrade and rollback",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "govulncheck",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "osv-scanner",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "CodeQL",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
