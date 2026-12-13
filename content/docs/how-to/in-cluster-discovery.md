@@ -106,6 +106,8 @@ The node came back about a minute and a half later with `discoveryd` running, an
 
 [Run report](/reports/2026-12-11-in-cluster-discovery/) with the scenario and checks that did not run.
 
+A later [candidate report](/reports/2026-12-13-discovery-candidate/) records a successful two-node BIOS QEMU run on v1.15.0-e2e.165, including integration, branding and nodeapi checks, plus hosted security checks. That run does not replace the three-control-plane discovery/KubeSpan recording above, and it does not establish that the complete unit build or a release passed.
+
 ![The checks above, recorded during the test](discovery.gif)
 
 Recording: [discovery.cast](discovery.cast).
