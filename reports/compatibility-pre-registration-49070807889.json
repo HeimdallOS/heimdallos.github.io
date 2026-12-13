@@ -1,0 +1,434 @@
+{
+  "schema": 1,
+  "id": "compatibility-pre-registration-49070807889",
+  "title": "v1.15.0-heimdall.1 at 91adbba",
+  "version": "v1.15.0-heimdall.1",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "91adbbab96a404f0d8117415cc1e1e72c673cd2c",
+  "date": "2026-12-13T05:45:47Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889"
+  ],
+  "notes": "Manual full-suite run before the dedicated workflow was registered; dispatched through the existing build workflow on the compatibility branch. All ten corpus fixtures passed. Client and Terraform QEMU nodes did not reach maintenance mode; their long socket paths were shortened for the retry. CAPI controllers were installed but webhooks were not ready when objects were applied; the retry waits for deployment availability. Cleanup completed. These infrastructure failures do not override the separate successful pod-driven client and ecosystem recordings.",
+  "suites": [
+    {
+      "name": "compat-corpus / corpus",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889/job/150943673293",
+      "commit": "91adbbab96a404f0d8117415cc1e1e72c673cd2c",
+      "ref": "ci/w3-compat",
+      "date": "2026-12-13T05:44:01Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [
+    {
+      "name": "corpus: bond",
+      "verdict": "pass",
+      "notes": "Client validation and booted-node API acceptance; configured feature operation is not tested.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "corpus: custom-cni",
+      "verdict": "pass",
+      "notes": "Client validation and booted-node API acceptance; configured feature operation is not tested.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "corpus: encryption",
+      "verdict": "pass",
+      "notes": "Client validation and booted-node API acceptance; configured feature operation is not tested.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "corpus: extensions",
+      "verdict": "pass",
+      "notes": "Client validation and booted-node API acceptance; configured feature operation is not tested.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "corpus: json6902",
+      "verdict": "pass",
+      "notes": "Client validation and booted-node API acceptance; configured feature operation is not tested.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "corpus: kubespan",
+      "verdict": "pass",
+      "notes": "Client validation and booted-node API acceptance; configured feature operation is not tested.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "corpus: multi-document",
+      "verdict": "pass",
+      "notes": "Client validation and booted-node API acceptance; configured feature operation is not tested.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "corpus: strategic-merge",
+      "verdict": "pass",
+      "notes": "Client validation and booted-node API acceptance; configured feature operation is not tested.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "corpus: vip",
+      "verdict": "pass",
+      "notes": "Client validation and booted-node API acceptance; configured feature operation is not tested.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "corpus: vlan",
+      "verdict": "pass",
+      "notes": "Client validation and booted-node API acceptance; configured feature operation is not tested.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "upstream-same-heimdall: gen-config",
+      "verdict": "pass",
+      "notes": "The command completed successfully.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "upstream-same-heimdall: apply-config",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "upstream-same-heimdall: bootstrap",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "upstream-same-heimdall: health",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "upstream-same-heimdall: version",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "upstream-same-heimdall: etcd-snapshot",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "upstream-same-heimdall: logs",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "upstream-same-heimdall: dmesg",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "upstream-same-heimdall: reset-dry-run",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "upstream-same-heimdall: upgrade-k8s",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "upstream-same-heimdall: health-after-k8s",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "upstream-same-heimdall: upgrade-reinstall",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "upstream-same-heimdall: health-after-upgrade",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "upstream-previous-heimdall: gen-config",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "upstream-previous-heimdall: apply-config",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "upstream-previous-heimdall: bootstrap",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "upstream-previous-heimdall: health",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "upstream-previous-heimdall: version",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "upstream-previous-heimdall: etcd-snapshot",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "upstream-previous-heimdall: logs",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "upstream-previous-heimdall: dmesg",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "upstream-previous-heimdall: reset-dry-run",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "upstream-previous-heimdall: upgrade-k8s",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "upstream-previous-heimdall: health-after-k8s",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "upstream-previous-heimdall: upgrade-reinstall",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "upstream-previous-heimdall: health-after-upgrade",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "heimdall-upstream: gen-config",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "heimdall-upstream: apply-config",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "heimdall-upstream: bootstrap",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "heimdall-upstream: health",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "heimdall-upstream: version",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "heimdall-upstream: etcd-snapshot",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "heimdall-upstream: logs",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "heimdall-upstream: dmesg",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "heimdall-upstream: reset-dry-run",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "heimdall-upstream: upgrade-k8s",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "heimdall-upstream: health-after-k8s",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "heimdall-upstream: upgrade-reinstall",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "heimdall-upstream: health-after-upgrade",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "ecosystem: terraform-generation",
+      "verdict": "pass",
+      "notes": "The command completed successfully.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "ecosystem: terraform",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "ecosystem: talhelper-generation",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "ecosystem: talhelper",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "ecosystem: talm-generation",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "ecosystem: talm",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "ecosystem: capi-generation",
+      "verdict": "fail",
+      "notes": "The command started but did not complete before the job failed.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    },
+    {
+      "name": "ecosystem: capi-apply",
+      "verdict": "not-run",
+      "notes": "No completed command marker was recorded.",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
+    }
+  ],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

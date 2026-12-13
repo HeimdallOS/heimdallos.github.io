@@ -190,13 +190,44 @@ def compliance_summary(repo, run_id):
     return summary
 
 
+
+def conformance_files(repo, run_id, out):
+    """Retain only raw test logs and JUnit from the dedicated public artifact."""
+    artifacts = get(f"/repos/{repo}/actions/runs/{run_id}/artifacts?per_page=100")["artifacts"]
+    artifact = next((a for a in artifacts if a["name"] == "kubernetes-conformance-results" and not a["expired"]), None)
+    if not artifact:
+        return []
+    archive = get(f"/repos/{repo}/actions/artifacts/{artifact['id']}/zip", binary=True)
+    if not archive:
+        return []
+    files = []
+    with zipfile.ZipFile(io.BytesIO(archive)) as z:
+        for item in z.infolist():
+            relative = pathlib.PurePosixPath(item.filename)
+            if relative.is_absolute() or ".." in relative.parts or item.is_dir():
+                continue
+            if relative.name != "e2e.log" and not re.fullmatch(r"junit.*\.xml", relative.name):
+                continue
+            target = pathlib.Path(out) / "evidence" / str(run_id) / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(z.read(item))
+            target.with_name(target.name + ".license").write_text(
+                "SPDX-License-Identifier: Apache-2.0\nCopyright The HeimdallOS Authors.\n", encoding="utf-8")
+            files.append({"name": f"{run_id}: {relative}", "link": f"/reports/evidence/{run_id}/{relative}"})
+    return files
+
+
 def compliance_suites(run, job_suites, summary):
     """Replace the job entry of a compliance run with one suite per check.
 
     The job's own status says only whether the conformance tests passed, so
     the suites from the summary carry the counts. Each suite links to the job
     log, where the tool output is."""
-    job = next((s for s in job_suites if s["name"].endswith(f"/ {summary.get('job', 'compliance')}")), None)
+    candidates = [s for s in job_suites
+                  if s["name"].endswith(f"/ {summary.get('job', 'compliance')}") and s["status"] != "skipped"]
+    # Reusable calls can leave a skipped sibling with the same final job name.
+    # If several calls executed, link the run instead of guessing the source.
+    job = candidates[0] if len(candidates) == 1 else None
     others = [s for s in job_suites if s is not job]
     context = summary.get("context") or {}
     cluster = summary.get("cluster") or {}
@@ -204,17 +235,34 @@ def compliance_suites(run, job_suites, summary):
              f"workers in QEMU, Kubernetes {context.get('kubernetes', '?')}, installer {context.get('installer', '?')}.")
     suites = []
     for s in summary["suites"]:
+        unit = s.get("unit", "")
+        notes = s.get("notes", "")
+        if "Sonobuoy" in s["name"] and unit == "tests":
+            unit = "reported cases"
+            notes += " Sonobuoy counts include suite lifecycle hooks, not only selected e2e tests."
         suites.append({
             "name": f'{run["name"]} / {s["name"]}',
             "status": s["status"],
             "passed": s.get("passed"), "failed": s.get("failed"), "skipped": s.get("skipped"),
-            "unit": s.get("unit", ""),
+            "unit": unit,
             "link": job["link"] if job else run["html_url"],
-            "commit": run["head_sha"], "ref": run["head_branch"],
+            "commit": summary.get("commit") or run["head_sha"], "ref": summary.get("version") or run["head_branch"],
             "date": job["date"] if job else run.get("updated_at"),
-            "notes": f'{s.get("notes", "")} {setup}'.strip(),
+            "notes": f'{notes} {setup}'.strip(),
         })
     return others + suites
+
+
+
+def missing_compliance_evidence(suites):
+    """A successful job is not evidence that its test commands ran."""
+    for suite in suites:
+        if suite["name"].endswith("/ compliance"):
+            if suite["status"] == "passed":
+                suite["status"] = "not-run"
+            suite.update(passed=None, failed=None, skipped=None, unit="")
+            suite["notes"] += " No compliance summary artifact is available; test outcomes are unverified."
+    return suites
 
 
 def parse_scenario(text):
@@ -244,6 +292,7 @@ def main():
     args = parser.parse_args()
 
     suites, first, checked = [], None, None
+    evidence = []
     for run_id in args.run:
         run, run_suites = suites_for_run(args.repo, run_id)
         first = first or run
@@ -251,12 +300,15 @@ def main():
         if summary:
             run_suites = compliance_suites(run, run_suites, summary)
             checked = checked or summary
+            evidence.extend(conformance_files(args.repo, run_id, args.out))
+        else:
+            run_suites = missing_compliance_evidence(run_suites)
         suites.extend(run_suites)
 
     # A compliance run checks images built from an earlier commit, so the
     # report is about that commit, not the one the workflow ran from.
     version = args.version or (checked or {}).get("version")
-    if not version and first and first.get("name") == "compliance":
+    if not version and first and (first.get("name") == "compliance" or any(s["name"].endswith("/ compliance") for s in suites)):
         version = first["head_branch"]
     if not version:
         raise SystemExit("give --version; no compliance run named the version it checked")
@@ -286,6 +338,7 @@ def main():
         "runs": [f"https://github.com/{args.repo}/actions/runs/{r}" for r in args.run],
         "notes": args.notes,
         "suites": suites,
+        "evidence": evidence,
         "scenarios": [parse_scenario(s) for s in args.scenario],
         "coverage": {"percent": args.coverage, "link": args.coverage_link},
     }

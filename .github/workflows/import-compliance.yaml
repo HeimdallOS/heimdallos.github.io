@@ -33,6 +33,26 @@ jobs:
           python-version: "3.12"
       - name: install dependencies
         run: pip install -r requirements.txt
+      - name: enqueue one report PR per completed release
+        if: inputs.run_id == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          runs="$(gh run list -R HeimdallOS/heimdall --workflow heimdall-release.yaml --status completed --limit 30 --json databaseId --jq '.[].databaseId')"
+          for run in ${runs}; do
+            [[ ! -e "reports/compliance-${run}.json" ]] || continue
+            branch="reports/compliance-${run}"
+            if git ls-remote --exit-code --heads origin "${branch}" >/dev/null; then
+              continue
+            fi
+            # Older releases did not call the compliance job.
+            if gh api "repos/HeimdallOS/heimdall/actions/runs/${run}/jobs?per_page=100" \
+              --jq '.jobs[].name' | grep -q '/ compliance$'; then
+              gh workflow run import-compliance.yaml -R HeimdallOS/heimdallos.github.io -f run_id="${run}"
+              # The concurrency group retains only one pending run.
+              break
+            fi
+          done
       - name: import completed runs
         env:
           GH_TOKEN: ${{ github.token }}
@@ -61,7 +81,11 @@ jobs:
             [[ ! -e "reports/${id}.json" ]] || continue
             python3 scripts/import-run.py --repo HeimdallOS/heimdall --run "${run}" --id "${id}" --no-expected \
               --notes "Compliance workflow evidence. A failed or cancelled preparation run is not a conformance result."
-            git add "reports/${id}.json"
+            printf '%s\n' 'SPDX-License-Identifier: Apache-2.0' 'Copyright The HeimdallOS Authors.' > "reports/${id}.json.license"
+            git add "reports/${id}.json" "reports/${id}.json.license"
+            if [[ -d "reports/evidence/${run}" ]]; then
+              git add "reports/evidence/${run}"
+            fi
           done
           git diff --cached --quiet && exit 0
           python3 scripts/build.py --out _site

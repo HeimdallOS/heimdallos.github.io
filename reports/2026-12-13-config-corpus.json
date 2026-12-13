@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "id": "2026-12-13-config-corpus",
+  "title": "Machine configuration corpus accepted by booted nodes",
+  "version": "v1.15.0-heimdall.1",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "f41d243507ffec082729aee860bb4c3954bc8f4e",
+  "date": "2026-12-13T04:18:20Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49064541586"
+  ],
+  "notes": "Ten synthetic configurations passed client validation and the apply-config API on separate QEMU nodes using v1.15.0-heimdall.1 boot assets. The client was built from the compatibility branch. This checks acceptance, not Kubernetes readiness or the operation of each configured feature.",
+  "suites": [
+    {
+      "name": "compat-corpus / corpus",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49064541586/job/150923655116",
+      "commit": "f41d243507ffec082729aee860bb4c3954bc8f4e",
+      "ref": "ci/w3-compat",
+      "date": "2026-12-13T04:08:56Z",
+      "notes": ""
+    },
+    {
+      "name": "unit tests",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "QEMU cluster tests",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "Kubernetes conformance",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "upgrade and rollback",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "govulncheck",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "osv-scanner",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "CodeQL",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "Machine config: bond",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-corpus.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49064541586",
+      "notes": "Client validation and maintenance-mode API acceptance; disposable node destroyed after apply."
+    },
+    {
+      "name": "Machine config: custom-cni",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-corpus.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49064541586",
+      "notes": "Client validation and maintenance-mode API acceptance; disposable node destroyed after apply."
+    },
+    {
+      "name": "Machine config: encryption",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-corpus.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49064541586",
+      "notes": "Client validation and maintenance-mode API acceptance; disposable node destroyed after apply."
+    },
+    {
+      "name": "Machine config: extensions",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-corpus.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49064541586",
+      "notes": "Client validation and maintenance-mode API acceptance; disposable node destroyed after apply."
+    },
+    {
+      "name": "Machine config: json6902",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-corpus.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49064541586",
+      "notes": "Client validation and maintenance-mode API acceptance; disposable node destroyed after apply."
+    },
+    {
+      "name": "Machine config: kubespan",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-corpus.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49064541586",
+      "notes": "Client validation and maintenance-mode API acceptance; disposable node destroyed after apply."
+    },
+    {
+      "name": "Machine config: multi-document",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-corpus.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49064541586",
+      "notes": "Client validation and maintenance-mode API acceptance; disposable node destroyed after apply."
+    },
+    {
+      "name": "Machine config: strategic-merge",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-corpus.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49064541586",
+      "notes": "Client validation and maintenance-mode API acceptance; disposable node destroyed after apply."
+    },
+    {
+      "name": "Machine config: vip",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-corpus.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49064541586",
+      "notes": "Client validation and maintenance-mode API acceptance; disposable node destroyed after apply."
+    },
+    {
+      "name": "Machine config: vlan",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compat-corpus.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49064541586",
+      "notes": "Client validation and maintenance-mode API acceptance; disposable node destroyed after apply."
+    }
+  ],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
