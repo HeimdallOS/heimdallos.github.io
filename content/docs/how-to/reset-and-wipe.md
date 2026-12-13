@@ -60,6 +60,8 @@ To reset control plane nodes one after another, reset one, let the cluster settl
 
 ### When a control plane node does not answer
 
+[Run report](/reports/2026-12-12-reset-quorum-down-member/) with the recorded scenario and checks that did not run.
+
 etcd keeps a member in its list after the node behind it loses power or after a reset with `--graceful=false`. That member still counts towards the majority, although it no longer takes part in it. Before a reset, `talosctl` therefore asks every other etcd member for its status through the node it talks to, and counts a member that does not answer within four seconds as lost.
 
 We recorded this on 12 December 2026 on a second cluster of three control plane nodes (10.7.0.2 to 10.7.0.4) and one worker running HeimdallOS v1.15.0-dev.8 and Kubernetes v1.37.1, with `talosctl` built from [HeimdallOS/heimdall#80](https://github.com/HeimdallOS/heimdall/pull/80). To simulate a power loss, we paused the virtual machine of `rq-controlplane-1`. Twenty seconds later etcd still listed all three members:
