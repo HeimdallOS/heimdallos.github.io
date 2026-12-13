@@ -2,7 +2,7 @@
 title: The HeimdallOS kernel candidate
 description: Why HeimdallOS builds a kernel candidate, how module signing works, and which checks remain before it can become the default.
 weight: 60
-verified: candidate signing checks, 2026-12-13
+verified: ""
 ---
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <!-- Copyright The HeimdallOS Authors. -->

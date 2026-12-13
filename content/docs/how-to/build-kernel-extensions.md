@@ -2,7 +2,7 @@
 title: Build a module extension for the kernel candidate
 description: Build an out-of-tree module with the candidate kernel build tree and understand its signing and loading requirements.
 weight: 75
-verified: signing helper checks, 2026-12-13
+verified: ""
 status: draft
 ---
 <!-- SPDX-License-Identifier: Apache-2.0 -->

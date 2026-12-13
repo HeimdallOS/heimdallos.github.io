@@ -2,7 +2,7 @@
 title: Test the Raspberry Pi 5 candidate
 description: Prepare a Pi 5 or CM5 hardware acceptance run and distinguish generic arm64 checks from physical board support.
 weight: 45
-verified: source and profile review, 2026-12-13
+verified: ""
 status: draft
 ---
 <!-- SPDX-License-Identifier: Apache-2.0 -->
