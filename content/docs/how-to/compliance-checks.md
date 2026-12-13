@@ -105,7 +105,7 @@ The workflow destroys its QEMU cluster and local registry in its cleanup steps, 
 
 ### Does this run DISA STIG or verify FIPS mode?
 
-No. The inspected Kubescape catalogue has no DISA STIG framework. FIPS userspace builds and per-service boot checks remain in the design note. Reports mark both gaps as not run.
+No. DISA STIG is not covered because no reviewed policy source is available and the inspected Kubescape catalogue provides none. CIS results do not substitute for DISA STIG. FIPS userspace builds and per-service boot checks remain in the design note. Reports mark both gaps as not run.
 
 ### Why can the report show failed benchmark suites after a successful workflow?
 
