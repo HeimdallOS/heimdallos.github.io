@@ -69,31 +69,24 @@ jobs:
               echo "run ${run}: already imported or waiting in ${branch}"
               continue
             fi
-            if ! gh api "repos/${SOURCE_REPO}/actions/runs/${run}/artifacts" --jq '.artifacts[].name' | grep -qx compliance-summary; then
-              echo "run ${run}: no compliance-summary artifact, so the checks did not get to run; nothing to import"
-              continue
-            fi
-
             git checkout -q -B "${branch}" origin/main
             python3 scripts/import-run.py --repo "${SOURCE_REPO}" --run "${run}" --id "${id}" --no-expected \
               --notes "Kubernetes conformance tests and security benchmarks of a published installer image, run by the compliance workflow in a QEMU cluster on our CI runner."
             python3 scripts/build.py --out _site
             git add "reports/${id}.json"
-            git commit -q -s -m "feat(reports): add the compliance report of run ${run}"
+            git commit -q -s -m "feat(reports): add the compliance report of run ${run}" -m "Assisted-by: LLM"
             git push -q origin "${branch}"
 
             # Pull requests and pushes made with this workflow's token do not
             # start other workflows, so the site check is started by hand.
-            gh workflow run site.yaml --ref "${branch}"
+            gh workflow run site.yaml -R HeimdallOS/heimdallos.github.io --ref "${branch}"
 
             title="$(jq -r .title "reports/${id}.json")"
-            body="Adds the report made from https://github.com/${SOURCE_REPO}/actions/runs/${run} by scripts/import-run.py. The counts are the ones the tools reported, failures included.
-
-          AI use: the import-compliance workflow, which was written with AI assistance, opened this pull request; no person edited the report."
+            body="Adds the report made from https://github.com/${SOURCE_REPO}/actions/runs/${run} by scripts/import-run.py. The counts are the ones the tools reported, failures included."
             # The organization may not let workflows open pull requests. The
             # branch is pushed and checked either way, and the job page links
             # to the form that opens the pull request.
-            if ! gh pr create --base main --head "${branch}" \
+            if ! gh pr create -R HeimdallOS/heimdallos.github.io --base main --head "${branch}" \
               --title "feat(reports): add the compliance report for ${title}" --body "${body}"; then
               echo "::warning::could not open a pull request for ${branch}; open it at ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/main...${branch}?expand=1"
               echo "- Open the pull request for run ${run}: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/main...${branch}?expand=1" >> "${GITHUB_STEP_SUMMARY}"

@@ -249,6 +249,8 @@ def main():
     # A compliance run checks images built from an earlier commit, so the
     # report is about that commit, not the one the workflow ran from.
     version = args.version or (checked or {}).get("version")
+    if not version and first and first.get("name") == "compliance":
+        version = first["head_branch"]
     if not version:
         raise SystemExit("give --version; no compliance run named the version it checked")
 
