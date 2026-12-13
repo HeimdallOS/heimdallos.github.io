@@ -104,6 +104,12 @@ booted QEMU node for each fixture. All ten passed against
 
 A relevant PR runs this check after its unit suite succeeds, and maintainers can
 repeat it with `workflow_dispatch`. The check fails on a rejected configuration.
-It does not establish that each configured feature operates correctly, or that
-an ecosystem tool can create and maintain a cluster. Those need their own live
-results; configuration acceptance alone is not evidence for them.
+It does not establish that each configured feature operates correctly.
+
+Separate [ecosystem checks](/docs/how-to/move-from-talos/#ecosystem-tools-checked-on-the-published-release)
+on the same release passed Terraform generation, apply, bootstrap and health;
+talhelper generation and apply; and talm template and apply. The Cluster API
+bootstrap and control-plane providers generated a configuration accepted by a
+node, using an externally provisioned VM. The
+[ecosystem report](/reports/2026-12-13-ecosystem/) records the pinned versions,
+talhelper's version warning and the limits of that CAPI fallback.
