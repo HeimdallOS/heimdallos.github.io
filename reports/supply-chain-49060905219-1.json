@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "supply-chain-49060905219-1",
+  "title": "release \u2014 attempt 1",
+  "version": "ci/w3-supply-chain",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "97131a9e6d902e7ce4bd3aef1d5536ef8626fb34",
+  "date": "2026-12-13T08:47:23Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49060905219"
+  ],
+  "notes": "Results belong to this workflow attempt. The version group is its source ref; a failed preparation is not a completed scan or release. No current-attempt scanner/comparison artifact was available; no scanner or reproducibility verdict is inferred.",
+  "suites": [
+    {
+      "name": "release / build-test-publish",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49060905219/job/150912011992",
+      "commit": "97131a9e6d902e7ce4bd3aef1d5536ef8626fb34",
+      "ref": "ci/w3-supply-chain",
+      "date": "2026-12-13T03:28:32Z",
+      "notes": ""
+    },
+    {
+      "name": "release / release",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49060905219/job/150914549626",
+      "commit": "97131a9e6d902e7ce4bd3aef1d5536ef8626fb34",
+      "ref": "ci/w3-supply-chain",
+      "date": "2026-12-13T03:28:32Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
