@@ -7,6 +7,12 @@ HeimdallOS runs the same nodes as Talos Linux: the same immutable system without
 
 This page lists those changes one by one. Some of them already work, and the others are being built in public. Each item says which is which and links to the issue or pull request where you can follow the work.
 
+## An upstream release with a patch series
+
+Each HeimdallOS release starts from an upstream Talos release tag and applies a small patch series. It keeps the upstream kernel, the `siderolabs/pkgs` package base, the default `ghcr.io/siderolabs/kubelet` image and compatible machine configuration and APIs. The command name `talosctl` stays, with a thin alias over the kubectl node API under development. HeimdallOS adds open replacements for closed services, fixes that upstream does not take, and public checks and reports. Its build and signing pipeline publishes the resulting images.
+
+[Names and defaults](/docs/explanation/names-and-defaults/) explains why the operating system presents itself as HeimdallOS while API identifiers and upstream defaults stay compatible. A separate package-base effort is parked as a fallback if the upstream licence changes; it is not the package base of this release.
+
 ## Nobody can close the license
 
 Talos Linux is licensed under MPL-2.0, and HeimdallOS keeps that license for the code it inherited. New code in HeimdallOS is licensed under Apache-2.0, and the project never asks contributors for a Contributor License Agreement or a copyright assignment. Every author keeps the copyright in their own code. To move HeimdallOS to a closed or source-available license, the project would need the consent of every one of them, so no company or maintainer can do it alone.
@@ -76,10 +82,6 @@ Today you manage the nodes with `talosctl`, which has its own configuration file
 
 !!! note "In progress"
     The design is [docs/design/0001-kubectl-node-api.md](https://github.com/HeimdallOS/heimdall/blob/main/docs/design/0001-kubectl-node-api.md), with status "proposed". The work is tracked in [issue #15](https://github.com/HeimdallOS/heimdall/issues/15).
-
-## Its own name and its own kubelet image
-
-Talos is a trademark of Sidero Labs, so HeimdallOS does not call itself Talos in what a user sees: a new node that generates its hostname names itself `heimdall-xxx-yyy`, and the installer, the boot menus and the node's messages use the HeimdallOS name. Nodes also stopped pulling the kubelet from Sidero's registry by default. New configurations run `ghcr.io/heimdallos/kubelet`, which HeimdallOS builds and signs from the kubelet binaries of the Kubernetes project. A node that you upgrade from Talos keeps its hostname and its kubelet image, so its Kubernetes node name does not change. [Names and defaults](/docs/explanation/names-and-defaults/) explains what changed, what keeps the Talos name and why. The change is tracked in [pull request #90](https://github.com/HeimdallOS/heimdall/pull/90).
 
 ## What stays the same
 

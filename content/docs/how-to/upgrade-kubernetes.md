@@ -47,9 +47,9 @@ updating manifests (dry run)
  < unchanged DaemonSet/kube-system/kube-proxy
 ```
 
-Read the list of manifests at the end. The bootstrap manifests (flannel, kube-proxy, CoreDNS and the roles they need) are applied again during the upgrade, and the dry run tells you which of them would change. In our run none did, because the new version did not change them. In this build the compatibility check said "Talos version"; builds made after [pull request #90](https://github.com/HeimdallOS/heimdall/pull/90) say "node version" instead.
+Read the list of manifests at the end. The bootstrap manifests (flannel, kube-proxy, CoreDNS and the roles they need) are applied again during the upgrade, and the dry run tells you which of them would change. In our run none did, because the new version did not change them. The compatibility check still says "Talos version", because this message comes from code inherited from Talos.
 
-The dry run pulls the images, so the real run that follows does not wait for downloads. In this run the kubelet image came from `ghcr.io/siderolabs/kubelet`, the default of the build we recorded. Builds made after pull request #90 default to `ghcr.io/heimdallos/kubelet`, an image that HeimdallOS builds from the signed kubelet binaries of the Kubernetes project, so that nodes do not pull from Sidero's registry unless their configuration names it. On such a build, `upgrade-k8s` moves a node that still runs Sidero's image to the HeimdallOS one and prints a ` > kubelet image repository: ...` line when it does; pass `--kubelet-image ghcr.io/siderolabs/kubelet` to keep Sidero's image. [Names and defaults](/docs/explanation/names-and-defaults/#the-kubelet-image) shows that run.
+The dry run pulls the images, so the real run that follows does not wait for downloads. The kubelet image still comes from `ghcr.io/siderolabs/kubelet`, which HeimdallOS uses until it publishes its own kubelet image.
 
 ## Run the upgrade
 

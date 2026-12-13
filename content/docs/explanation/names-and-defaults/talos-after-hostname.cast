@@ -1,8 +1,0 @@
-{"version": 2, "width": 120, "height": 30, "timestamp": 1797085267, "env": {"SHELL": "/bin/bash", "TERM": "unknown"}}
-[0.005425, "o", "$ talosctl -n 172.20.1.2,172.20.1.3 get hostnamestatus\r\n"]
-[0.134048, "o", "NODE         NAMESPACE   TYPE             ID        "]
-[0.134117, "o", " VERSION   HOSTNAME        DOMAINNAME\r\n"]
-[0.134354, "o", "172.20.1.2   network     HostnameStatus   hostname   1         talos-bou-cac   \r\n172.20.1.3   network     "]
-[0.134368, "o", "HostnameStatus"]
-[0.134516, "o", "   "]
-[0.134539, "o", "hostname   1         talos-i74-69s   \r\n"]
