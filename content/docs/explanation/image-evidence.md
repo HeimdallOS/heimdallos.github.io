@@ -1,6 +1,6 @@
 ---
 title: Image signatures, SBOMs and vulnerability evidence
-description: Understand platform-specific SBOM attestations and the unresolved kernel-version findings from the release image scans.
+description: Understand platform-specific SBOM attestations and the reviewed kernel-version findings from the release image scans.
 weight: 55
 verified: v1.15.0-heimdall.1, 2026-12-13
 ---
@@ -33,7 +33,16 @@ These image inventories supplement the release's existing build-generated SPDX d
 
 Grype 0.122.1 and Trivy 0.77.0 scanned the documents with a fixable HIGH/CRITICAL threshold. The build-generated SPDX and both installer image inventories passed that threshold in both scanners. Grype reported **3 critical and 66 high findings in imager**; Trivy reported none at that threshold.
 
-All 69 Grype entries identify `linux-kernel 7.3.8-talos`, and all their fix lists include `7.3.8`. The signed build-generated SPDX identifies the kernel as `7.3.8`. This suggests a version-suffix matching problem, but it is not a reviewed determination that the CVEs do not affect the image. The maintained VEX file therefore starts with `under_investigation` and grants no exemption.
+The initial 69 Grype entries identify `linux-kernel 7.3.8-talos`, and all their fix lists include `7.3.8`. The signed build-generated SPDX identifies the kernel as `7.3.8`. The follow-up review confirmed a version-suffix false positive for these 69 entries:
+
+- Each Linux CNA record explicitly marks 7.3.8 unaffected. The [review inventory](kernel-review.json) retains all 69 source URLs and content hashes.
+- The [pinned package recipe](https://github.com/siderolabs/pkgs/blob/9465f9927445b6f8cac0ecad04d50d518350eacf/Pkgfile#L114) selects Linux 7.3.8; its configuration appends `-talos` through `CONFIG_LOCALVERSION`. The eight downstream patches do not touch the program files listed in those CNA records.
+- With the same Grype database, a diagnostic copy that changes only the kernel version and identifiers from `7.3.8-talos` to `7.3.8` has no remaining matches. The original inventory stays unchanged.
+- Applied to the unchanged inventory, digest-scoped OpenVEX removes all 3 critical and 66 high findings. A control assessment naming a different image digest leaves the gate blocked.
+
+[Suffix comparison recording](suffix-probe.cast), [VEX and wrong-digest control recording](vex-live.cast), and [raw reviewed evidence](reviewed-kernel-evidence.tar.gz) preserve the results. Other unknown-severity matches remain visible; this is a HIGH/CRITICAL gate, not a declaration that the image has no vulnerabilities.
+
+Grype needs the native Syft JSON to retain the image's OCI identity. Converting through SPDX loses `repoDigests`, so an image-scoped VEX document cannot match it. The shared action now retains Syft JSON alongside the published SPDX and CycloneDX formats. Trivy continues to consume SPDX.
 
 [Scanner recording](scan.cast) and [raw SBOMs, scanner output and VEX](scanner-evidence.tar.gz) preserve the inputs and results. This is evidence from the published release and a pod run; it is not a claim that the original release pipeline ran this gate.
 
@@ -41,9 +50,17 @@ All 69 Grype entries identify `linux-kernel 7.3.8-talos`, and all their fix list
 
 The release gate runs both scanners on every SPDX input even after one scan fails. A fixable high or critical finding not suppressed by an applicable VEX statement stops publication. A scanner error also stops publication. Scan evidence is retained as an Actions artifact when the release is blocked.
 
-Maintained assessments live in `security/vex/assessments.json`. Each assessment names an exact product digest. A `not_affected` exception needs a justification and an impact statement linking to evidence; the generator rejects tag-wide exceptions and incomplete justifications. The release document preserves those product identifiers. An assessment of an older digest cannot silently exempt a new image.
+Maintained assessments live in `security/vex/assessments.json`. Each assessment names an exact product digest and the affected component PURL. A `not_affected` exception needs a justification and an impact statement linking to evidence; the generator rejects tag-wide exceptions and incomplete justifications. The release document preserves those product identifiers. A new imager digest receives these kernel assessments only if both embedded kernel files have exactly the reviewed SHA-256 hashes. The generated kernel inventory is retained with the release. Changed or missing kernel bytes receive no inherited exemption.
 
 The [gate changes](https://github.com/HeimdallOS/heimdall/pull/114) are still under review. Until they merge and pass a candidate run, these scan results must not be described as an enforced production release gate.
+
+## Why the first release dry-run failed to build an ISO
+
+The first dry-run embedded `v0.0.0-test.2026121301` as the OS version. The imager interprets versions below 1.10 as the legacy GRUB boot layout. That path auto-detects all GRUB platforms and requests `/usr/share/grub/unicode.pf2`, which the image does not contain.
+
+The planned `v1.15.0-heimdall.2` selects the modern boot layout. On the same published imager, GRUB auto-detection reproduced the font error, while the explicit current BIOS platform produced an ISO. [Recorded GRUB comparison](font-probe.cast). This is a boot-tool diagnostic, not a boot of the planned release.
+
+The dry-run correction keeps the `v0.0.0-test.N` publication namespace but builds the OS as `v1.15.0-test.N`, derived from the source release line. It remains under review in [release verification PR 101](https://github.com/HeimdallOS/heimdall/pull/101); a complete candidate run is still required.
 
 ## Limits
 
@@ -53,7 +70,7 @@ This evidence does not establish SLSA Build Level 3, coverage of every published
 
 ### Can the kernel findings be ignored because another scanner passed?
 
-No. The discrepancy needs investigation. Keep the gate blocked until the image is fixed or a supported, digest-specific assessment is reviewed.
+No. These assessments rely on Linux CNA records, the pinned build recipe, unchanged kernel bytes and controlled scanner comparisons. A different scanner passing alone is insufficient.
 
 ### Does an SPDX attestation prove the inventory is complete?
 
