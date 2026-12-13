@@ -12,7 +12,7 @@ HeimdallOS changed these names for two reasons. Talos is a trademark of Sidero L
 
 This page explains each change and shows what we saw in the end-to-end test that checks it. The fresh-install and Talos v1.14.8 migration checks passed in [run 48977757172](https://github.com/HeimdallOS/heimdall/actions/runs/48977757172) on 12 December 2026, using v1.15.0-e2e.109. The full run failed while creating the separate previous-HeimdallOS cluster; it does not establish that upgrade path.
 
-![Generated hostnames on a fresh install](names-and-defaults/fresh-hostname.gif)
+![Generated hostnames on a fresh install](fresh-hostname.gif)
 
 ## Generated hostnames
 
@@ -27,7 +27,7 @@ NODE         NAMESPACE   TYPE             ID         VERSION   HOSTNAME         
 172.20.1.3   network     HostnameStatus   hostname   1         heimdall-00a-v99
 ```
 
-Recording: [fresh-fresh-hostname.cast](names-and-defaults/fresh-fresh-hostname.cast).
+Recording: [fresh-fresh-hostname.cast](fresh-fresh-hostname.cast).
 
 A node that ran Talos keeps the `talos-` prefix after the upgrade. Renaming it would make Kubernetes see a new node, while the Node object with the old name stayed behind as `NotReady`, and a control plane node would rejoin etcd under a different member name. To avoid that, the node records the prefix in its identity when it creates the identity. An identity that Talos or an earlier HeimdallOS build wrote has no prefix in it, and the node reads that as `talos`. This is the same check on a Talos v1.14.8 cluster, before and after the upgrade to HeimdallOS:
 
@@ -39,7 +39,7 @@ NODE         NAMESPACE   TYPE             ID         VERSION   HOSTNAME        D
 172.20.1.3   network     HostnameStatus   hostname   1         talos-i74-69s
 ```
 
-Recording: [talos-before-hostname.cast](names-and-defaults/talos-before-hostname.cast).
+Recording: [talos-before-hostname.cast](talos-before-hostname.cast).
 
 After the upgrade:
 
@@ -50,7 +50,7 @@ NODE         NAMESPACE   TYPE             ID         VERSION   HOSTNAME        D
 172.20.1.3   network     HostnameStatus   hostname   1         talos-i74-69s
 ```
 
-Recording: [talos-after-hostname.cast](names-and-defaults/talos-after-hostname.cast).
+Recording: [talos-after-hostname.cast](talos-after-hostname.cast).
 
 The node gets a new identity, and with it a `heimdall-` hostname, only when its system disk is wiped, for example by `talosctl reset`. A reset changes the generated hostname anyway, because the hash comes from the identity.
 
@@ -67,11 +67,11 @@ The run log checked both nodes and reported:
 e2e-upgrade fresh: PASS: a new install generates heimdall- hostnames and runs ghcr.io/heimdallos/kubelet
 ```
 
-The terminal recording of the [resource listing](names-and-defaults/fresh-fresh-kubelet.cast) shows the resource IDs; the image assertions are in the linked run log.
+The terminal recording of the [resource listing](fresh-fresh-kubelet.cast) shows the resource IDs; the image assertions are in the linked run log.
 
 A configuration that names `ghcr.io/siderolabs/kubelet` keeps working, and an upgrade of the operating system does not change it. The image changes only when the configuration changes, and the usual way is `talosctl upgrade-k8s`: its `--kubelet-image` flag now defaults to `ghcr.io/heimdallos/kubelet`, and it says so when it moves a node to another repository. This is the end of the run on the cluster that came from Talos:
 
-[Watch the Kubernetes upgrade](names-and-defaults/talos-upgrade-k8s.cast). The run log then reported:
+[Watch the Kubernetes upgrade](talos-upgrade-k8s.cast). The run log then reported:
 
 ```text
 e2e-upgrade talos: PASS: upgrade-k8s moved the kubelet to ghcr.io/heimdallos/kubelet and the cluster is healthy
