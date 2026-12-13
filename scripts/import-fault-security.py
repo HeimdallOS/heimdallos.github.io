@@ -17,8 +17,19 @@ import_run = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(import_run)
 REPO = "HeimdallOS/heimdall"
 ARTIFACTS = {"scenarios": "scenario-report", "redteam": "redteam-report", "agent-role-review": None}
+WORKFLOWS = {
+    ".github/workflows/heimdall-scenarios.yaml": "scenarios",
+    ".github/workflows/heimdall-redteam.yaml": "redteam",
+    ".github/workflows/heimdall-role-review.yaml": "agent-role-review",
+}
 
 
+def workflow_key(run):
+    # GitHub's run name can contain run-name expressions, including an RC tag.
+    name = WORKFLOWS.get(run.get("path", "").split("@", 1)[0])
+    if name is None or run["status"] != "completed":
+        raise SystemExit("expected a completed scenarios, redteam, or agent-role-review run")
+    return name
 
 def publish_recordings(public, artifacts, run_id):
     recordings = {str(a["id"]): a for a in artifacts
@@ -53,15 +64,14 @@ def main():
     parser.add_argument("run", type=int)
     args = parser.parse_args()
     run = import_run.get(f"/repos/{REPO}/actions/runs/{args.run}")
-    if run["name"] not in ARTIFACTS or run["status"] != "completed":
-        raise SystemExit("expected a completed scenarios, redteam, or agent-role-review run")
-    report_id = f"{run['name']}-{args.run}-{run['run_attempt']}"
+    workflow = workflow_key(run)
+    report_id = f"{workflow}-{args.run}-{run['run_attempt']}"
     output = ROOT / "reports" / f"{report_id}.json"
     if output.exists():
         print(f"already imported {report_id}")
         return
     public = None
-    artifact_name = ARTIFACTS[run["name"]]
+    artifact_name = ARTIFACTS[workflow]
     if artifact_name:
         artifacts = import_run.get(f"/repos/{REPO}/actions/runs/{args.run}/artifacts?per_page=100")["artifacts"]
         artifact = next((a for a in artifacts if a["name"] == artifact_name and not a["expired"]), None)
@@ -85,7 +95,7 @@ def main():
         report["scenarios"] = public.get("scenarios", [])
         report["suites"].extend(public.get("suites", []))
         report["coverage"] = public.get("coverage", report["coverage"])
-    if run["name"] == "agent-role-review":
+    if workflow == "agent-role-review":
         report["notes"] += " This is advisory workflow evidence. A green job may have skipped the agent; read its PR comment for the review outcome."
     output.write_text(json.dumps(report, indent=2) + "\n")
 
