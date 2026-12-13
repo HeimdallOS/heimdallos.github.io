@@ -9,7 +9,7 @@
   "runs": [
     "https://github.com/HeimdallOS/heimdall/actions/runs/49074370136"
   ],
-  "notes": "The same published arm64 SDK and corrected extension used by the previous timeout run booted successfully with the revised QEMU console harness. Kernel 7.3.8-heimdall loaded the signed v4l2loopback module and rejected unsigned and wrong-key copies. This is a minimal QEMU guest, not a complete HeimdallOS image or a Raspberry Pi hardware test.",
+  "notes": "The same published arm64 SDK and corrected extension used by the previous timeout run booted successfully with the revised QEMU console harness. Kernel 7.3.8-heimdall loaded the signed v4l2loopback module and rejected unsigned and wrong-key copies. This is a minimal QEMU guest, not a complete HeimdallOS image or a Raspberry Pi hardware test. The tested module bytes are valid, but the intermediate extension container still had incompatible top-level metadata. Final repack run 49076387326 removed that metadata and verified that signed module bytes were unchanged.",
   "suites": [
     {
       "name": "kernel-module-candidate / boot",

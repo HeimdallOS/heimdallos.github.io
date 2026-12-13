@@ -9,7 +9,7 @@
   "runs": [
     "https://github.com/HeimdallOS/heimdall/actions/runs/49072702678"
   ],
-  "notes": "The original arm64 extension signature was verified. Only the GPL notice moved from /usr/share/licenses to the allowed /usr/local/share/licenses prefix. Module directories compared identical, the existing module signature verified, and the corrected container was signed and verified with cosign. No module private key was used. Kernel compilation and boot were not part of this run.",
+  "notes": "The original arm64 extension signature was verified. Only the GPL notice moved from /usr/share/licenses to the allowed /usr/local/share/licenses prefix. Module directories compared identical, the existing module signature verified, and the corrected container was signed and verified with cosign. No module private key was used. Kernel compilation and boot were not part of this run. Later review found that this intermediate package still had disallowed top-level certificate/version files. Do not install it. Run 49076387326 records the final packaging correction with identical signed module bytes.",
   "suites": [
     {
       "name": "kernel-candidate / repack",
