@@ -1,97 +1,133 @@
 ---
 title: How HeimdallOS follows Talos Linux
-description: How signed upstream proposals, skip rules, conflict drafts, and repeat-run tracking keep HeimdallOS close to Talos Linux.
+description: An upstream release base, a small patch series, and weekly conflict reports.
 weight: 25
-verified: main (upstream tooling), 2026-12-13
+verified: main (patch-series tooling), 2026-12-13
 ---
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <!-- Copyright The HeimdallOS Authors. -->
 
-HeimdallOS needs upstream fixes while retaining its own release infrastructure and changes. The upstream bot compares Talos Linux commits with the fork, prepares signed cherry-picks, and sends overlapping changes to a separate draft for review. It does not merge changes.
+HeimdallOS follows Talos Linux by carrying its patches on an upstream release
+base. The upstream kernel, siderolabs/pkgs package base, default kubelet image
+and talosctl remain in use. HeimdallOS adds open service replacements, fixes and
+public checks, with its own build, signing and release pipeline.
 
-## What the bot follows
+## The current base
 
-The initial sources are upstream `main` and `release-1.15`. Version 1.15 is the HeimdallOS line in `tests/redteam/lines.yaml`; that file's 1.14 entry is an upstream test baseline, not a HeimdallOS release line. New patch tags form separate proposals. Prerelease tags are included while upstream 1.15 is unreleased. Commits after the latest tag form a branch-tip proposal, and `main` forms a weekly batch.
+The versioned base is commit `60990b12d8c5914b9ae0cdfd45632d81d3342342`. It is
+untagged. The coordinator chose to retain it until stable `v1.15.0` appears;
+`v1.15.0-rc.0` and other prereleases are excluded. Later stable patch tags on
+`release-1.15` are processed in numeric order. New minor lines require a policy
+update.
 
-The `heimdall-upstream` workflow is scheduled for Mondays at 06:23 UTC on a GitHub-hosted runner. It processes both sources serially and leaves self-hosted runners available for releases. Scheduled workflows have not fired since 11 December 2026, so the recorded checks used explicit runs; a configured schedule is not evidence that a check ran.
+## Weekly trial and release proposals
 
-## How commits are classified
+Each Monday at 06:23 UTC, `heimdall-upstream` discovers stable tags and tries our
+series against the newest upstream main commit. The main trial uses a temporary
+worktree and never publishes a branch. Its JSON and Markdown artifacts list
+every patch, original commit-message rationale, files touched and outcome.
 
-| Classification | Meaning |
-| --- | --- |
-| Already present | The change is an ancestor, has a cherry-pick trailer, or has the same stable patch ID as a local commit. Ancestors are excluded from the new-commit inventory. |
-| Already proposed | A merged or pending proposal ledger records the upstream commit. |
-| Clean | The commit does not touch files changed by HeimdallOS since the merge base. Git still has to apply it and CI still has to pass. |
-| Conflict | The commit touches fork changes, mixes policy paths with other changes, or is a merge commit that needs a mainline choice. |
-| Skipped | Every changed path matches a skip rule, or a maintainer has recorded a reason for that exact commit. |
+A conflict is reported with its filenames. The trial then omits that patch and
+continues; later successful applications are marked `clean-after-omission`
+because their dependencies need review. A matching upstream patch ID identifies
+a local patch already supplied upstream. Other drops require an exact commit
+and reason in `skip.yaml`. Empty applications without that evidence need review.
 
-A conflict classification means review is needed; it does not necessarily mean Git reports conflict markers. Git applies ordinary patches where possible. For an unresolved cherry-pick, the tool aborts the operation and lists the files in the draft ledger. A mixed commit containing upstream CI stays unapplied. Maintainers use the upstream link to resolve it; unresolved markers never enter source files.
+For a stable tag, real replay stops at the first conflict and opens a draft on
+`heimdall/<tag>`. Complete candidates advance the versioned base on that branch.
+The bot dispatches build and unit tests, then QEMU, one runner job at a time;
+a waiting release takes priority. Missing or failing validation leaves the PR
+draft with its result. The bot never merges proposals.
 
-Cherry-picks retain upstream authorship, the upstream sign-off, and the `(cherry picked from commit …)` provenance line. The committer adds a DCO sign-off. Ledgers under `hack/heimdall/upstream/state/` and the remote `upstream-sync/*` branches prevent repeat proposals, including closed PRs. Keep unmerged proposal branches: deleting both an unmerged branch and its ledger makes those commits eligible again.
+Candidate branches are immutable. Retrying reuses the ledger and PR, including
+closed proposals. Keep an unmerged branch until its proposal is resolved.
+No upstream paths are excluded from the base. Our patches preserve authorship
+and sign-offs and add the bot's sign-off when replayed.
 
-## What we skip and why
+## Recorded trial
 
-The policy is in [`skip.yaml`](https://github.com/HeimdallOS/heimdall/blob/1a21fd71c/hack/heimdall/upstream/skip.yaml). It skips a path-based commit only when **every** changed path matches. A useful fix bundled with an excluded file is sent for review, not silently discarded.
+A development-pod trial on 13 December 2026 applied **49 patches cleanly**,
+touching **694 distinct files**, onto upstream main
+`322dbaec6899773660400d44b533c0038314f0f7`. This proves patch applicability only;
+it is not a build, boot or compatibility result. An earlier snapshot had 48
+patches and 692 files; the added scorecard patch accounts for the difference.
 
-- Sidero workflow infrastructure is replaced by HeimdallOS workflows and runners.
-- Upstream website content is excluded because its documentation has no reusable license. HeimdallOS publishes independently written documentation from its own runs.
-- Base-system hypervisor management is excluded as described in ROADMAP section 9: it was immature at the fork and coupled VM shutdown to node lifecycle operations. The planned replacement is an optional virtualization extension.
-- OS identity and release-tag files use HeimdallOS branding and release versions.
-
-The policy does not exclude Talos fixes merely because Sidero Labs authored them. Inherited source keeps its MPL-2.0 notice.
-
-## Recorded check
-
-On 13 December 2026, the tool ran in the existing `dev` pod on Rivendell. This checks the sync tool and real upstream Git history; it does not boot or validate a new OS image.
-
-```sh
-python3 hack/heimdall/upstream/sync.py --branch main --dry-run --output /tmp/w3-sync-main.json
-```
-
-The recorded output was:
-
-```json
-{"branch": "main", "counts": {"clean": 3, "conflict": 3}, "proposals": []}
-```
-
-[Terminal recording](main-dry-run.cast) · [Full inventory](main-dry-run.json)
-
-![The main dry-run result](main-dry-run.gif)
-
-The three clean commits cover Kubernetes-free node registration, Darwin QEMU address ranges, and Hydrophone progress output. The other three touch fork build/test files or upstream website content. No commit was pushed by this dry-run.
-
-The real `release-1.15` run opened [draft PR #109](https://github.com/HeimdallOS/heimdall/pull/109). Its only new upstream commit prepares `v1.15.0-rc.0` and mixes Sidero CI, release branding, a module change, and release notes. The draft records it as unresolved without importing those changes. It is not a completed upstream backport.
+The recorded command, run from the repository checkout, was:
 
 ```sh
-python3 hack/heimdall/upstream/sync.py --branch release-1.15 --output /tmp/w3-sync-release.json
+python3 hack/heimdall/upstream/sync.py --branch main --dry-run --output /tmp/w3-sync-series-check/upstream-trial-final.json
 ```
 
-[Release proposal recording](release-proposal.cast) · [Release inventory](release-proposal.json) · [Public test report](/reports/2026-12-13-upstream-sync/)
+```text
+49 patches; 694 distinct files touched
+{"clean": 49}
+```
 
-![The release proposal result](release-proposal.gif)
+![Recorded patch-series trial](upstream-sync/trial.gif)
 
-## Running and reviewing a proposal
+Download the [terminal recording](upstream-sync/trial.cast) and
+[full patch report](upstream-sync/patch-series.json). The
+[workflow report](/reports/upstream-trial-49062016792/) comes from an explicit
+Actions dispatch. Scheduled workflows had not fired since 11 December; a cron
+configuration alone is not evidence of execution.
 
-Use a clean checkout, Git, Python 3.9 or later, and GitHub CLI credentials for the repository. Tests run in a development pod or CI. The workflow accepts `branch` (`all`, `main`, or `release-1.15`) and `dry_run`; manual dispatch defaults to dry-run. A dry-run fetches refs and writes a JSON report but does not publish branches, PRs, or issues.
+## Which patches cost the most
 
-Read every upstream link and reason in the proposal body. Check its ledger and diff, then run CI and `e2e-qemu` before merging code. A PR opened with `GITHUB_TOKEN` does not trigger ordinary PR workflows: maintainers must dispatch validation explicitly. Reports distinguish sync-tool validation from OS tests that did not run.
+The report sorts patches by the number of files they touch. This measures the
+surface to review when rebasing, not actual conflict severity. A file can occur
+in several patches, so per-patch counts do not sum to the distinct-file total.
+Merge resolutions are retained without counting topic commits twice.
 
-There is nothing to undo after a dry-run beyond removing its local JSON output. To reject a proposal, close its PR or issue and retain the unmerged proposal branch as the deduplication record. Revert a merged code change through the usual reviewed PR process.
+| Patch | Files touched |
+| --- | ---: |
+| Remove the Talos hypervisor | 426 |
+| Node diagnostics | 32 |
+| Security stand | 30 |
+| Replace default Sidero service contacts and links | 26 |
+| In-cluster discovery design and certificate | 22 |
+| Code style | 22 |
+| kubectl node API | 20 |
+
+The hypervisor removal is a carried patch, not a separate kernel or package
+base. Its base-system VM lifecycle integration is replaced by optional
+virtualization through KubeVirt/Cozystack. Its size makes it the largest review
+surface in this snapshot. Each patch's original reason and full file list are
+in the JSON report; commit messages still need human review for adequate reasons.
+
+## Running and verifying a trial
+
+Use a full Git checkout, Python 3.9 or newer, network access to upstream and a
+configured Git author identity. Run the recorded command above, choosing an
+output directory that exists. Or dispatch `heimdall-upstream` with `branch=main`
+and `dry_run=true`. Compare the source and target commits in the report, then
+review every `needs-changes` and `clean-after-omission` row.
+
+The temporary worktree is removed automatically. Delete the output JSON and
+Markdown files to undo a local trial. Publication requires a stable-tag run;
+main trials cannot publish. A daily site importer proposes `/reports` entries
+from completed main-branch workflow runs, without treating applicability as an
+OS test verdict.
+
+## Troubleshooting
+
+A missing stable tag produces a waiting notice and still runs the main trial.
+A conflict produces a report, not a failed reporting job. A Git or authentication
+error fails the job; inspect the log before treating its artifact as complete.
+If a validation workflow is absent from the candidate, the PR remains draft and
+lists that missing check. Resolve it before merging.
 
 ## Frequently asked questions
 
-### What happens when Actions cannot create pull requests?
+### Does HeimdallOS replace the upstream kernel or package base?
 
-The bot pushes the proposal branch and opens an issue containing the same commit list and a compare link. The job summary names the setting **Allow GitHub Actions to create and approve pull requests**. A maintainer can open the compare link without changing that setting. The tool does not change repository or organization settings, and retries reuse the existing PR or issue.
+No. Own-package-base work remains parked as a fallback if upstream licensing
+changes. It is not part of this release model.
 
-### Does it need a Claude or Copilot token?
+### Does the bot import upstream main commits into HeimdallOS main?
 
-No. Classification, cherry-picks, deduplication, and publication are deterministic and use only Git and the GitHub API. The workflow uses `GITHUB_TOKEN`; a maintainer can also run the tool with an existing `gh` login.
+No. Main is a trial target. Stable release tags are the bases for actual proposals.
 
-### Why is a known commit still in the inventory?
+### Are AI credentials required?
 
-The inventory explains what was considered, including commits already proposed or present by patch ID. It is not a list of changes applied to the OS. An existing weekly batch is kept intact; additional main commits wait for the following week's batch.
-
-### Why did a cherry-pick fail?
-
-Read the draft's filenames and upstream link. Resolve the change against HeimdallOS behavior and run CI before marking the draft ready. An overlap is not permission to restore Sidero infrastructure or replaced branding.
+No. The inventory and replay are deterministic. Actions uses GITHUB_TOKEN;
+explicit validation dispatch also needs actions-write permission.
