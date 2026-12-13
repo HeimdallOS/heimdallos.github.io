@@ -1,16 +1,19 @@
 {
   "schema": 1,
   "id": "2026-12-13-discovery-candidate",
-  "title": "Discovery candidate: QEMU and security checks",
+  "title": "Discovery candidate: current build blocked by registry authentication",
   "version": "feat/discoveryd",
   "repository": "HeimdallOS/heimdall",
-  "commit": "3e2a872f403e76adec82b5c64ebf46dbf23513c8",
-  "date": "2026-12-13T06:26:21Z",
+  "commit": "5145960922bf3e501ffe4e3a8246042f58751776",
+  "date": "2026-12-13T09:05:30Z",
   "runs": [
     "https://github.com/HeimdallOS/heimdall/actions/runs/49070439977",
-    "https://github.com/HeimdallOS/heimdall/actions/runs/49070400621"
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49070400621",
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49070400706",
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49086640116",
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49086640227"
   ],
-  "notes": "Manual QEMU and hosted security checks for PR 55 with the PR 122 assertion fixes included. The QEMU build was v1.15.0-e2e.165; integration, branding and nodeapi checks passed, followed by cleanup. The QEMU suite uses BIOS boot, one control plane and one worker. This is not the separate three-control-plane discovery/KubeSpan recording, not a release run, and not a substitute for the still-required complete unit build.",
+  "notes": "The earlier candidate passed two-node BIOS QEMU on v1.15.0-e2e.165, including integration, branding and nodeapi checks, and its complete unit build and hosted security checks. The subsequent main merge changed redteam tooling only; Go sources and inputs to the node build and QEMU checks were unchanged. Security passed on the refreshed head, but both attempts of its full build stopped on registry HTTP 401 before unit execution. The current merge gate remains blocked; the separate registry-auth report retains both failed attempts. The three-control-plane discovery/KubeSpan recording is a different scenario. This is branch evidence, not a published release.",
   "suites": [
     {
       "name": "e2e-qemu / e2e-qemu",
@@ -65,14 +68,69 @@
       "notes": ""
     },
     {
-      "name": "unit tests",
-      "status": "not-run",
+      "name": "build-and-test / build",
+      "status": "passed",
+      "passed": 351,
+      "failed": 0,
+      "skipped": 22,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070400706/job/150982557539",
+      "commit": "3e2a872f403e76adec82b5c64ebf46dbf23513c8",
+      "ref": "feat/discoveryd",
+      "date": "2026-12-13T07:55:25Z",
+      "notes": "Skipped packages have no test files."
+    },
+    {
+      "name": "security / osv-scanner",
+      "status": "passed",
+      "passed": null,
+      "failed": 0,
+      "skipped": null,
+      "unit": "vulnerabilities",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49086640116/job/150993474027",
+      "commit": "5145960922bf3e501ffe4e3a8246042f58751776",
+      "ref": "feat/discoveryd",
+      "date": "2026-12-13T08:21:59Z",
+      "notes": ""
+    },
+    {
+      "name": "security / codeql",
+      "status": "passed",
       "passed": null,
       "failed": null,
       "skipped": null,
       "unit": "",
-      "link": null,
-      "notes": "No job in this report ran this suite."
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49086640116/job/150993474254",
+      "commit": "5145960922bf3e501ffe4e3a8246042f58751776",
+      "ref": "feat/discoveryd",
+      "date": "2026-12-13T08:38:48Z",
+      "notes": ""
+    },
+    {
+      "name": "security / govulncheck",
+      "status": "passed",
+      "passed": null,
+      "failed": 0,
+      "skipped": null,
+      "unit": "vulnerabilities",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49086640116/job/150993474315",
+      "commit": "5145960922bf3e501ffe4e3a8246042f58751776",
+      "ref": "feat/discoveryd",
+      "date": "2026-12-13T08:22:40Z",
+      "notes": ""
+    },
+    {
+      "name": "build-and-test / build",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49086640227/job/150997818992",
+      "commit": "5145960922bf3e501ffe4e3a8246042f58751776",
+      "ref": "feat/discoveryd",
+      "date": "2026-12-13T08:59:45Z",
+      "notes": ""
     },
     {
       "name": "Kubernetes conformance",
@@ -95,6 +153,7 @@
       "notes": "No job in this report ran this suite."
     }
   ],
+  "evidence": [],
   "scenarios": [],
   "coverage": {
     "percent": null,
