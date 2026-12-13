@@ -1,0 +1,3 @@
+{"version": 2, "width": 80, "height": 24, "timestamp": 1797148736, "env": {"SHELL": null, "TERM": null}}
+[0.392016, "o", "./raspberrypi-5.raw.xz: OK\r\n"]
+[0.801907, "o", "./virt-arm64.raw.xz: OK\r\n"]

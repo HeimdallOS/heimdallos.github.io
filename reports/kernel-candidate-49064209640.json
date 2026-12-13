@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "kernel-candidate-49064209640",
+  "title": "Kernel candidate: reproducible signed arm64 build",
+  "version": "kernel-candidate",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "0b2780bc4f0df19d748cc288cb0444f195b8fa2c",
+  "date": "2026-12-13T05:39:46Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49064209640"
+  ],
+  "notes": "Two native arm64 builds with the same ephemeral identity produced identical installed files. Kernel 7.3.8-heimdall and v4l2loopback were built; the module signature and cosign signatures of kernel, SDK and extension packages passed verification. This run predates the extension license-path correction: its original extension package must not be used for image assembly without that layout correction. No module boot, generic image boot, physical Pi boot, amd64 build or release-default change is claimed here. The original extension also contained top-level certificate/version files that the system-extension loader rejects. Run 49076387326 records the final installable layout correction; the original container is historical build evidence.",
+  "suites": [
+    {
+      "name": "kernel-candidate / build",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49064209640/job/150922624645",
+      "commit": "0b2780bc4f0df19d748cc288cb0444f195b8fa2c",
+      "ref": "feat/w3-kernel",
+      "date": "2026-12-13T05:38:29Z",
+      "notes": ""
+    }
+  ],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

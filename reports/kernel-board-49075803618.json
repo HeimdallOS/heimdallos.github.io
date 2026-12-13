@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "id": "kernel-board-49075803618",
+  "title": "Arm64 image retry cancelled for extension layout correction",
+  "version": "kernel-candidate",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "a1e4213c2c82212ff12f32894dd93420158c7610",
+  "date": "2026-12-13T06:23:30Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49075803618"
+  ],
+  "notes": "Cancelled during imager compilation after code review identified another packaging incompatibility: extension roots allow only manifest.yaml and rootfs, but the package also contained certificate and version files. No image structure or QEMU boot result is claimed. A layout-only repair preserves signed module bytes and keeps public signing metadata in build evidence.",
+  "suites": [
+    {
+      "name": "raspberrypi-candidate / images",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49075803618/job/150959436597",
+      "commit": "a1e4213c2c82212ff12f32894dd93420158c7610",
+      "ref": "ci/w3-kernel-dispatch",
+      "date": "2026-12-13T06:23:04Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
