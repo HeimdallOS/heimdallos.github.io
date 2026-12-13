@@ -104,6 +104,8 @@ NODE         NAMESPACE   TYPE     ID                             VERSION   HOSTN
 
 The node came back about a minute and a half later with `discoveryd` running, and eight seconds after that every node again listed four members and had all its KubeSpan connections up.
 
+[Run report](/reports/2026-12-11-in-cluster-discovery/) with the scenario and checks that did not run.
+
 ![The checks above, recorded during the test](discovery.gif)
 
 Recording: [discovery.cast](discovery.cast).
