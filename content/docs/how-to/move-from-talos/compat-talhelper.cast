@@ -1,0 +1,11 @@
+{"version": 2, "width": 80, "height": 24, "timestamp": 1797134966, "env": {"SHELL": null, "TERM": null}}
+[0.132234, "o", "Client:\r\n\tTag:         v1.15.0-dev.8\r\n\tSHA:         11b437f8\r\n\tBuilt:       \r\n\tGo version:  go1.27.5\r\n\tOS/Arch:     linux/amd64\r\nServer:\r\n"]
+[0.157447, "o", "\tNODE:        10.244.1.181\r\n\tTag:         v1.15.0-heimdall.1\r\n\tSHA:         e8bb4e4e\r\n\tBuilt:       \r\n\tGo version:  go1.27.5\r\n\tOS/Arch:     linux/amd64\r\n\tEnabled:     \r\n"]
+[0.259292, "o", "\u001b[31mThere are issues with your Talhelper config file:\r\n\u001b[0m\u001b[33mfield: \"talosVersion\"\r\n\u001b[0m  * WARNING: \"v1.14.8\" might not be compatible with this Talhelper version you're using\r\n\u001b[33mWARNING\u001b[0m: secrets file is not found, new secrets will be generated everytime you run this command\r\n"]
+[1.778531, "o", "generated config for compat-cp in generated/compat-compat-cp.yaml\r\n"]
+[1.779897, "o", "generated client config in generated/talosconfig\r\n"]
+[1.780214, "o", "generated .gitignore file in generated/.gitignore\r\n"]
+[1.965984, "o", "generated/compat-compat-cp.yaml is valid for metal mode\r\n"]
+[2.04598, "o", "COMPAT_PASS ecosystem talhelper-generation\r\n"]
+[2.189248, "o", "Applied configuration without a reboot\r\n"]
+[2.196085, "o", "COMPAT_PASS ecosystem talhelper\r\n"]

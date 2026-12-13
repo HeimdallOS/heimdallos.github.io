@@ -11,7 +11,7 @@ This guide follows one recorded run on 11 December 2026. We created a Talos v1.1
 !!! note "Which version this page uses"
     The run used HeimdallOS v1.15.0-dev.8, a test build of the release workflow made from commit [11b437f](https://github.com/HeimdallOS/heimdall/commit/11b437f84167fa0a5ae7b957d68d5b38a73a14ff). The images of that build are not public, so the test machine pulled them from `ghcr.io` through a registry mirror that holds a GitHub token. A public release needs no mirror. This guide will be recorded again on v1.15.0-heimdall.1, the first release.
 
-Every command and every output on this page comes from that run. The recordings below the steps are the run itself; download the `.cast` files and replay them with `asciinema play`.
+The migration commands and output below come from that run. The compatibility sections record separate checks on 13 December 2026. The recordings below the steps are the run itself; download the `.cast` files and replay them with `asciinema play`.
 
 ## The test cluster
 
@@ -112,8 +112,7 @@ fields, and include separate documents as well.
 
 This is an acceptance check. It does not prove network failover, installation of
 a CNI or extension image, encryption at rest, or Kubernetes readiness. The custom
-CNI URL and extension service are synthetic. Client command and ecosystem
-matrices require separate live tests.
+CNI URL and extension service are synthetic. Client commands and ecosystem tools have separate live checks below.
 
 For relevant configuration, runtime, generator and corpus changes, the check runs
 after the PR unit workflow succeeds. It can also be started with
@@ -124,6 +123,87 @@ links to the [live run](https://github.com/HeimdallOS/heimdall/actions/runs/4906
 ![Configuration validation and acceptance on ten disposable nodes, at eight times speed](compat-corpus.gif)
 
 Recording: [compat-corpus.cast](compat-corpus.cast).
+
+## Client compatibility limits
+
+The [client matrix report](/reports/2026-12-13-client-matrix/) records each
+command against HeimdallOS `v1.15.0-heimdall.1`. The built HeimdallOS client
+identifies source commit `f41d24350`.
+
+<!-- compatibility-table:start -->
+| Command | Upstream 1.15.0-rc.0 → HeimdallOS | Upstream 1.14.8 → HeimdallOS | HeimdallOS client → upstream 1.15.0-rc.0 |
+| --- | --- | --- | --- |
+| `gen-config` | Passed | Passed | Passed |
+| `apply-config` | Passed | Passed | Passed |
+| `bootstrap` | Passed | Passed | Passed |
+| `health` | Passed | Passed | Passed |
+| `version` | Passed | Passed | Passed |
+| `etcd-snapshot` | Passed | Passed | Passed |
+| `logs` | Passed | Passed | Passed |
+| `dmesg` | Passed | Passed | Passed |
+| `reset-dry-run` | Unsupported | Unsupported | Passed |
+| `upgrade-k8s` | Passed | Unsupported | Passed |
+| `health-after-k8s` | Passed | Not run | Passed |
+| `upgrade-reinstall` | Passed | Passed | Passed |
+| `health-after-upgrade` | Passed | Passed | Passed |
+<!-- compatibility-table:end -->
+
+The upstream `v1.14.8` client generated and applied a configuration to
+HeimdallOS `v1.15.0-heimdall.1`, bootstrapped the cluster, checked health, took an
+etcd snapshot, and read logs and dmesg. Its Kubernetes upgrade command refused
+the 1.15 server version before making changes. Use a client from the matching
+minor version for `upgrade-k8s`; the upstream `v1.15.0-rc.0` client completed the
+1.36.0 to 1.36.1 Kubernetes upgrade in the [recorded check](compat-upstream-same.cast).
+The [initial session](compat-upstream-same-start.cast) records generation and
+apply; bootstrap was retried when the installation became ready.
+[Issue #123](https://github.com/HeimdallOS/heimdall/issues/123) tracks this
+previous-minor restriction. Neither tested upstream client provides
+`reset --dry-run`, so the matrix records that command as unsupported and never
+substitutes a real reset. The [previous-minor recording](compat-upstream-previous.cast)
+also confirms that reinstalling the same OS release through `upgrade` completed
+and the cluster became healthy again.
+
+The HeimdallOS client also completed all thirteen checks against upstream
+`v1.15.0-rc.0`, including Kubernetes 1.36.0 to 1.36.1, a same-version OS
+reinstall, and health after both operations. Its `reset --dry-run` reported the
+single-node quorum risk and confirmed that nothing was changed.
+
+![HeimdallOS client checking upstream Talos, at eight times speed](compat-heimdall-upstream.gif)
+
+Recording: [HeimdallOS client against upstream Talos](compat-heimdall-upstream.cast).
+
+## Ecosystem tools checked on the published release
+
+On 13 December 2026, released ecosystem tools generated configurations that
+HeimdallOS `v1.15.0-heimdall.1` accepted in disposable QEMU virtual machines.
+Terraform also bootstrapped a Kubernetes cluster and completed its health check.
+The [ecosystem report](/reports/2026-12-13-ecosystem/) links to each recording.
+
+| Released tool | Live result | Scope |
+| --- | --- | --- |
+| `siderolabs/terraform-provider-talos` 0.13.0-beta.1, OpenTofu 1.13.11 | Passed | Generate, apply, bootstrap and cluster health on a pre-provisioned QEMU node |
+| `talhelper` 3.1.17 | Passed with a version warning | Generate using the 1.14.8 contract, then run its generated apply command with the HeimdallOS client |
+| `cozystack/talm` 0.36.0 | Passed | Render a full template offline, validate it and apply with talm |
+| Cluster API 1.10.10; Talos bootstrap 0.6.13 and control-plane 0.5.14 | Passed the fallback | Controllers generated a machine configuration; a separate booted node accepted it |
+
+The Terraform fixture uses `UnattendedInstallConfig` for its installer patch.
+Adding the legacy `machine.install` field to the provider's generated documents
+was rejected because the two installation formats conflict. The talhelper
+release rejected the `v1.15.0-rc.0` generation contract, so its fixture pins
+`v1.14.8` and retains the tool's compatibility warning.
+
+The Cluster API check uses minimal infrastructure objects for an externally
+provisioned node. It exercises the released bootstrap and control-plane
+controllers; it does not claim that an infrastructure provider created or
+managed the VM. Omni is outside this test matrix.
+
+![Terraform creating and checking the cluster, at eight times speed](compat-terraform.gif)
+
+Recordings: [Terraform](compat-terraform.cast), [talhelper](compat-talhelper.cast),
+[talm](compat-talm.cast), [CAPI provider installation](compat-capi-init.cast),
+[CAPI generation and apply](compat-capi.cast), and [CAPI objects](compat-capi-objects.cast).
+Generated credentials and Terraform state are private and are removed after
+each check. The disposable VM is deleted or recreated before the next case.
 
 ## Before you start
 
@@ -152,7 +232,7 @@ etcd snapshot saved to "etcd.snapshot" (2490400 bytes)
 snapshot info: hash f4bfe7fb, revision 1094, total keys 491, total size 2490368
 ```
 
-HeimdallOS does not ship its own `talosctl`. Use `talosctl` of the matching minor version from the [Talos releases](https://github.com/siderolabs/talos/releases), here v1.15.0-rc.0, because it knows the configuration format of v1.15:
+The migration recording uses upstream `talosctl` of the matching minor version from the [Talos releases](https://github.com/siderolabs/talos/releases), here v1.15.0-rc.0, because it knows the configuration format of v1.15:
 
 ```console
 $ curl -fsSLo talosctl https://github.com/siderolabs/talos/releases/download/v1.15.0-rc.0/talosctl-linux-amd64

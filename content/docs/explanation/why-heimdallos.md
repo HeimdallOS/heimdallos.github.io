@@ -88,6 +88,11 @@ Today you manage the nodes with `talosctl`, which has its own configuration file
 HeimdallOS keeps the Talos API and the machine configuration format compatible. You can move a cluster from Talos to HeimdallOS node by node and move it back the same way; the [migration guide](/docs/how-to/move-from-talos/) describes the steps. If something that works on Talos does not work on HeimdallOS, it is a bug, and the project wants to hear about it in the [issue tracker](https://github.com/HeimdallOS/heimdall/issues).
 
 
+The [client matrix](/docs/how-to/move-from-talos/#client-compatibility-limits)
+checks both client directions and records the previous-minor Kubernetes upgrade
+restriction. The [differences table](/docs/project/differences/#compatibility-checked-on-13-december-2026)
+separates successful commands from unsupported operations.
+
 ### How configuration compatibility is checked
 
 The [machine configuration corpus](/docs/how-to/move-from-talos/#machine-configuration-compatibility-checks)
@@ -104,6 +109,12 @@ booted QEMU node for each fixture. All ten passed against
 
 A relevant PR runs this check after its unit suite succeeds, and maintainers can
 repeat it with `workflow_dispatch`. The check fails on a rejected configuration.
-It does not establish that each configured feature operates correctly, or that
-an ecosystem tool can create and maintain a cluster. Those need their own live
-results; configuration acceptance alone is not evidence for them.
+It does not establish that each configured feature operates correctly.
+
+Separate [ecosystem checks](/docs/how-to/move-from-talos/#ecosystem-tools-checked-on-the-published-release)
+on the same release passed Terraform generation, apply, bootstrap and health;
+talhelper generation and apply; and talm template and apply. The Cluster API
+bootstrap and control-plane providers generated a configuration accepted by a
+node, using an externally provisioned VM. The
+[ecosystem report](/reports/2026-12-13-ecosystem/) records the pinned versions,
+talhelper's version warning and the limits of that CAPI fallback.
