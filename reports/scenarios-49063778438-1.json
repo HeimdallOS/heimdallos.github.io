@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "id": "scenarios-49063778438-1",
+  "title": "v1.15.0-heimdall.1 at 7a656db",
+  "version": "v1.15.0-heimdall.1",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "7a656dbc76f070dd94b99a785f84c4c26fcab822",
+  "date": "2026-12-13T04:46:38Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49063778438"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49063778438/job/150921231249",
+      "commit": "7a656dbc76f070dd94b99a785f84c4c26fcab822",
+      "ref": "feat/scenario-runner",
+      "date": "2026-12-13T03:54:43Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49063778438/job/150921677176",
+      "commit": "7a656dbc76f070dd94b99a785f84c4c26fcab822",
+      "ref": "feat/scenario-runner",
+      "date": "2026-12-13T03:59:52Z",
+      "notes": "Skipped packages have no test files."
+    },
+    {
+      "name": "scenarios / etcd.partition",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49063778438/job/150923010305",
+      "commit": "7a656dbc76f070dd94b99a785f84c4c26fcab822",
+      "ref": "feat/scenario-runner",
+      "date": "2026-12-13T04:45:23Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / config.bad-patch-rollback",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49063778438/job/150923010439",
+      "commit": "7a656dbc76f070dd94b99a785f84c4c26fcab822",
+      "ref": "feat/scenario-runner",
+      "date": "2026-12-13T04:19:23Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / report",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49063778438/job/150935351759",
+      "commit": "7a656dbc76f070dd94b99a785f84c4c26fcab822",
+      "ref": "feat/scenario-runner",
+      "date": "2026-12-13T04:45:36Z",
+      "notes": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "config.bad-patch-rollback: Reject an invalid patch, and roll back harmful patches applied in try mode",
+      "verdict": "fail",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-49063778438-artifact-16655544037.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49063778438",
+      "notes": "Cluster: QEMU, ha-3cp-3w, 172.20.20.0/24. HeimdallOS v1.15.0-heimdall.1. Took 7m0s. step 9 (cp-3 cannot be reached) failed: the command succeeded, but the scenario expects it to fail"
+    },
+    {
+      "name": "etcd.partition: Cut the etcd leader off from the other control plane nodes and heal the partition",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-49063778438-artifact-16655924469.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49063778438",
+      "notes": "Cluster: QEMU, ha-3cp-3w, 172.20.21.0/24. HeimdallOS v1.15.0-heimdall.1. Took 11m0s."
+    },
+    {
+      "name": "network.kubespan-nat",
+      "verdict": "not-run",
+      "recording": null,
+      "link": "https://github.com/HeimdallOS/heimdall/issues/106",
+      "notes": "Quarantined pending the linked issue; this is not a pass."
+    }
+  ],
+  "coverage": {
+    "percent": 0.42,
+    "link": null,
+    "verified_live": {
+      "percent": 0.42,
+      "covered": 13,
+      "total": 3088,
+      "notes": "inventory elements named in covers: of scenarios that passed on a live cluster"
+    }
+  }
+}
