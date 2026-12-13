@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "id": "w3-slim-license-provenance",
+  "title": "Exact upstream restoration: license provenance",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "b2dfc2a2b65d5f7a9f1e90aa344a4deaa33b5991",
+  "date": "2026-12-13T08:31:14Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49087318509"
+  ],
+  "notes": "Fourteen real-Git regression tests and a live dev2 restoration probe cover MPL code and a headerless upstream schema. Only byte-identical files from pinned reachable upstream history are exempt from the new-code Apache requirement. Runtime extraction and OS boot are not claimed.",
+  "suites": [
+    {
+      "name": "dco-and-licenses / check",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49087318509/job/150995736673",
+      "commit": "b2dfc2a2b65d5f7a9f1e90aa344a4deaa33b5991",
+      "ref": "fix/w3-slim-upstream-licenses",
+      "date": "2026-12-13T08:29:43Z",
+      "notes": ""
+    },
+    {
+      "name": "unit tests",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "QEMU cluster tests",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "Kubernetes conformance",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "upgrade and rollback",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "govulncheck",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "osv-scanner",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "CodeQL",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
