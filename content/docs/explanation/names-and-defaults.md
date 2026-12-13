@@ -43,7 +43,7 @@ HeimdallOS keeps the Talos API and the machine configuration format compatible, 
 
 The Go module path, proto packages, gRPC metadata keys and other wire identifiers remain unchanged. They are compatibility contracts, not product branding.
 
-The command name remains `talosctl`. HeimdallOS is developing a thin Apache-2.0 alias over the kubectl node API. It will ship in v1.15.0-heimdall.2 if its create, configure, upgrade, reset and logs flows are ready by 14 December 2026 at 12:00 UTC; otherwise this release ships the old client once more. The release notes will identify the implementation that shipped and its supported commands.
+The command name remains `talosctl`. HeimdallOS is developing a thin Apache-2.0 alias over the kubectl node API so supported operations use Kubernetes permissions and audit logs through one node interface, instead of maintaining a separate client implementation. It will ship in v1.15.0-heimdall.2 if its create, configure, upgrade, reset and logs flows are ready by 14 December 2026 at 12:00 UTC; otherwise this release ships the old client once more. The release notes will identify the implementation that shipped and its supported commands.
 
 ## Frequently asked questions
 
