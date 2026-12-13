@@ -31,6 +31,12 @@ def workflow_key(run):
         raise SystemExit("expected a completed scenarios, redteam, or agent-role-review run")
     return name
 
+def current_report(artifacts, name, started_at):
+    candidates = [a for a in artifacts if a["name"] == name and not a["expired"]
+                  and a.get("created_at", "") >= started_at]
+    return max(candidates, key=lambda a: (a["created_at"], a["id"]), default=None)
+
+
 def publish_recordings(public, artifacts, run_id):
     recordings = {str(a["id"]): a for a in artifacts
                   if a["name"].startswith("recording-") and not a["expired"]}
@@ -74,7 +80,7 @@ def main():
     artifact_name = ARTIFACTS[workflow]
     if artifact_name:
         artifacts = import_run.get(f"/repos/{REPO}/actions/runs/{args.run}/artifacts?per_page=100")["artifacts"]
-        artifact = next((a for a in artifacts if a["name"] == artifact_name and not a["expired"]), None)
+        artifact = current_report(artifacts, artifact_name, run["run_started_at"])
         if artifact:
             data = import_run.get(f"/repos/{REPO}/actions/artifacts/{artifact['id']}/zip", binary=True)
             if data:
@@ -87,7 +93,7 @@ def main():
     version = (public or {}).get("version", "main")
     notes = "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes."
     if artifact_name and public is None:
-        notes += " Public verdict artifact is absent or expired; job status alone does not establish a test pass."
+        notes += " Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass."
     subprocess.run([sys.executable, str(ROOT / "scripts/import-run.py"), "--run", str(args.run),
                     "--id", report_id, "--version", version, "--no-expected", "--notes", notes], check=True)
     report = json.loads(output.read_text())

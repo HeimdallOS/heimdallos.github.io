@@ -83,7 +83,7 @@ Agent rounds allow 60 minutes and default to `claude-sonnet-5-5`. They use Claud
 
 The site's `import-fault-security` workflow checks completed scenario, security stand, and role-review runs hourly. It uses `scripts/import-run.py` for job evidence and adds the public verdict artifact when one exists. It opens a report PR for review; merging that PR publishes the result. It publishes scenario terminal recordings next to this page, because GitHub artifact links require authentication and eventually expire. It never downloads the encrypted private findings artifact.
 
-The importer identifies a workflow by its file path. A candidate tag in the displayed run title does not change the report identity or prevent publication.
+The importer identifies a workflow by its file path. A candidate tag in the displayed run title does not change the report identity or prevent publication. A public report artifact must have been created during the current attempt; a partial report left by an earlier cancelled attempt cannot supply a new verdict. When rerunning failed scenario jobs, rerun the report job after they finish so it can collect the completed cases.
 
 To import one completed run manually, dispatch `import-fault-security.yaml` in `HeimdallOS/heimdallos.github.io` with its numeric `run_id`. A missing or expired public artifact is stated in the report. Advisory review jobs do not count as completed agent reviews: their PR comments say whether the provider ran or was skipped.
 
