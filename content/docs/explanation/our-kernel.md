@@ -13,7 +13,7 @@ HeimdallOS needs its own kernel signing identity to build approved out-of-tree m
 
 The recipe starts from `siderolabs/pkgs` v1.15.0, commit `9465f9927445b6f8cac0ecad04d50d518350eacf`, which selects Linux 7.3.8. Its source checksums, configuration and existing patches remain the starting point. The recipe stays under MPL-2.0; the kernel remains GPL-2.0. HeimdallOS build tooling uses Apache-2.0.
 
-The candidate sets the kernel release suffix to `-heimdall`, disables automatic local-version suffixes, requires valid module signatures, and uses a key supplied through a BuildKit secret mount. Additional kernel patches belong in an ordered series; no additional Linux source patch has been added so far. These changes let HeimdallOS approve its own modules without changing the userspace package base.
+The candidate sets the kernel release suffix to `-heimdall`, disables automatic local-version suffixes, requires valid module signatures, and uses a key supplied through a BuildKit secret mount. Additional patches belong in an ordered series. It currently backports the upstream [objtool signal-stack sizing fix](https://git.kernel.org/tip/244c6190fc44547c5bd8e5a9d927aa354bbf8737), needed by the amd64 build host. This changes a build-time tool; the original arm64 candidate predates the backport. These changes let HeimdallOS approve its own modules without changing the userspace package base.
 
 The existing `PKG_KERNEL` build variable selects the kernel package for installer and imager builds. A candidate is an explicit choice. Modules compiled for a different kernel build or signed by a different key must not be mixed into it.
 
@@ -54,6 +54,10 @@ The [public module certificate](arm64-module-certificate.pem) has SHA-256 finger
 ```
 
 It belongs to this ephemeral arm64 build. It is not a persistent release identity and cannot sign another module.
+
+## Native amd64 build
+
+The [first amd64 attempt](/reports/kernel-candidate-49082883643/) failed in `objtool` before producing a kernel. Its musl build used a fixed signal-stack size smaller than the host required. The ordered patch series retains the upstream fix, author and GPL licence. A new native build must pass before an amd64 package or combined architecture index can be recommended.
 
 ## Verify the package publisher
 
