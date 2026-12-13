@@ -114,8 +114,8 @@ This is an acceptance check. It does not prove network failover, installation of
 a CNI or extension image, encryption at rest, or Kubernetes readiness. The custom
 CNI URL and extension service are synthetic. Client commands and ecosystem tools have separate live checks below.
 
-For relevant configuration, runtime, generator and corpus changes, the check runs
-after the PR unit workflow succeeds. It can also be started with
+The proposed workflow runs after successful PR unit checks for relevant
+configuration, runtime, generator and corpus changes. It can also be started with
 `workflow_dispatch`; the recorded result below came from a manual run, not a cron
 trigger. The [report](/reports/2026-12-13-config-corpus/) lists every fixture and
 links to the [live run](https://github.com/HeimdallOS/heimdall/actions/runs/49064541586).
@@ -204,6 +204,30 @@ Recordings: [Terraform](compat-terraform.cast), [talhelper](compat-talhelper.cas
 [CAPI generation and apply](compat-capi.cast), and [CAPI objects](compat-capi-objects.cast).
 Generated credentials and Terraform state are private and are removed after
 each check. The disposable VM is deleted or recreated before the next case.
+
+## Automatic checks and their current status
+
+The [full-suite attempt](/reports/compatibility-pre-registration-49070807889/)
+passed all ten corpus fixtures but stopped client and Terraform checks before
+node readiness. Its CAPI attempt reached installed controllers, then failed
+because the admission webhooks were not ready. The test infrastructure was
+cleaned up. Shorter QEMU socket paths and explicit controller readiness waits
+are being checked in the [dedicated workflow run](https://github.com/HeimdallOS/heimdall/actions/runs/49073214516).
+These failures remain visible alongside the separate successful VM recordings.
+
+The proposed `heimdall-compat.yaml` runs the full suite weekly at 07:17 UTC on
+Sunday and after a tagged release workflow succeeds. Relevant PRs get the
+corpus after their unit tests succeed. Manual dispatch selects `full`, `corpus`,
+`clients`, `ecosystem`, or `capi`, plus a published OS release. These triggers
+are defined in the compatibility branch; they become active on the default
+branch when its code PRs merge. The manual checks do not rely on cron firing.
+
+The site's `import-compatibility.yaml` checks completed dedicated-workflow runs
+hourly and accepts a manual `run_id`. It proposes a report PR with the terminal
+recording, tested version and command outcomes, then explicitly runs site
+validation. It does not merge that PR. A manually tested all-skipped workflow
+produced no report. Missing, interrupted or unsupported commands are never
+inferred to have passed from the job status.
 
 ## Before you start
 
