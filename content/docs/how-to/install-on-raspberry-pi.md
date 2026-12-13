@@ -38,7 +38,7 @@ In that directory, run `sha256sum -c sha256sum.txt` before decompression or writ
 
 ## Image contents and licences
 
-The profile pins `siderolabs/sbc-raspberrypi` v0.3.0 by digest. Its MPL-2.0 installer supplies U-Boot and device trees. U-Boot is GPL-2.0; device trees retain the Linux source and per-file licence notices. The board supplies its EEPROM firmware; this profile does not bundle it. The operating-system kernel comes from the selected HeimdallOS package, while userspace packages stay upstream.
+The profile pins `siderolabs/sbc-raspberrypi` v0.3.0 by digest. Its MPL-2.0 installer supplies U-Boot and device trees. U-Boot is GPL-2.0; device trees retain the Linux source and per-file licence notices. The EFI loader is upstream GRUB 2.14 under GPL-3.0-or-later. Its source archive checksum and COPYING were checked, and the workflow pins the same GRUB package digest used by the successful run. The board supplies its EEPROM firmware; this profile does not bundle it. The operating-system kernel comes from the selected HeimdallOS package, while userspace packages stay upstream.
 
 The [source inventory](https://github.com/HeimdallOS/heimdall/pull/119) records revisions, checksums, licences and the scope of each input. Pi 4 is excluded from this candidate because it needs a separate firmware profile and verification.
 
