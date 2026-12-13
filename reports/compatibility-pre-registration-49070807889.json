@@ -373,7 +373,7 @@
     {
       "name": "ecosystem: terraform-generation",
       "verdict": "pass",
-      "notes": "The command completed successfully.",
+      "notes": "Provider initialization, validation and plan completed; machine configuration is generated during the separate apply check.",
       "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070807889",
       "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/compatibility-pre-registration-49070807889.cast"
     },

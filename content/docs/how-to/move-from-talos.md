@@ -128,24 +128,26 @@ Recording: [compat-corpus.cast](compat-corpus.cast).
 
 The [client matrix report](/reports/2026-12-13-client-matrix/) records each
 command against HeimdallOS `v1.15.0-heimdall.1`. The built HeimdallOS client
-identifies source commit `f41d24350`.
+identifies source commit `f41d24350`. These command checks use the legacy 1.13
+configuration contract; the ecosystem checks exercise each provider's generated
+document format separately.
 
 <!-- compatibility-table:start -->
-| Command | Upstream 1.15.0-rc.0 → HeimdallOS | Upstream 1.14.8 → HeimdallOS | HeimdallOS client → upstream 1.15.0-rc.0 |
+| Check | Upstream 1.15.0-rc.0 → HeimdallOS | Upstream 1.14.8 → HeimdallOS | HeimdallOS client → upstream 1.15.0-rc.0 |
 | --- | --- | --- | --- |
-| `gen-config` | Passed | Passed | Passed |
+| `gen config` | Passed | Passed | Passed |
 | `apply-config` | Passed | Passed | Passed |
 | `bootstrap` | Passed | Passed | Passed |
 | `health` | Passed | Passed | Passed |
 | `version` | Passed | Passed | Passed |
-| `etcd-snapshot` | Passed | Passed | Passed |
+| `etcd snapshot` | Passed | Passed | Passed |
 | `logs` | Passed | Passed | Passed |
 | `dmesg` | Passed | Passed | Passed |
-| `reset-dry-run` | Unsupported | Unsupported | Passed |
+| `reset --dry-run` | Unsupported | Unsupported | Passed |
 | `upgrade-k8s` | Passed | Unsupported | Passed |
-| `health-after-k8s` | Passed | Not run | Passed |
-| `upgrade-reinstall` | Passed | Passed | Passed |
-| `health-after-upgrade` | Passed | Passed | Passed |
+| `health` after Kubernetes upgrade | Passed | Not run | Passed |
+| `upgrade` with the same OS release | Passed | Passed | Passed |
+| `health` after OS reinstall | Passed | Passed | Passed |
 <!-- compatibility-table:end -->
 
 The upstream `v1.14.8` client generated and applied a configuration to
@@ -212,7 +214,11 @@ passed all ten corpus fixtures but stopped client and Terraform checks before
 node readiness. Its CAPI attempt reached installed controllers, then failed
 because the admission webhooks were not ready. The test infrastructure was
 cleaned up. Shorter QEMU socket paths and explicit controller readiness waits
-are being checked in the [dedicated workflow run](https://github.com/HeimdallOS/heimdall/actions/runs/49073214516).
+passed in the [dedicated workflow run](https://github.com/HeimdallOS/heimdall/actions/runs/49073214516).
+The [next recorded attempt](/reports/compatibility-49074184120-2/) again passed
+the corpus and all ecosystem checks, but bootstrap reached an etcd-not-ready
+response. The follow-up adds bounded waits for installation, clock and etcd
+readiness. A full successful automated client matrix is still pending.
 These failures remain visible alongside the separate successful VM recordings.
 
 The proposed `heimdall-compat.yaml` runs the full suite weekly at 07:17 UTC on
