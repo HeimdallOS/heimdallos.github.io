@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "id": "kernel-board-ci-49086026588",
+  "title": "Board candidate CI: existing unit-test timeouts",
+  "version": "kernel-candidate",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "c3f705ef18ba875a17d8fa6a573de58751734265",
+  "date": "2026-12-13T08:59:48Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49086026588"
+  ],
+  "notes": "The board candidate includes the merged branding-assertion fixes. Required CI failed existing controller, hardware, network and storage tests, including timeouts. These changes contain no Go edits. This does not invalidate the separate successful native arm64 image assembly and generic QEMU run; it blocks merging this PR until required CI passes.",
+  "suites": [
+    {
+      "name": "build-and-test / build",
+      "status": "failed",
+      "passed": 344,
+      "failed": 7,
+      "skipped": 22,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49086026588/job/150991550950",
+      "commit": "c3f705ef18ba875a17d8fa6a573de58751734265",
+      "ref": "feat/w3-kernel-boards",
+      "date": "2026-12-13T08:58:04Z",
+      "notes": "Skipped packages have no test files."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
