@@ -211,6 +211,8 @@ def conformance_files(repo, run_id, out):
             target = pathlib.Path(out) / "evidence" / str(run_id) / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(z.read(item))
+            target.with_name(target.name + ".license").write_text(
+                "SPDX-License-Identifier: Apache-2.0\nCopyright The HeimdallOS Authors.\n", encoding="utf-8")
             files.append({"name": f"{run_id}: {relative}", "link": f"/reports/evidence/{run_id}/{relative}"})
     return files
 
