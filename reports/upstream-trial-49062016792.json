@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "upstream-trial-49062016792",
+  "title": "Upstream main patch-series trial",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "177ad865437f2065cf0939a059a11e1701d8370e",
+  "date": "2026-12-13T03:33:01Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49062016792"
+  ],
+  "notes": "Trial replay only; applicability does not prove OS correctness. The report artifact includes per-patch reasons, files touched and replay outcomes. No candidate branch was published.",
+  "suites": [
+    {
+      "name": "heimdall-upstream / sync",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49062016792/job/150915581999",
+      "commit": "177ad865437f2065cf0939a059a11e1701d8370e",
+      "ref": "ci/w3-sync",
+      "date": "2026-12-13T03:32:34Z",
+      "notes": ""
+    }
+  ],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

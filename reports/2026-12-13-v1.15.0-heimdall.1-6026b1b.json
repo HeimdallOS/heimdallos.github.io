@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "id": "2026-12-13-v1.15.0-heimdall.1-6026b1b",
+  "title": "v1.15.0-heimdall.1 at 6026b1b",
+  "version": "v1.15.0-heimdall.1",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "6026b1beb2a82b36e4c37e2447ef7701364b3f62",
+  "date": "2026-12-13T02:57:44Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49057973309"
+  ],
+  "notes": "The workflow commit is the test harness; the target imager and installer were v1.15.0-heimdall.1. Deterministic counts come from the public redteam-v1.15/summary.json artifact.",
+  "suites": [
+    {
+      "name": "redteam / lines",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49057973309/job/150902560079",
+      "commit": "6026b1beb2a82b36e4c37e2447ef7701364b3f62",
+      "ref": "test/redteam-release-line",
+      "date": "2026-12-13T02:45:27Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam / round (v1.15)",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49057973309/job/150902606858",
+      "commit": "6026b1beb2a82b36e4c37e2447ef7701364b3f62",
+      "ref": "test/redteam-release-line",
+      "date": "2026-12-13T02:55:00Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam / report",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49057973309/job/150905246590",
+      "commit": "6026b1beb2a82b36e4c37e2447ef7701364b3f62",
+      "ref": "test/redteam-release-line",
+      "date": "2026-12-13T02:55:09Z",
+      "notes": ""
+    },
+    {
+      "name": "unit tests",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "QEMU cluster tests",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "Kubernetes conformance",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "upgrade and rollback",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "govulncheck",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "osv-scanner",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "CodeQL",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "redteam / deterministic (v1.15)",
+      "status": "passed",
+      "passed": 78,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "checks",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49057973309",
+      "notes": "Public summary: 82 attempts, including 4 informational checks; no findings."
+    },
+    {
+      "name": "redteam / attacker agent (v1.15)",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49057973309",
+      "notes": "Neither provider token was configured. No model was called."
+    }
+  ],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "compliance-48775743102",
+  "title": "ci/compliance at 348e613",
+  "version": "ci/compliance",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "348e613e247d976ad133ce0212810ce05ba0379b",
+  "date": "2026-12-13T03:20:50Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/48775743102"
+  ],
+  "notes": "Compliance workflow evidence. A failed or cancelled preparation run is not a conformance result.",
+  "suites": [
+    {
+      "name": "compliance / compliance",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/48775743102/job/149951039776",
+      "commit": "348e613e247d976ad133ce0212810ce05ba0379b",
+      "ref": "ci/compliance",
+      "date": "2026-12-11T12:02:44Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
