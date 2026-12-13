@@ -60,7 +60,7 @@ jobs:
           fi
           for run in ${runs}; do
             python3 scripts/import-fault-security.py "${run}"
-            git add reports/
+            git add reports/ content/docs/project/testing/
           done
           git diff --cached --quiet && exit 0
           python3 scripts/build.py --out _site

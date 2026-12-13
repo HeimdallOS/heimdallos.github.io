@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "id": "redteam-49060014593-1",
+  "title": "main at 2b41f80",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "2b41f806353b6ec5816b1023cdb4edd1d58ac0c5",
+  "date": "2026-12-13T04:01:02Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49060014593"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes.",
+  "suites": [
+    {
+      "name": "redteam / lines",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49060014593/job/150909130298",
+      "commit": "2b41f806353b6ec5816b1023cdb4edd1d58ac0c5",
+      "ref": "ci/w3-redteam",
+      "date": "2026-12-13T03:09:47Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam / round (v1.15)",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49060014593/job/150909354627",
+      "commit": "2b41f806353b6ec5816b1023cdb4edd1d58ac0c5",
+      "ref": "ci/w3-redteam",
+      "date": "2026-12-13T03:57:43Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam / report",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49060014593/job/150922466277",
+      "commit": "2b41f806353b6ec5816b1023cdb4edd1d58ac0c5",
+      "ref": "ci/w3-redteam",
+      "date": "2026-12-13T03:58:22Z",
+      "notes": ""
+    },
+    {
+      "name": "security stand / v1.15 / deterministic attacks",
+      "status": "passed",
+      "passed": 78,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "attack attempts",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49060014593",
+      "notes": "82 attempts with 9 ATT&CK techniques (T1046, T1078, T1190, T1528, T1552, T1552.004, T1610, T1611, T1613). Open findings by severity: none. Details of open findings are published with the release that fixes them."
+    },
+    {
+      "name": "security stand / v1.15 / attacker agent",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49060014593",
+      "notes": "The attacker agent did not run in this round."
+    }
+  ],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
