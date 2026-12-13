@@ -8,6 +8,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write # Token-created report PRs need explicit site validation.
 concurrency:
   group: import-upstream-reports
   cancel-in-progress: false
@@ -58,6 +59,12 @@ jobs:
                       run('gh', 'pr', 'create', '-R', 'HeimdallOS/heimdallos.github.io', '--base', 'main',
                           '--head', branch, '--title', 'docs(reports): import upstream patch-series check',
                           '--body', 'Recover the report proposal after publication was interrupted. This is patch applicability evidence, not an OS test verdict.')
+                  checks = json.loads(run('gh', 'run', 'list', '-R', 'HeimdallOS/heimdallos.github.io',
+                                          '--workflow', 'site.yaml', '--branch', branch, '--limit', '1',
+                                          '--json', 'databaseId'))
+                  if not checks:
+                      run('gh', 'workflow', 'run', 'site.yaml', '-R', 'HeimdallOS/heimdallos.github.io',
+                          '--ref', branch)
                   continue
               run('git', 'checkout', '-b', branch, 'HEAD')
               run('python3', 'scripts/import-run.py', '--version', 'main', '--run',
@@ -71,5 +78,7 @@ jobs:
               run('gh', 'pr', 'create', '-R', 'HeimdallOS/heimdallos.github.io', '--base', 'main',
                   '--head', branch, '--title', 'docs(reports): import upstream patch-series check',
                   '--body', 'Import the completed upstream workflow result. Patch applicability does not imply a passing OS build or boot; follow the run artifact for the full patch inventory.')
+              run('gh', 'workflow', 'run', 'site.yaml', '-R', 'HeimdallOS/heimdallos.github.io',
+                  '--ref', branch)
               run('git', 'checkout', '-')
           PY
