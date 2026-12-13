@@ -27,9 +27,9 @@ The [source inventory](https://github.com/HeimdallOS/heimdall/blob/main/tests/in
 
 The [scenario report](/reports/2026-12-13-v1.15.0-dev.8-832b170/) preserves both passes and failures. The [12 December scenario run](https://github.com/HeimdallOS/heimdall/actions/runs/48977274753) tested v1.15.0-dev.8. The `etcd.partition` and `storage.ephemeral-full` scenarios passed. Six scenarios failed: bad-patch rollback, etcd member loss, etcd quorum loss, reboot under load, KubeSpan NAT, and upgrade rollback. These results do not describe the later heimdall.1 release.
 
-![Etcd partition scenario on v1.15.0-dev.8](testing/etcd-partition.gif)
+![Etcd partition scenario on v1.15.0-dev.8](etcd-partition.gif)
 
-The [etcd partition recording](testing/etcd-partition.cast) comes from that run. It records the cluster operations and invariant checks. The scenario runner also saves a verdict, probe measurements, and node logs. The faults and runner are being reviewed in [PR #50](https://github.com/HeimdallOS/heimdall/pull/50); the failed checks remain unresolved until a corrected run supplies evidence.
+The [etcd partition recording](etcd-partition.cast) comes from that run. It records the cluster operations and invariant checks. The scenario runner also saves a verdict, probe measurements, and node logs. The faults and runner are being reviewed in [PR #50](https://github.com/HeimdallOS/heimdall/pull/50); the failed checks remain unresolved until a corrected run supplies evidence.
 
 A failure can expose an operating-system defect or a mistaken test. In this run, rebooting a worker failed when the client tried to fetch a kubeconfig from the worker API, which only serves kubeconfigs on control plane nodes. The useful result is the reproducible failure and its cause, not a green badge obtained by relaxing an invariant.
 
