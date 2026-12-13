@@ -9,7 +9,7 @@
   "runs": [
     "https://github.com/HeimdallOS/heimdall/actions/runs/49061101194"
   ],
-  "notes": "Full Hydrophone run: 467 selected tests passed with no selected skips. All four admission probes passed. Benchmark findings remain failures. This run used separate Kubescape invocations; the later integration probe checks the combined invocation. DISA STIG and FIPS userspace verification did not run.",
+  "notes": "Full Hydrophone run: 467 selected tests passed with no selected skips. All four admission probes passed. Benchmark findings remain failures. This run used separate Kubescape invocations; the later integration probe checks the combined invocation. DISA STIG is not covered: no reviewed policy source is available; CIS is not a substitute. FIPS userspace verification did not run.",
   "suites": [
     {
       "name": "compliance / check-evidence",

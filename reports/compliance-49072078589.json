@@ -152,7 +152,7 @@
       "commit": "e8bb4e4e47b3fde1b6d61b786f093d90bdc33d75",
       "ref": "v1.15.0-heimdall.1",
       "date": "2026-12-13T05:41:15Z",
-      "notes": "Not run: the pinned Kubescape tool's framework catalog has no DISA STIG policy. A reviewed policy source is required. Checked on 3 control planes and 2 workers in QEMU, Kubernetes v1.38.0-rc.1, installer ghcr.io/heimdallos/installer:v1.15.0-heimdall.1@sha256:e1edcddc8464acc9f30bdac6ade2c2dc05841cff71b9ff4031e91e0e9f4963b4."
+      "notes": "Not covered: no reviewed DISA STIG policy source is available, and the pinned Kubescape catalog provides none. No substitute framework is counted as DISA STIG. Checked on 3 control planes and 2 workers in QEMU, Kubernetes v1.38.0-rc.1, installer ghcr.io/heimdallos/installer:v1.15.0-heimdall.1@sha256:e1edcddc8464acc9f30bdac6ade2c2dc05841cff71b9ff4031e91e0e9f4963b4."
     },
     {
       "name": "release / FIPS 140-3 userspace",

@@ -1,0 +1,4 @@
+{"version": 2, "width": 80, "height": 24, "timestamp": 1797150267, "env": {"SHELL": null, "TERM": null}}
+[6.567486, "o", "/usr/bin/grub-mkrescue: error: cannot open `/usr/share/grub/unicode.pf2': No such file or directory.\r\nAutodetected legacy platforms: exit 1\r\n"]
+[9.706256, "o", "Current BIOS platform: exit 0\r\n"]
+[9.708489, "o", "-rw-r--r--. 1 root root 1783808 Dec 13 08:24 /tmp/w3-supply-chain/rootfs/tmp/current.iso\r\n"]
