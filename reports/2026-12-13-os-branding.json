@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "id": "2026-12-13-os-branding",
+  "title": "HeimdallOS identity with upstream kubelet",
+  "version": "v1.15.0-e2e.136",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "de71459850e6e529eb12a76c5ff523ed1efacdcf",
+  "date": "2026-12-13T03:57:24Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49062451118"
+  ],
+  "notes": "PR 90 branch evidence: short QEMU integration tests, OS identity, upstream kubelet image and node API checks. BIOS boot; physical UEFI firmware and the release ISO were not exercised. Not a published heimdall.2 result.",
+  "suites": [
+    {
+      "name": "e2e-qemu / e2e-qemu",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49062451118/job/150916990619",
+      "commit": "de71459850e6e529eb12a76c5ff523ed1efacdcf",
+      "ref": "fix/debrand-user-strings",
+      "date": "2026-12-13T03:56:21Z",
+      "notes": ""
+    },
+    {
+      "name": "unit tests",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "Kubernetes conformance",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "upgrade and rollback",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "govulncheck",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "osv-scanner",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "CodeQL",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "OS identity and kubelet default",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/explanation/names-and-defaults/branding.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49062451118",
+      "notes": "NAME=HeimdallOS, ID_LIKE=talos, ghcr.io/siderolabs/kubelet:v1.38.0-rc.1 on a booted QEMU node."
+    }
+  ],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

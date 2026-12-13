@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright The HeimdallOS Authors.
+name: import-compatibility-reports
+on:
+  schedule:
+    - cron: '43 * * * *'
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Completed compatibility run (empty imports recent runs)
+        required: false
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+concurrency:
+  group: import-compatibility-reports
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python3 scripts/test-import-compatibility.py
+      - name: Propose reports and validate the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMPAT_RUN_ID: ${{ inputs.run_id }}
+        run: python3 scripts/publish-compatibility.py

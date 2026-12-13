@@ -1,0 +1,99 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright The HeimdallOS Authors.
+# Reads public run evidence with the site token; no cross-repository secret.
+name: import-compliance
+"on":
+  schedule:
+    - cron: "20 * * * *"
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Compliance run ID; empty batches completed runs for the current UTC week
+        default: ""
+permissions:
+  contents: read
+concurrency:
+  group: import-compliance
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: install dependencies
+        run: pip install -r requirements.txt
+      - name: enqueue one report PR per completed release
+        if: inputs.run_id == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          runs="$(gh run list -R HeimdallOS/heimdall --workflow heimdall-release.yaml --status completed --limit 30 --json databaseId --jq '.[].databaseId')"
+          for run in ${runs}; do
+            [[ ! -e "reports/compliance-${run}.json" ]] || continue
+            branch="reports/compliance-${run}"
+            if git ls-remote --exit-code --heads origin "${branch}" >/dev/null; then
+              continue
+            fi
+            # Older releases did not call the compliance job.
+            if gh api "repos/HeimdallOS/heimdall/actions/runs/${run}/jobs?per_page=100" \
+              --jq '.jobs[].name' | grep -q '/ compliance$'; then
+              gh workflow run import-compliance.yaml -R HeimdallOS/heimdallos.github.io -f run_id="${run}"
+              # The concurrency group retains only one pending run.
+              break
+            fi
+          done
+      - name: import completed runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_RUN_ID: ${{ inputs.run_id }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [[ -n "${INPUT_RUN_ID}" ]]; then
+            [[ "${INPUT_RUN_ID}" =~ ^[0-9]+$ ]] || exit 1
+            runs="${INPUT_RUN_ID}"
+            branch="reports/compliance-${INPUT_RUN_ID}"
+          else
+            runs="$(gh run list -R HeimdallOS/heimdall --workflow heimdall-compliance.yaml --status completed --limit 100 \
+              --json databaseId,event,conclusion --jq '.[] | select(.event != "push" and .conclusion != "skipped") | .databaseId')"
+            branch="reports/compliance-$(date -u +%G-W%V)"
+          fi
+          if git ls-remote --exit-code --heads origin "${branch}" >/dev/null; then
+            git fetch origin "${branch}"
+            git checkout -b "${branch}" FETCH_HEAD
+            git merge --no-edit --signoff origin/main -m "chore(reports): merge main" -m "Assisted-by: LLM"
+          else
+            git checkout -b "${branch}" origin/main
+          fi
+          for run in ${runs}; do
+            id="compliance-${run}"
+            [[ ! -e "reports/${id}.json" ]] || continue
+            python3 scripts/import-run.py --repo HeimdallOS/heimdall --run "${run}" --id "${id}" --no-expected \
+              --notes "Compliance workflow evidence. A failed or cancelled preparation run is not a conformance result."
+            printf '%s\n' 'SPDX-License-Identifier: Apache-2.0' 'Copyright The HeimdallOS Authors.' > "reports/${id}.json.license"
+            git add "reports/${id}.json" "reports/${id}.json.license"
+            if [[ -d "reports/evidence/${run}" ]]; then
+              git add "reports/evidence/${run}"
+            fi
+          done
+          git diff --cached --quiet && exit 0
+          python3 scripts/build.py --out _site
+          git commit -s -m "feat(reports): import completed compliance runs" -m "Assisted-by: LLM"
+          git push origin "${branch}"
+          gh workflow run site.yaml -R HeimdallOS/heimdallos.github.io --ref "${branch}"
+          if [[ -z "$(gh pr list -R HeimdallOS/heimdallos.github.io --head "${branch}" --state open --json number --jq '.[].number')" ]]; then
+            gh pr create -R HeimdallOS/heimdallos.github.io --base main --head "${branch}" \
+              --title "feat(reports): import compliance evidence" \
+              --body "Imports completed compliance workflow runs, including preparation failures. Counts come from the recorded tool results."
+          fi

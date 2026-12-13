@@ -1,0 +1,84 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright The HeimdallOS Authors.
+name: import-upstream-reports
+on:
+  schedule:
+    - cron: '23 8 * * *'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write # Token-created report PRs need explicit site validation.
+concurrency:
+  group: import-upstream-reports
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Import completed scheduled and manual upstream checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'HeimdallOS report bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          gh auth setup-git
+          python3 - <<'PY'
+          import json
+          import subprocess
+          from pathlib import Path
+
+          def run(*args):
+              return subprocess.run(args, check=True, capture_output=True, text=True).stdout.strip()
+
+          rows = json.loads(run('gh', 'run', 'list', '-R', 'HeimdallOS/heimdall',
+                                '--workflow', 'heimdall-upstream.yaml', '--limit', '50',
+                                '--json', 'databaseId,status,event,headBranch'))
+          for row in rows:
+              if row['status'] != 'completed' or row['event'] not in ('schedule', 'workflow_dispatch'):
+                  continue
+              if row['headBranch'] != 'main':
+                  continue
+              identifier = 'upstream-' + str(row['databaseId'])
+              branch = 'reports/' + identifier
+              path = Path('reports') / (identifier + '.json')
+              if path.exists():
+                  continue
+              if run('git', 'ls-remote', 'origin', 'refs/heads/' + branch):
+                  proposals = json.loads(run('gh', 'pr', 'list', '-R', 'HeimdallOS/heimdallos.github.io',
+                                             '--head', branch, '--state', 'all', '--json', 'number'))
+                  if not proposals:
+                      run('gh', 'pr', 'create', '-R', 'HeimdallOS/heimdallos.github.io', '--base', 'main',
+                          '--head', branch, '--title', 'docs(reports): import upstream patch-series check',
+                          '--body', 'Recover the report proposal after publication was interrupted. This is patch applicability evidence, not an OS test verdict.')
+                  checks = json.loads(run('gh', 'run', 'list', '-R', 'HeimdallOS/heimdallos.github.io',
+                                          '--workflow', 'site.yaml', '--branch', branch, '--limit', '1',
+                                          '--json', 'databaseId'))
+                  if not checks:
+                      run('gh', 'workflow', 'run', 'site.yaml', '-R', 'HeimdallOS/heimdallos.github.io',
+                          '--ref', branch)
+                  continue
+              run('git', 'checkout', '-b', branch, 'HEAD')
+              run('python3', 'scripts/import-run.py', '--version', 'main', '--run',
+                  str(row['databaseId']), '--id', identifier, '--no-expected',
+                  '--title', 'Upstream patch-series check', '--notes',
+                  'Applicability and tag-discovery evidence only. See the run artifact for per-patch files and outcomes; this is not an OS test verdict.')
+              run('git', 'add', str(path))
+              run('git', 'commit', '-s', '-m', 'docs(reports): import upstream patch-series check',
+                  '-m', 'Assisted-by: LLM')
+              run('git', 'push', 'origin', 'HEAD:refs/heads/' + branch)
+              run('gh', 'pr', 'create', '-R', 'HeimdallOS/heimdallos.github.io', '--base', 'main',
+                  '--head', branch, '--title', 'docs(reports): import upstream patch-series check',
+                  '--body', 'Import the completed upstream workflow result. Patch applicability does not imply a passing OS build or boot; follow the run artifact for the full patch inventory.')
+              run('gh', 'workflow', 'run', 'site.yaml', '-R', 'HeimdallOS/heimdallos.github.io',
+                  '--ref', branch)
+              run('git', 'checkout', '-')
+          PY

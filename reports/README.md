@@ -15,7 +15,50 @@ python3 scripts/import-run.py --version v1.14.0 \
   --coverage 41.3 --coverage-link https://example.org/coverage.html
 ```
 
-The token comes from `GH_TOKEN`, `GITHUB_TOKEN` or `gh auth token`. A CI job in `heimdall` calls the script at the end of a release pipeline with `--run "$GITHUB_RUN_ID"` and opens a pull request here with the new file; the `site` workflow builds the site and checks the report before it is merged.
+The token comes from `GH_TOKEN`, `GITHUB_TOKEN` or `gh auth token`.
+
+## Compliance reports
+
+The proposed `compliance` workflow checks a published installer in QEMU using
+Hydrophone or Sonobuoy, Pod Security admission, kube-bench and Kubescape.
+Its triggers cover the release dependency graph, weekly edge runs and manual dispatch.
+These are workflow capabilities; a report only records checks that actually ran.
+The diagnostic run `49057764565` was cancelled before cluster boot and supplies
+no conformance or benchmark result.
+
+When `import-run.py` finds a `compliance-summary` artifact, it imports one suite
+per check and takes the tested version and source commit from the artifact.
+Without that evidence a green compliance job is unverified (`not-run`); a failed or cancelled job retains its outcome. The report uses the workflow branch when the tested version is unknown.
+If GitHub has removed a job log, the report keeps the status from the Jobs API,
+leaves counts empty and records that the log is unavailable.
+
+The compliance importer polls completed runs hourly and groups new reports in
+one pull request per UTC week. Completed release runs that contain the compliance job are dispatched to individual report PRs. A manual `run_id` also uses a separate pull request.
+Preparation failures are retained even when there is no summary artifact; in
+that case the report names the workflow branch and does not invent a tested
+release or test counts. Scheduled execution must be verified with
+`workflow_dispatch` while GitHub scheduled triggers are unavailable.
+
+The importer reads the public source repository with the site's own token.
+A release workflow cannot dispatch it across repositories with its default
+`GITHUB_TOKEN`. The site therefore discovers completed releases at its next hourly poll and opens their report PRs with its own token. No secret is created by this workflow.
+
+`/reports/compliance-latest/` points to the highest source run ID, regardless of when older evidence was imported.
+
+The importer also retains `e2e.log` and JUnit files from the dedicated conformance artifact under `/reports/evidence/<run-id>/`. Each report links those files in its optional `evidence` list (`name`, `link`). Expired artifacts cannot be recovered.
+
+`summary.json` has the format `heimdall-compliance/1`:
+
+| Field | Meaning |
+|---|---|
+| `format` | `heimdall-compliance/1` |
+| `version` | The version that was checked |
+| `commit` | The commit its images were built from |
+| `context` | `installer` (image with digest), `kubernetes` (server version), `mode` (full or quick selection), `backend` (runner), `run_id` and `run_url` |
+| `cluster` | `controlplanes` and `workers` |
+| `suites` | One entry per check, with the fields of a report suite plus `score`: the Kubescape compliance score, or for kube-bench the share of passed checks among passed and failed ones, in percent |
+
+Findings of kube-bench and Kubescape count as failures, as they do for the other scanners. The page shows the score in the suite's notes. The `site` workflow builds and validates each report before merge.
 
 ## Format
 

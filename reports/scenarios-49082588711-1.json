@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "id": "scenarios-49082588711-1",
+  "title": "v1.15.0-heimdall.1 at 15b6b55",
+  "version": "v1.15.0-heimdall.1",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "15b6b55af472f8de1fbbdc2a61766eaf3dede4ad",
+  "date": "2026-12-13T08:17:14Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49082588711"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49082588711/job/150980732870",
+      "commit": "15b6b55af472f8de1fbbdc2a61766eaf3dede4ad",
+      "ref": "feat/scenario-runner",
+      "date": "2026-12-13T07:35:37Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49082588711/job/150980765270",
+      "commit": "15b6b55af472f8de1fbbdc2a61766eaf3dede4ad",
+      "ref": "feat/scenario-runner",
+      "date": "2026-12-13T07:39:08Z",
+      "notes": "Skipped packages have no test files."
+    },
+    {
+      "name": "scenarios / etcd.partition",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49082588711/job/150981704255",
+      "commit": "15b6b55af472f8de1fbbdc2a61766eaf3dede4ad",
+      "ref": "feat/scenario-runner",
+      "date": "2026-12-13T07:52:00Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / lifecycle.reboot-under-load",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49082588711/job/150981704273",
+      "commit": "15b6b55af472f8de1fbbdc2a61766eaf3dede4ad",
+      "ref": "feat/scenario-runner",
+      "date": "2026-12-13T08:04:12Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / report",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49082588711/job/150988543768",
+      "commit": "15b6b55af472f8de1fbbdc2a61766eaf3dede4ad",
+      "ref": "feat/scenario-runner",
+      "date": "2026-12-13T08:04:26Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [
+    {
+      "name": "etcd.partition: Cut the etcd leader off from the other control plane nodes and heal the partition",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-49082588711-artifact-16663352586.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49082588711",
+      "notes": "Cluster: QEMU, ha-3cp-3w, 172.20.20.0/24. HeimdallOS v1.15.0-heimdall.1. Took 12m0s."
+    },
+    {
+      "name": "lifecycle.reboot-under-load: Reboot every node in turn while the workloads run",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-49082588711-artifact-16663249956.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49082588711",
+      "notes": "Cluster: QEMU, ha-3cp-3w, 172.20.21.0/24. HeimdallOS v1.15.0-heimdall.1. Took 11m0s."
+    },
+    {
+      "name": "config.bad-patch-rollback",
+      "verdict": "not-run",
+      "recording": null,
+      "link": "https://github.com/HeimdallOS/heimdall/issues/121",
+      "notes": "Quarantined pending the linked issue; this is not a pass."
+    }
+  ],
+  "coverage": {
+    "percent": 0.61,
+    "link": null,
+    "verified_live": {
+      "percent": 0.61,
+      "covered": 19,
+      "total": 3088,
+      "notes": "inventory elements named in covers: of scenarios that passed on a live cluster"
+    }
+  }
+}

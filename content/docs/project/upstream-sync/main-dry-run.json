@@ -1,0 +1,86 @@
+{
+  "branch": "main",
+  "dry_run": true,
+  "commits": [
+    {
+      "sha": "85b23be0e92d3de5fbad1b01e6f7584382c32cf5",
+      "subject": "test: run kernel-dependent unit tests on a Talos node",
+      "status": "conflict",
+      "reason": "Review fork or policy paths: .gitattributes, .github/workflows/ci.yaml, .github/workflows/slack-notify-ci-failure.yaml, .github/workflows/slack-notify.yaml, .kres.yaml, Dockerfile, Makefile, hack/test/e2e-qemu.sh",
+      "files": [
+        ".gitattributes",
+        ".github/workflows/ci.yaml",
+        ".github/workflows/slack-notify-ci-failure.yaml",
+        ".github/workflows/slack-notify.yaml",
+        ".kres.yaml",
+        "Dockerfile",
+        "Makefile",
+        "hack/test/e2e-qemu.sh",
+        "internal/app/machined/pkg/controllers/block/internal/volumes/disk_test.go",
+        "internal/app/machined/pkg/runtime/v1alpha1/bootloader/bootloader_test.go",
+        "internal/integration/kernelunit/hack/collect.sh",
+        "internal/integration/kernelunit/hack/tests.txt",
+        "internal/integration/kernelunit/main.go",
+        "internal/integration/kernelunit/package.go",
+        "internal/pkg/md/rebuild_kernel_test.go",
+        "internal/pkg/md/repair_kernel_test.go"
+      ]
+    },
+    {
+      "sha": "d45ede80145e1d4c7c5124253b44fabbece81e3b",
+      "subject": "fix: mark nodes without Kubernetes as skipping node registration",
+      "status": "clean",
+      "reason": "no overlap with files changed since the fork point",
+      "files": [
+        "internal/app/machined/pkg/controllers/k8s/nodename.go",
+        "internal/app/machined/pkg/controllers/k8s/nodename_test.go"
+      ]
+    },
+    {
+      "sha": "5cd6fe9b0888779746591dccd8a794cd9f5adf90",
+      "subject": "fix: use the vmnet keepalive's address range for darwin qemu nodes",
+      "status": "clean",
+      "reason": "no overlap with files changed since the fork point",
+      "files": [
+        "pkg/provision/providers/qemu/launch_darwin.go",
+        "pkg/provision/providers/vm/network_darwin.go",
+        "pkg/provision/providers/vm/network_darwin_test.go"
+      ]
+    },
+    {
+      "sha": "5ac4cab5a2a73977ceb7d8eff5782ce62369cd26",
+      "subject": "test: extensions without module index",
+      "status": "conflict",
+      "reason": "Review fork or policy paths: Makefile",
+      "files": [
+        "Makefile",
+        "pkg/machinery/gendata/data/pkgs"
+      ]
+    },
+    {
+      "sha": "c56febe62c397431822556644720e58d5c0b7153",
+      "subject": "fix: exempt ICMPv6 Neighbor Discovery from ingress firewall rate limit",
+      "status": "conflict",
+      "reason": "Review fork or policy paths: website/content/v1.15/reference/api.md",
+      "files": [
+        "api/resource/definitions/enums/enums.proto",
+        "internal/app/machined/pkg/controllers/network/nftables_chain_config.go",
+        "internal/app/machined/pkg/controllers/network/nftables_chain_config_test.go",
+        "internal/app/machined/pkg/controllers/network/nftables_chain_test.go",
+        "pkg/machinery/api/resource/definitions/enums/enums.pb.go",
+        "pkg/machinery/nethelpers/icmp_type.go",
+        "website/content/v1.15/reference/api.md"
+      ]
+    },
+    {
+      "sha": "322dbaec6899773660400d44b533c0038314f0f7",
+      "subject": "fix: pass hydrophone config to the log client to fix progress output",
+      "status": "clean",
+      "reason": "no overlap with files changed since the fork point",
+      "files": [
+        "pkg/cluster/hydrophone/hydrophone.go"
+      ]
+    }
+  ],
+  "proposals": []
+}

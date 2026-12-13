@@ -7,6 +7,12 @@ HeimdallOS runs the same nodes as Talos Linux: the same immutable system without
 
 This page lists those changes one by one. Some of them already work, and the others are being built in public. Each item says which is which and links to the issue or pull request where you can follow the work.
 
+## An upstream release with a patch series
+
+HeimdallOS is moving to a release model that applies a small patch series to an upstream Talos release tag. The current development line still has an untagged upstream fork point, recorded in the [upstream-sync report](/docs/project/upstream-sync/). It keeps the upstream kernel, the `siderolabs/pkgs` package base, the default `ghcr.io/siderolabs/kubelet` image and compatible machine configuration and APIs. The command name `talosctl` stays, with a thin alias over the kubectl node API under development. HeimdallOS adds open replacements for closed services, fixes that upstream does not take, and public checks and reports. Its build and signing pipeline publishes the resulting images.
+
+[Names and defaults](/docs/explanation/names-and-defaults/) explains why the operating system presents itself as HeimdallOS while API identifiers and upstream defaults stay compatible. A separate package-base effort is parked as a fallback if the upstream licence changes; it is not the package base of this release.
+
 ## Nobody can close the license
 
 Talos Linux is licensed under MPL-2.0, and HeimdallOS keeps that license for the code it inherited. New code in HeimdallOS is licensed under Apache-2.0, and the project never asks contributors for a Contributor License Agreement or a copyright assignment. Every author keeps the copyright in their own code. To move HeimdallOS to a closed or source-available license, the project would need the consent of every one of them, so no company or maintainer can do it alone.
@@ -27,7 +33,7 @@ The test pipeline is still growing: the reports show the unit tests and the secu
 
 ## Releases are built, tested and signed in the open
 
-A HeimdallOS release is built by a public GitHub Actions workflow on the project's own CI runners, from a git tag, and never on a maintainer's laptop. The workflow builds the kernel, the boot images and the installer, boots them in a QEMU cluster of a control plane node and a worker, and runs the short integration tests on that cluster. If a test fails, nothing is published.
+A HeimdallOS release is built by a public GitHub Actions workflow on the project's own CI runners, from a git tag, and never on a maintainer's laptop. The workflow uses the upstream kernel and package base to build the boot images and installer, boots them in a QEMU cluster of a control plane node and a worker, and runs the short integration tests on that cluster. If a test fails, nothing is published.
 
 When the tests pass, the workflow pushes the images to `ghcr.io/heimdallos`, signs them with Sigstore keyless signing, attaches an SPDX software bill of materials to the installer image as a signed attestation, and publishes the boot images, the checksums and their signatures as a GitHub release. The signature names the workflow that made the release, so you can check with `cosign verify` that an image came from that workflow and was not built somewhere else. The release notes list the exact commands.
 
@@ -80,3 +86,35 @@ Today you manage the nodes with `talosctl`, which has its own configuration file
 ## What stays the same
 
 HeimdallOS keeps the Talos API and the machine configuration format compatible. You can move a cluster from Talos to HeimdallOS node by node and move it back the same way; the [migration guide](/docs/how-to/move-from-talos/) describes the steps. If something that works on Talos does not work on HeimdallOS, it is a bug, and the project wants to hear about it in the [issue tracker](https://github.com/HeimdallOS/heimdall/issues).
+
+
+The [client matrix](/docs/how-to/move-from-talos/#client-compatibility-limits)
+checks both client directions and records the previous-minor Kubernetes upgrade
+restriction. The [differences table](/docs/project/differences/#compatibility-checked-on-13-december-2026)
+separates successful commands from unsupported operations.
+
+### How configuration compatibility is checked
+
+The [machine configuration corpus](/docs/how-to/move-from-talos/#machine-configuration-compatibility-checks)
+checks ten synthetic configuration shapes with a built client and a separate
+booted QEMU node for each fixture. All ten passed against
+`v1.15.0-heimdall.1` on 13 December 2026; the
+[report](/reports/2026-12-13-config-corpus/) includes the run and recording.
+
+| Check | What the recorded result establishes |
+| --- | --- |
+| VIP, bonds, VLANs and KubeSpan | Configuration validation and API acceptance |
+| Custom CNI, disk encryption and extension service settings | Configuration validation and API acceptance |
+| JSON6902, strategic merge and multiple documents | Patch handling, validation and API acceptance |
+
+A relevant PR runs this check after its unit suite succeeds, and maintainers can
+repeat it with `workflow_dispatch`. The check fails on a rejected configuration.
+It does not establish that each configured feature operates correctly.
+
+Separate [ecosystem checks](/docs/how-to/move-from-talos/#ecosystem-tools-checked-on-the-published-release)
+on the same release passed Terraform generation, apply, bootstrap and health;
+talhelper generation and apply; and talm template and apply. The Cluster API
+bootstrap and control-plane providers generated a configuration accepted by a
+node, using an externally provisioned VM. The
+[ecosystem report](/reports/2026-12-13-ecosystem/) records the pinned versions,
+talhelper's version warning and the limits of that CAPI fallback.
