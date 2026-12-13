@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "id": "2026-12-13-discovery-candidate",
+  "title": "Discovery candidate: QEMU and security checks",
+  "version": "feat/discoveryd",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "3e2a872f403e76adec82b5c64ebf46dbf23513c8",
+  "date": "2026-12-13T06:26:21Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49070439977",
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49070400621"
+  ],
+  "notes": "Manual QEMU and hosted security checks for PR 55 with the PR 122 assertion fixes included. The QEMU build was v1.15.0-e2e.165; integration, branding and nodeapi checks passed, followed by cleanup. The QEMU suite uses BIOS boot, one control plane and one worker. This is not the separate three-control-plane discovery/KubeSpan recording, not a release run, and not a substitute for the still-required complete unit build.",
+  "suites": [
+    {
+      "name": "e2e-qemu / e2e-qemu",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070439977/job/150942517689",
+      "commit": "3e2a872f403e76adec82b5c64ebf46dbf23513c8",
+      "ref": "feat/discoveryd",
+      "date": "2026-12-13T06:23:32Z",
+      "notes": ""
+    },
+    {
+      "name": "security / govulncheck",
+      "status": "passed",
+      "passed": null,
+      "failed": 0,
+      "skipped": null,
+      "unit": "vulnerabilities",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070400621/job/150942386701",
+      "commit": "3e2a872f403e76adec82b5c64ebf46dbf23513c8",
+      "ref": "feat/discoveryd",
+      "date": "2026-12-13T05:12:40Z",
+      "notes": ""
+    },
+    {
+      "name": "security / osv-scanner",
+      "status": "passed",
+      "passed": null,
+      "failed": 0,
+      "skipped": null,
+      "unit": "vulnerabilities",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070400621/job/150942386949",
+      "commit": "3e2a872f403e76adec82b5c64ebf46dbf23513c8",
+      "ref": "feat/discoveryd",
+      "date": "2026-12-13T05:12:10Z",
+      "notes": ""
+    },
+    {
+      "name": "security / codeql",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49070400621/job/150942386958",
+      "commit": "3e2a872f403e76adec82b5c64ebf46dbf23513c8",
+      "ref": "feat/discoveryd",
+      "date": "2026-12-13T05:28:59Z",
+      "notes": ""
+    },
+    {
+      "name": "unit tests",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "Kubernetes conformance",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "upgrade and rollback",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    }
+  ],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
