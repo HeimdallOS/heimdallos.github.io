@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "2026-12-13-scorecard",
+  "title": "OpenSSF Scorecard assessment",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "29ba7b3dea2d322e6d636a11f80f94f80590f7dc",
+  "date": "2026-12-13T03:18:26Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49058859068"
+  ],
+  "notes": "The assessment completed and uploaded SARIF. Its 304 result entries describe repository practices; workflow success is not a clean security verdict.",
+  "suites": [
+    {
+      "name": "scorecard / analyze",
+      "status": "failed",
+      "passed": null,
+      "failed": 304,
+      "skipped": null,
+      "unit": "findings",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49058859068/job/150905414544",
+      "commit": "29ba7b3dea2d322e6d636a11f80f94f80590f7dc",
+      "ref": "ci/w3-scorecard",
+      "date": "2026-12-13T03:07:10Z",
+      "notes": "304 SARIF result entries: 163 token permissions, 130 pinned dependencies, 10 binary artifacts, 1 vulnerabilities. See the saved SARIF on the security assessments page."
+    }
+  ],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

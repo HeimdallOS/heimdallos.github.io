@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "2026-12-13-main-e463302",
+  "title": "Advisory role review without provider tokens",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "e463302383deb32014e5cacf5cf119b12d53896b",
+  "date": "2026-12-13T03:00:53Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49058904884"
+  ],
+  "notes": "The agent was skipped because neither provider token was configured. GitHub did not retain every job log; unavailable counts remain null.",
+  "suites": [
+    {
+      "name": "agent-role-review / review",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49058904884/job/150905568636",
+      "commit": "e463302383deb32014e5cacf5cf119b12d53896b",
+      "ref": "ci/w3-role-reviews",
+      "date": "2026-12-13T02:57:33Z",
+      "notes": ""
+    },
+    {
+      "name": "agent-role-review / test",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49058904884/job/150905570262",
+      "commit": "e463302383deb32014e5cacf5cf119b12d53896b",
+      "ref": "ci/w3-role-reviews",
+      "date": "2026-12-13T02:56:12Z",
+      "notes": ""
+    }
+  ],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
