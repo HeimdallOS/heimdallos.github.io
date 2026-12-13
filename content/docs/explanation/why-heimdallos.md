@@ -80,3 +80,24 @@ Today you manage the nodes with `talosctl`, which has its own configuration file
 ## What stays the same
 
 HeimdallOS keeps the Talos API and the machine configuration format compatible. You can move a cluster from Talos to HeimdallOS node by node and move it back the same way; the [migration guide](/docs/how-to/move-from-talos/) describes the steps. If something that works on Talos does not work on HeimdallOS, it is a bug, and the project wants to hear about it in the [issue tracker](https://github.com/HeimdallOS/heimdall/issues).
+
+
+### How configuration compatibility is checked
+
+The [machine configuration corpus](/docs/how-to/move-from-talos/#machine-configuration-compatibility-checks)
+checks ten synthetic configuration shapes with a built client and a separate
+booted QEMU node for each fixture. All ten passed against
+`v1.15.0-heimdall.1` on 13 December 2026; the
+[report](/reports/2026-12-13-config-corpus/) includes the run and recording.
+
+| Check | What the recorded result establishes |
+| --- | --- |
+| VIP, bonds, VLANs and KubeSpan | Configuration validation and API acceptance |
+| Custom CNI, disk encryption and extension service settings | Configuration validation and API acceptance |
+| JSON6902, strategic merge and multiple documents | Patch handling, validation and API acceptance |
+
+A relevant PR runs this check after its unit suite succeeds, and maintainers can
+repeat it with `workflow_dispatch`. The check fails on a rejected configuration.
+It does not establish that each configured feature operates correctly, or that
+an ecosystem tool can create and maintain a cluster. Those need their own live
+results; configuration acceptance alone is not evidence for them.

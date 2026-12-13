@@ -83,6 +83,48 @@ $ kubectl -n demo exec counter-0 -- cat /data/count /data/log
 
 Recording: [mig-2-workload.cast](mig-2-workload.cast).
 
+## Machine configuration compatibility checks
+
+The configuration corpus checks whether existing configuration shapes still validate
+with the HeimdallOS client and are accepted by a booted node. On 13 December 2026,
+all ten synthetic fixtures passed against the published `v1.15.0-heimdall.1`
+kernel and initramfs. These fixtures contain no customer data.
+
+| Fixture | Configuration covered | Client validation and node acceptance |
+| --- | --- | --- |
+| `vip` | Virtual IP on a network interface | Passed |
+| `bond` | Bond with two member interfaces | Passed |
+| `vlan` | VLAN interface | Passed |
+| `kubespan` | KubeSpan with explicit discovery settings | Passed |
+| `custom-cni` | Custom CNI configuration | Passed |
+| `encryption` | LUKS2 ephemeral-volume encryption settings | Passed |
+| `extensions` | Extension service configuration | Passed |
+| `json6902` | JSON6902 patch to the legacy document | Passed |
+| `strategic-merge` | Strategic merge patch | Passed |
+| `multi-document` | Hostname and resolver documents | Passed |
+
+The [workflow](https://github.com/HeimdallOS/heimdall/pull/120)
+builds the client, generates private test credentials, validates each fixture,
+and applies it to a separate maintenance-mode QEMU node. It destroys that node
+before testing the next fixture. A validation or API rejection fails the check.
+The fixtures use the 1.13 configuration contract to cover legacy Kubernetes
+fields, and include separate documents as well.
+
+This is an acceptance check. It does not prove network failover, installation of
+a CNI or extension image, encryption at rest, or Kubernetes readiness. The custom
+CNI URL and extension service are synthetic. Client command and ecosystem
+matrices require separate live tests.
+
+For relevant configuration, runtime, generator and corpus changes, the check runs
+after the PR unit workflow succeeds. It can also be started with
+`workflow_dispatch`; the recorded result below came from a manual run, not a cron
+trigger. The [report](/reports/2026-12-13-config-corpus/) lists every fixture and
+links to the [live run](https://github.com/HeimdallOS/heimdall/actions/runs/49064541586).
+
+![Configuration validation and acceptance on ten disposable nodes, at eight times speed](compat-corpus.gif)
+
+Recording: [compat-corpus.cast](compat-corpus.cast).
+
 ## Before you start
 
 Check that the cluster is healthy and find the version of every node. Move to HeimdallOS from the Talos release that HeimdallOS is built on or from the one before it, the same rule that applies to a Talos upgrade: HeimdallOS v1.15 accepts nodes that run Talos v1.14.
