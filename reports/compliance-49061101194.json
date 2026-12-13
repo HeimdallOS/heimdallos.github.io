@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "id": "compliance-49061101194",
+  "title": "Full Kubernetes conformance and admission checks on v1.15.0-heimdall.1",
+  "version": "v1.15.0-heimdall.1",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "e8bb4e4e47b3fde1b6d61b786f093d90bdc33d75",
+  "date": "2026-12-13T05:32:36Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49061101194"
+  ],
+  "notes": "Full Hydrophone run: 467 selected tests passed with no selected skips. All four admission probes passed. Benchmark findings remain failures. This run used separate Kubescape invocations; the later integration probe checks the combined invocation. DISA STIG and FIPS userspace verification did not run.",
+  "suites": [
+    {
+      "name": "compliance / check-evidence",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49061101194/job/150912630605",
+      "commit": "bd819074e8a80dfaa2e9787a4d5d092f6612e332",
+      "ref": "ci/compliance",
+      "date": "2026-12-13T03:21:46Z",
+      "notes": ""
+    },
+    {
+      "name": "compliance / Kubernetes conformance (Hydrophone)",
+      "status": "passed",
+      "passed": 467,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "tests",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49061101194/job/150912699676",
+      "commit": "e8bb4e4e47b3fde1b6d61b786f093d90bdc33d75",
+      "ref": "v1.15.0-heimdall.1",
+      "date": "2026-12-13T05:30:33Z",
+      "notes": "Full [Conformance] selection without exclusions; a skipped selected test fails the gate. Checked on 3 control planes and 2 workers in QEMU, Kubernetes v1.38.0-rc.1, installer ghcr.io/heimdallos/installer:v1.15.0-heimdall.1@sha256:e1edcddc8464acc9f30bdac6ade2c2dc05841cff71b9ff4031e91e0e9f4963b4."
+    },
+    {
+      "name": "compliance / Pod Security Standards",
+      "status": "passed",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "checks",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49061101194/job/150912699676",
+      "commit": "e8bb4e4e47b3fde1b6d61b786f093d90bdc33d75",
+      "ref": "v1.15.0-heimdall.1",
+      "date": "2026-12-13T05:30:33Z",
+      "notes": "Checks baseline enforcement, restricted warnings and explicit restricted admission. Checked on 3 control planes and 2 workers in QEMU, Kubernetes v1.38.0-rc.1, installer ghcr.io/heimdallos/installer:v1.15.0-heimdall.1@sha256:e1edcddc8464acc9f30bdac6ade2c2dc05841cff71b9ff4031e91e0e9f4963b4."
+    },
+    {
+      "name": "compliance / CIS Kubernetes Benchmark (kube-bench, cis-2.0)",
+      "status": "failed",
+      "passed": 74,
+      "failed": 22,
+      "skipped": 60,
+      "unit": "checks",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49061101194/job/150912699676",
+      "commit": "e8bb4e4e47b3fde1b6d61b786f093d90bdc33d75",
+      "ref": "v1.15.0-heimdall.1",
+      "date": "2026-12-13T05:30:33Z",
+      "notes": "77.1% of the checks that kube-bench decided passed. Skipped counts the warnings: checks that kube-bench cannot decide automatically and leaves for a person to review. The benchmark was written for clusters set up with kubeadm, so checks that look for files in kubeadm locations fail where HeimdallOS keeps the setting elsewhere. controlplane node compliance-controlplane-1 (master,controlplane,etcd,policies,node): 56 passed, 21 failed, 54 warnings; worker node compliance-worker-1 (node): 18 passed, 1 failed, 6 warnings. Checked on 3 control planes and 2 workers in QEMU, Kubernetes v1.38.0-rc.1, installer ghcr.io/heimdallos/installer:v1.15.0-heimdall.1@sha256:e1edcddc8464acc9f30bdac6ade2c2dc05841cff71b9ff4031e91e0e9f4963b4."
+    },
+    {
+      "name": "compliance / Kubescape: CIS Kubernetes Benchmark (cis-v1.12.0)",
+      "status": "failed",
+      "passed": 39,
+      "failed": 39,
+      "skipped": 53,
+      "unit": "controls",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49061101194/job/150912699676",
+      "commit": "e8bb4e4e47b3fde1b6d61b786f093d90bdc33d75",
+      "ref": "v1.15.0-heimdall.1",
+      "date": "2026-12-13T05:30:33Z",
+      "notes": "Compliance score 39.1%, as Kubescape computes it from the resources that pass each control. Counts are controls. A control is skipped when it needs a manual review or applies to nothing in the cluster. Checked on 3 control planes and 2 workers in QEMU, Kubernetes v1.38.0-rc.1, installer ghcr.io/heimdallos/installer:v1.15.0-heimdall.1@sha256:e1edcddc8464acc9f30bdac6ade2c2dc05841cff71b9ff4031e91e0e9f4963b4."
+    },
+    {
+      "name": "compliance / Kubescape: MITRE ATT&CK",
+      "status": "failed",
+      "passed": 12,
+      "failed": 12,
+      "skipped": 2,
+      "unit": "controls",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49061101194/job/150912699676",
+      "commit": "e8bb4e4e47b3fde1b6d61b786f093d90bdc33d75",
+      "ref": "v1.15.0-heimdall.1",
+      "date": "2026-12-13T05:30:33Z",
+      "notes": "Compliance score 73.7%, as Kubescape computes it from the resources that pass each control. Counts are controls. A control is skipped when it needs a manual review or applies to nothing in the cluster. Checked on 3 control planes and 2 workers in QEMU, Kubernetes v1.38.0-rc.1, installer ghcr.io/heimdallos/installer:v1.15.0-heimdall.1@sha256:e1edcddc8464acc9f30bdac6ade2c2dc05841cff71b9ff4031e91e0e9f4963b4."
+    },
+    {
+      "name": "compliance / Kubescape: NSA-CISA Kubernetes Hardening Guidance",
+      "status": "failed",
+      "passed": 9,
+      "failed": 15,
+      "skipped": 2,
+      "unit": "controls",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49061101194/job/150912699676",
+      "commit": "e8bb4e4e47b3fde1b6d61b786f093d90bdc33d75",
+      "ref": "v1.15.0-heimdall.1",
+      "date": "2026-12-13T05:30:33Z",
+      "notes": "Compliance score 65.1%, as Kubescape computes it from the resources that pass each control. Counts are controls. A control is skipped when it needs a manual review or applies to nothing in the cluster. Checked on 3 control planes and 2 workers in QEMU, Kubernetes v1.38.0-rc.1, installer ghcr.io/heimdallos/installer:v1.15.0-heimdall.1@sha256:e1edcddc8464acc9f30bdac6ade2c2dc05841cff71b9ff4031e91e0e9f4963b4."
+    }
+  ],
+  "evidence": [
+    {
+      "name": "49061101194: hydrophone/e2e.log",
+      "link": "/reports/evidence/49061101194/hydrophone/e2e.log"
+    },
+    {
+      "name": "49061101194: hydrophone/junit_01.xml",
+      "link": "/reports/evidence/49061101194/hydrophone/junit_01.xml"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "Pod Security admission defaults",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/how-to/compliance-checks/pss.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49061101194",
+      "notes": "Four server-side dry-run probes passed; temporary namespace removed."
+    }
+  ],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
