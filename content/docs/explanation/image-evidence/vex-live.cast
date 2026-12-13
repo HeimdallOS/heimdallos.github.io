@@ -1,0 +1,6 @@
+{"version": 2, "width": 80, "height": 24, "timestamp": 1797150773, "env": {"SHELL": null, "TERM": null}}
+[0.08958, "o", "\u001b]11;?\u001b\\\u001b[6n"]
+[25.015259, "o", "reviewed VEX: Grype exit 0\r\n"]
+[25.063443, "o", "\u001b]11;?\u001b\\\u001b[6n"]
+[50.254449, "o", "wrong-digest VEX: Grype exit 2\r\n"]
+[59.049807, "o", "Trivy reviewed imager: exit 0\r\n"]
