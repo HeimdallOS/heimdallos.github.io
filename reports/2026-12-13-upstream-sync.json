@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "id": "2026-12-13-upstream-sync",
+  "title": "Upstream sync: classifier and proposal tests",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "1a21fd71ccd402fe14eef89c4a9e3000927f3212",
+  "date": "2026-12-13T03:08:43Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49059826013"
+  ],
+  "notes": "Thirteen Git/API tests in GitHub Actions. Live pod main dry-run found three clean and three review-required commits. No OS image was booted by this workflow.",
+  "suites": [
+    {
+      "name": "heimdall-upstream / sync",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49059826013/job/150908509978",
+      "commit": "1a21fd71ccd402fe14eef89c4a9e3000927f3212",
+      "ref": "ci/w3-sync",
+      "date": "2026-12-13T03:06:56Z",
+      "notes": ""
+    },
+    {
+      "name": "unit tests",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "QEMU cluster tests",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "Kubernetes conformance",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "upgrade and rollback",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "govulncheck",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "osv-scanner",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "CodeQL",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "Main upstream inventory",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/project/upstream-sync/main-dry-run.cast",
+      "link": "https://heimdallos.github.io/docs/project/upstream-sync/",
+      "notes": "Live dev pod run: three clean, three requiring review; no changes published."
+    }
+  ],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
