@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "kernel-extension-layout-49072702678",
+  "title": "Kernel extension: corrected license layout",
+  "version": "kernel-candidate",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "296c501b20798bcb23201e30c5fdd2c806061115",
+  "date": "2026-12-13T05:42:16Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49072702678"
+  ],
+  "notes": "The original arm64 extension signature was verified. Only the GPL notice moved from /usr/share/licenses to the allowed /usr/local/share/licenses prefix. Module directories compared identical, the existing module signature verified, and the corrected container was signed and verified with cosign. No module private key was used. Kernel compilation and boot were not part of this run.",
+  "suites": [
+    {
+      "name": "kernel-candidate / repack",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49072702678/job/150949712845",
+      "commit": "296c501b20798bcb23201e30c5fdd2c806061115",
+      "ref": "ci/w3-kernel-dispatch",
+      "date": "2026-12-13T05:40:00Z",
+      "notes": ""
+    }
+  ],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

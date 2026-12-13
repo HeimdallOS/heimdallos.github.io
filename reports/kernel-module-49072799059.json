@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "kernel-module-49072799059",
+  "title": "Kernel module boot: no serial result before timeout",
+  "version": "kernel-candidate",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "839d7353e90373107544ebc62f56bb700fb2e376",
+  "date": "2026-12-13T05:59:30Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49072799059"
+  ],
+  "notes": "Package signatures and the module signature were verified. The minimal QEMU guest produced no serial output and the host timeout expired after ten minutes. No module-loading or rejection outcome was recorded. The next harness revision uses an explicit serial file, no terminal input, early console output and a conservative generic ARM CPU model.",
+  "suites": [
+    {
+      "name": "kernel-module-candidate / boot",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49072799059/job/150950003901",
+      "commit": "839d7353e90373107544ebc62f56bb700fb2e376",
+      "ref": "feat/w3-kernel",
+      "date": "2026-12-13T05:54:45Z",
+      "notes": ""
+    }
+  ],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

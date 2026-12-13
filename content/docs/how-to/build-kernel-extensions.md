@@ -8,7 +8,7 @@ status: draft
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <!-- Copyright The HeimdallOS Authors. -->
 
-A module extension must use the exact kernel build tree and a signing identity that kernel trusts. The candidate template builds v4l2loopback v0.15.4, strips its debugging information, signs the module, checks the appended signature and packages a system extension. This page is awaiting a completed native extension build and runtime loading evidence; it is not an installation recommendation.
+A module extension must use the exact kernel build tree and a signing identity that kernel trusts. The candidate template builds v4l2loopback v0.15.4, strips its debugging information, signs the module, checks the appended signature and packages a system extension. The recorded arm64 candidate compiled and passed module-loading checks in a minimal QEMU guest. Full image and physical-board acceptance remain separate; this is not a production installation recommendation.
 
 ## Prerequisites
 
@@ -37,9 +37,11 @@ Use the resulting `kernel.release`, configuration, `Module.symvers`, certificate
 
 The [recorded signing helper checks](/docs/explanation/our-kernel/) exercise ephemeral fallback, enrolled identities and rejection of invalid inputs. The module verifier checks the appended signature against the exact public certificate; its tests reject a different signer, modified bytes and missing or truncated signatures.
 
-A separate `kernel-module-candidate` workflow can verify the published SDK and extension by immutable digest and boot a minimal QEMU guest without recompiling the kernel. It requires the signed module to load and unsigned and wrong-key copies to be rejected. No successful runtime result is recorded yet.
+A separate `kernel-module-candidate` workflow can verify the published SDK and extension by immutable digest and boot a minimal QEMU guest without recompiling the kernel. It requires the signed module to load and unsigned and wrong-key copies to be rejected. The [recorded arm64 run](/reports/kernel-module-49074370136/) passed all three checks with kernel `7.3.8-heimdall` and QEMU 8.2.2. The earlier attempt timed out without serial output; the retry used the same packages with a revised console harness.
 
-Runtime acceptance remains separate: boot the exact candidate kernel, load the signed extension, then verify rejection of unsigned and differently signed copies. A valid signature alone does not prove that the module loads or functions.
+![Signed module loading and rejection checks](/docs/explanation/our-kernel/arm64-module-boot.gif)
+
+Download the [terminal recording](/docs/explanation/our-kernel/arm64-module-boot.cast) and [guest serial log](/docs/explanation/our-kernel/arm64-module-boot.log). The test loads and unloads v4l2loopback; it does not test video streaming or a complete HeimdallOS installation. Use the matching [kernel, SDK and corrected extension references](/docs/explanation/our-kernel/arm64-references.txt).
 
 ## Undo
 

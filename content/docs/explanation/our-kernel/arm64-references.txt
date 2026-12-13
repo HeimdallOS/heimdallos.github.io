@@ -1,0 +1,3 @@
+ghcr.io/heimdallos/kernel@sha256:76a2d0e9345da62d9cdc6322590facfda1a3ada0edf74c49b4672d5030f4f806
+ghcr.io/heimdallos/kernel-sdk@sha256:cd7f81027f3dacedc41e0ce53df0c909ffd30e6a12314cff2806ed13f2d321f7
+ghcr.io/heimdallos/extensions/v4l2loopback@sha256:2aaba056e740e16fb3e5f4b93f6cc63bc34ed5b2af814ad3a28bfa6a56f54940

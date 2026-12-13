@@ -37,9 +37,40 @@ The [first arm64 attempt](/reports/kernel-candidate-49062244355/) stopped at Bui
 
 The [board-profile CI report](/reports/kernel-board-ci-49065957099/) records separate failures in existing Go tests whose expected error wording differs from implementation. Those are not kernel or board boot results.
 
+## Recorded arm64 build
+
+The [native arm64 run](/reports/kernel-candidate-49064209640/) built `7.3.8-heimdall` twice without reusing the first build's compilation cache. The installed files matched. The example module compiled, its appended signature verified, and the kernel, SDK and extension packages were published publicly with verified cosign signatures.
+
+![Final kernel package export](arm64-build.gif)
+
+This is the final 12 seconds of the first build, with its original output and timing. Download the [excerpt recording](arm64-build.cast) or the [complete recording, compressed](arm64-build-full.cast.gz).
+
+The initial extension put its GPL notice in a path the system-extension validator does not allow. A [separate layout correction](/reports/kernel-extension-layout-49072702678/) moved only that notice to `/usr/local/share/licenses`, preserved the signed module bytes, verified the module signature and signed the corrected container. Use the corrected extension in the [arm64 package references](arm64-references.txt); the [original references](arm64-original-references.txt) are retained as historical evidence, not installation instructions.
+
+The [public module certificate](arm64-module-certificate.pem) has SHA-256 fingerprint:
+
+```text
+61e90eabe5a323da9c6bd6a392e6cc16af7b6fdc24f060d4c51cef8e3c26a31a
+```
+
+It belongs to this ephemeral arm64 build. It is not a persistent release identity and cannot sign another module.
+
+## Verify the package publisher
+
+For the recorded arm64 kernel, require the producer's exact workflow identity as well as the GitHub OIDC issuer:
+
+```bash
+KERNEL_REFERENCE=ghcr.io/heimdallos/kernel@sha256:76a2d0e9345da62d9cdc6322590facfda1a3ada0edf74c49b4672d5030f4f806
+cosign verify "$KERNEL_REFERENCE" \
+  --certificate-identity 'https://github.com/HeimdallOS/heimdall/.github/workflows/heimdall-kernel.yaml@refs/heads/feat/w3-kernel' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+```
+
+That historical identity includes the candidate branch. Do not substitute `main` for a signature produced on another ref. A later combined architecture index has its own publishing workflow and signature; verify the identity recorded for that index. Package verification does not replace module-loading or hardware tests.
+
 ## Release gates
 
-The candidate needs successful native builds, a comparison of two clean builds, module loading and rejection checks, and a generic arm64 QEMU boot. Before it becomes the default, the QEMU integration suite, scenarios and the security stand must also pass on that exact kernel. Raspberry Pi hardware acceptance is separate: **needs: Raspberry Pi 5 boards**. A QEMU virt result cannot establish Pi firmware, Ethernet or storage compatibility.
+The arm64 native builds, file comparison and cryptographic checks have passed. The [minimal arm64 QEMU guest](/reports/kernel-module-49074370136/) also loaded the signed module and rejected unsigned and wrong-key copies. Native amd64 and a generic arm64 image boot still need their own results. Before it becomes the default, the QEMU integration suite, scenarios and the security stand must also pass on that exact kernel. Raspberry Pi hardware acceptance is separate: **needs: Raspberry Pi 5 boards**. A QEMU virt result cannot establish Pi firmware, Ethernet or storage compatibility.
 
 ## Frequently asked questions
 
