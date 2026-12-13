@@ -1,0 +1,10 @@
+{"version": 2, "width": 120, "height": 40, "timestamp": 1796995963, "env": {"SHELL": "/bin/bash", "TERM": "tmux-256color"}}
+[0.010811, "o", "$ kubectl -n kube-system get daemonsets\r\n"]
+[0.787238, "o", "NAME           DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE\r\nkube-flannel   4         4         4       4            4           <none>          6m53s\r\nkube-proxy     4         4         4       4            4           <none>          6m52s\r\n"]
+[0.797973, "o", "\r\n"]
+[1.405185, "o", "$ talosctl -n 10.5.0.2 get machineconfig v1alpha1 -o jsonpath='{.spec}' | grep -B1 -A3 'kind: KubeFlannelCNIConfig'\r\n"]
+[2.633376, "o", "apiVersion: v1alpha1\r\nkind: KubeFlannelCNIConfig\r\nbackendType: vxlan\r\nbackendPort: 4789\r\n---\r\n"]
+[2.643145, "o", "\r\n"]
+[3.24934, "o", "$ talosctl -n 10.5.0.2 get machineconfig v1alpha1 -o jsonpath='{.spec}' | grep -A3 'kind: KubeProxyConfig'\r\n"]
+[4.201384, "o", "kind: KubeProxyConfig\r\nimage: registry.k8s.io/kube-proxy:v1.38.0-rc.1\r\nconfig: {}\r\n---\r\n"]
+[4.208794, "o", "\r\n"]

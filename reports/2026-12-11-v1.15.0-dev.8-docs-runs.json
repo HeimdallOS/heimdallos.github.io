@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "2026-12-11-v1.15.0-dev.8-docs-runs",
+  "title": "Documentation runs: first cluster and migration from Talos",
+  "version": "v1.15.0-dev.8",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "11b437f84167fa0a5ae7b957d68d5b38a73a14ff",
+  "date": "2026-12-11T13:26:21Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/48755981729"
+  ],
+  "notes": "Scenarios run by hand for the documentation on an Ubuntu 26.04 virtual machine (8 vCPU, 16 GB, nested virtualization) with QEMU nodes booted by BIOS. talosctl v1.15.0-rc.0 and v1.14.8 from the Talos releases. The test build's images are private, so the nodes pulled them through an authenticated registry mirror. The unit tests and security scans of this commit are not part of this report.",
+  "suites": [],
+  "scenarios": [
+    {
+      "name": "Create a cluster of 1 control plane and 1 worker in QEMU from the HeimdallOS boot images",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/tutorials/first-cluster/cluster.cast",
+      "link": "https://heimdallos.github.io/docs/tutorials/first-cluster/",
+      "notes": "Both nodes Ready as HeimdallOS v1.15.0-dev.8, all kube-system pods Running, no discovery endpoint configured, cluster destroyed cleanly."
+    },
+    {
+      "name": "Upgrade a Talos v1.14.8 cluster (3 control planes, 1 worker, KubeSpan) to HeimdallOS node by node under load",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/mig-4-upgrade-cp1.cast",
+      "link": "https://heimdallos.github.io/docs/how-to/move-from-talos/",
+      "notes": "Four upgrades with talosctl upgrade --image ghcr.io/heimdallos/installer:v1.15.0-dev.8. A probe answered 1,390 of 1,390 requests over the whole run; etcd kept its three members; the StatefulSet resumed from 653 on its local volume after the worker upgrade."
+    },
+    {
+      "name": "Switch discovery of the migrated cluster to the in-cluster recipe",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/mig-6-discovery.cast",
+      "link": "https://heimdallos.github.io/docs/how-to/move-from-talos/#switch-discovery-to-the-cluster-itself",
+      "notes": "Passed with the old endpoint kept until the static pods ran. The first attempt, which replaced the endpoint at once as the recipe describes, cut the patched nodes off from their KubeSpan peers: HeimdallOS/heimdall#54."
+    },
+    {
+      "name": "Move one control plane node back to Talos v1.14.8",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/how-to/move-from-talos/mig-7-back.cast",
+      "link": "https://heimdallos.github.io/docs/how-to/move-from-talos/#go-back-to-talos",
+      "notes": "Upgrade to the Image Factory installer of v1.14.8. The node kept its etcd membership and rejoined KubeSpan within a minute; no failed probe request."
+    }
+  ],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

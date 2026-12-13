@@ -1,36 +1,121 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://heimdallos.github.io/reports/schema.json",
-  "title": "HeimdallOS test report, format version 1",
+  "title": "HeimdallOS test and verification report, format version 1",
   "type": "object",
-  "required": ["schema", "id", "version", "commit", "date", "suites", "scenarios", "coverage"],
+  "required": [
+    "schema",
+    "id",
+    "version",
+    "commit",
+    "date",
+    "suites",
+    "scenarios",
+    "coverage"
+  ],
   "properties": {
-    "schema": {"const": 1},
-    "id": {"type": "string", "pattern": "^[A-Za-z0-9._-]+$"},
-    "title": {"type": "string"},
-    "version": {"type": "string"},
-    "repository": {"type": "string"},
-    "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
-    "date": {"type": "string", "format": "date-time"},
-    "runs": {"type": "array", "items": {"type": "string", "format": "uri"}},
-    "notes": {"type": "string"},
+    "schema": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]+$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "repository": {
+      "type": "string"
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "runs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      }
+    },
+    "notes": {
+      "type": "string"
+    },
     "suites": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["name", "status"],
+        "required": [
+          "name",
+          "status"
+        ],
         "properties": {
-          "name": {"type": "string"},
-          "status": {"enum": ["passed", "failed", "skipped", "cancelled", "in-progress", "not-run"]},
-          "passed": {"type": ["integer", "null"], "minimum": 0},
-          "failed": {"type": ["integer", "null"], "minimum": 0},
-          "skipped": {"type": ["integer", "null"], "minimum": 0},
-          "unit": {"type": "string"},
-          "link": {"type": ["string", "null"], "format": "uri"},
-          "commit": {"type": "string"},
-          "ref": {"type": "string"},
-          "date": {"type": ["string", "null"]},
-          "notes": {"type": "string"}
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "passed",
+              "failed",
+              "skipped",
+              "cancelled",
+              "in-progress",
+              "not-run"
+            ]
+          },
+          "passed": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "failed": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "skipped": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "unit": {
+            "type": "string"
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "commit": {
+            "type": "string"
+          },
+          "ref": {
+            "type": "string"
+          },
+          "date": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
         }
       }
     },
@@ -38,22 +123,160 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["name", "verdict"],
+        "required": [
+          "name",
+          "verdict"
+        ],
         "properties": {
-          "name": {"type": "string"},
-          "verdict": {"enum": ["pass", "fail", "not-run"]},
-          "recording": {"type": ["string", "null"], "format": "uri"},
-          "link": {"type": ["string", "null"]},
-          "notes": {"type": "string"}
+          "name": {
+            "type": "string"
+          },
+          "verdict": {
+            "enum": [
+              "pass",
+              "fail",
+              "not-run"
+            ]
+          },
+          "recording": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
         }
       }
     },
     "coverage": {
       "type": "object",
-      "required": ["percent"],
+      "required": [
+        "percent"
+      ],
       "properties": {
-        "percent": {"type": ["number", "null"], "minimum": 0, "maximum": 100},
-        "link": {"type": ["string", "null"], "format": "uri"}
+        "percent": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "link": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        }
+      }
+    },
+    "kind": {
+      "enum": [
+        "tests",
+        "verification"
+      ],
+      "default": "tests"
+    },
+    "verification": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "target",
+          "spec",
+          "config",
+          "expect",
+          "outcome"
+        ],
+        "properties": {
+          "target": {
+            "type": "string"
+          },
+          "spec": {
+            "type": "string"
+          },
+          "config": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "invariants": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "expect": {
+            "enum": [
+              "hold",
+              "violation"
+            ]
+          },
+          "expectedInvariant": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "outcome": {
+            "enum": [
+              "hold",
+              "violation",
+              "error"
+            ]
+          },
+          "violated": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "trace": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "statesGenerated": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "distinctStates": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "depth": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "seconds": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          }
+        }
       }
     }
   }

@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright The HeimdallOS Authors.
+#
+# Pages that moved or were removed. Each key is an old path on the site, each
+# value is where a reader of that path should go: a path on this site or a full
+# URL. scripts/build.py writes a small HTML page at every old path that sends
+# the browser on with a canonical link and a meta refresh, and
+# scripts/check-links.py fails when a URL from the published sitemap
+# disappears without an entry here.
+
+# HeimdallOS removed the hypervisor that Talos 1.15 added, together with its
+# configuration documents (HeimdallOS/heimdall#29). The roadmap explains why
+# and how virtual machines come back as an optional extension.
+/docs/reference/configuration/hypervisor/: https://github.com/HeimdallOS/heimdall/blob/main/ROADMAP.md#9-virtual-machines-as-an-optional-extension
+/docs/reference/configuration/hypervisor/contentlibraryconfig/: https://github.com/HeimdallOS/heimdall/blob/main/ROADMAP.md#9-virtual-machines-as-an-optional-extension
+/docs/reference/configuration/hypervisor/virtualmachineconfig/: https://github.com/HeimdallOS/heimdall/blob/main/ROADMAP.md#9-virtual-machines-as-an-optional-extension
+/docs/reference/configuration/hypervisor/virtualmachineprofileconfig/: https://github.com/HeimdallOS/heimdall/blob/main/ROADMAP.md#9-virtual-machines-as-an-optional-extension
+/docs/reference/configuration/storage/storagepoolconfig/: https://github.com/HeimdallOS/heimdall/blob/main/ROADMAP.md#9-virtual-machines-as-an-optional-extension
