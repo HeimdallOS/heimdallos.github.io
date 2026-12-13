@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "kernel-board-ci-49065957099",
+  "title": "Kernel board profile: baseline CI failures",
+  "version": "kernel-candidate",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "1ab86bb27e56be24a79f0777cd7dcdea4630657d",
+  "date": "2026-12-13T04:52:29Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49065957099"
+  ],
+  "notes": "The board-profile PR has no Go changes. Existing unit tests failed on inconsistent naming/error messages in TestLogsVirtualMachineKindUnsupported, TestWorkloadResourceKubeletConflict and TestValidateKubernetesVersions. This is not a kernel build, image-structure result or hardware boot. Those checks remain pending.",
+  "suites": [
+    {
+      "name": "build-and-test / build",
+      "status": "failed",
+      "passed": 348,
+      "failed": 3,
+      "skipped": 22,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49065957099/job/150928216072",
+      "commit": "1ab86bb27e56be24a79f0777cd7dcdea4630657d",
+      "ref": "feat/w3-kernel-boards",
+      "date": "2026-12-13T04:31:21Z",
+      "notes": "Skipped packages have no test files."
+    }
+  ],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

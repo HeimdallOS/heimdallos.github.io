@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "id": "kernel-board-49076497653",
+  "title": "Pi 5 image structure and generic arm64 QEMU boot passed",
+  "version": "kernel-candidate",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "4ff8ce59ff7fb4eae446b2f6e5ebdc8a32f68735",
+  "date": "2026-12-13T07:39:02Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49076497653"
+  ],
+  "notes": "Built imager v1.15.0-kernel.49076497653 with Linux 7.3.8-heimdall and the final signed v4l2loopback extension. Assembled Pi and generic virt raw images, validated Pi 5/CM5 device trees, U-Boot and arm64 EFI loader, and booted the generic image to the maintenance API certificate stage in QEMU. Compressed raw images and checksums are workflow artifacts. This does not establish physical Pi or CM5 boot, peripheral operation, a healthy Kubernetes cluster, or release acceptance. needs: Raspberry Pi 5 boards.",
+  "suites": [
+    {
+      "name": "raspberrypi-candidate / images",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49076497653/job/150961632940",
+      "commit": "4ff8ce59ff7fb4eae446b2f6e5ebdc8a32f68735",
+      "ref": "ci/w3-kernel-dispatch",
+      "date": "2026-12-13T06:35:52Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

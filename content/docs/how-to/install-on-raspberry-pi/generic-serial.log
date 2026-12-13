@@ -1,0 +1,809 @@
+UEFI firmware (version 2024.02-2ubuntu0.10 built at 15:40:28 on Sep 23 2026)
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x1,0x0)
+BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x1,0x0)
+ [1m[37m[40m[0m[37m[40m[2J[01;01H[24;04H[1m[30m[47m[0m[30m[47m                 HeimdallOS (v1.15.0-kernel.49076497653)                 [25;04H[1m[37m[40m[0m[37m[40m   HeimdallOS (v1.15.0-kernel.49076497653) (Reset to maintenance mode)   [26;04H[1m[37m[40m[0m[37m[40m                     Reboot Into Firmware Interface                      [28;01H[1m[37m[40m[0m[37m[40m                                  Boot in 10s.                                 [27;01H[1m[37m[40m[0m[37m[40m%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%[28;01H[1m[37m[40m[0m[37m[40m                                  Boot in 9s.                                  [27;01H[1m[37m[40m[0m[37m[40m%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%[28;01H[1m[37m[40m[0m[37m[40m                                  Boot in 8s.                                  [27;01H[1m[37m[40m[0m[37m[40m%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%[28;01H[1m[37m[40m[0m[37m[40m                                  Boot in 7s.                                  [27;01H[1m[37m[40m[0m[37m[40m%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%[28;01H[1m[37m[40m[0m[37m[40m                                  Boot in 6s.                                  [27;01H[1m[37m[40m[0m[37m[40m%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%[28;01H[1m[37m[40m[0m[37m[40m                                  Boot in 5s.                                  [27;01H[1m[37m[40m[0m[37m[40m%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%[28;01H[1m[37m[40m[0m[37m[40m                                  Boot in 4s.                                  [27;01H[1m[37m[40m[0m[37m[40m%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%[28;01H[1m[37m[40m[0m[37m[40m                                  Boot in 3s.                                  [27;01H[1m[37m[40m[0m[37m[40m%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%[28;01H[1m[37m[40m[0m[37m[40m                                  Boot in 2s.                                  [27;01H[1m[37m[40m[0m[37m[40m%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%[28;01H[1m[37m[40m[0m[37m[40m                                  Boot in 1s.                                  [27;01H[1m[37m[40m[0m[37m[40m%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%[1m[37m[40m[0m[37m[40m[2J[01;01H[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x410fd083]
+[    0.000000] Linux version 7.3.8-heimdall (heimdall@builder) (clang version 23.1.7, LLD 23.1.7) #1 SMP PREEMPT_DYNAMIC 2026-12-09 05:21:34
+[    0.000000] KASLR disabled due to lack of seed
+[    0.000000] earlycon: pl11 MMIO32:0x0000000009000000 (options '')
+[    0.000000] printk: legacy bootconsole [pl11] enabled
+[    0.000000] efi: EFI v2.7 by Ubuntu distribution of EDK II
+[    0.000000] efi: SMBIOS 3.0=0xffed0000 MEMATTR=0xfeb51418 ACPI 2.0=0xfc760018 INITRD=0xfcb43118 MEMRESERVE=0xfcb42f98 
+[    0.000000] ACPI: Early table checksum verification disabled
+[    0.000000] ACPI: RSDP 0x00000000FC760018 000024 (v02 BOCHS )
+[    0.000000] ACPI: XSDT 0x00000000FC76FE98 000064 (v01 BOCHS  BXPC     00000001      01000013)
+[    0.000000] ACPI: FACP 0x00000000FC76FA98 000114 (v06 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: DSDT 0x00000000FC767518 001468 (v02 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: APIC 0x00000000FC76FC18 0000FC (v04 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: PPTT 0x00000000FC76FD98 000060 (v02 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: GTDT 0x00000000FC76D898 000060 (v02 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: MCFG 0x00000000FC76FF98 00003C (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: SPCR 0x00000000FC76E818 000050 (v02 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: DBG2 0x00000000FC76E898 000057 (v00 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: IORT 0x00000000FC76E418 000080 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: SPCR: console: pl011,mmio32,0x9000000,9600
+[    0.000000] NUMA: Faking a node at [mem 0x0000000040000000-0x00000000ffffffff]
+[    0.000000] NODE_DATA(0) allocated [mem 0xff647a00-0xff64cfff]
+[    0.000000] cma: Reserved 16 MiB at 0x00000000fda00000
+[    0.000000] psci: probing for conduit method from ACPI.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: Trusted OS migration not required
+[    0.000000] psci: SMC Calling Convention v1.0
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000040000000-0x00000000ffffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   empty
+[    0.000000]   Device   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x00000000fc76ffff]
+[    0.000000]   node   0: [mem 0x00000000fc770000-0x00000000fcb3ffff]
+[    0.000000]   node   0: [mem 0x00000000fcb40000-0x00000000ffe1ffff]
+[    0.000000]   node   0: [mem 0x00000000ffe20000-0x00000000ffeaffff]
+[    0.000000]   node   0: [mem 0x00000000ffeb0000-0x00000000ffebffff]
+[    0.000000]   node   0: [mem 0x00000000ffec0000-0x00000000fffdffff]
+[    0.000000]   node   0: [mem 0x00000000fffe0000-0x00000000ffffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x00000000ffffffff]
+[    0.000000] percpu: Embedded 58 pages/cpu s111064 r8192 d118312 u237568
+[    0.000000] Detected PIPT I-cache on CPU0
+[    0.000000] CPU features: detected: Spectre-v2
+[    0.000000] CPU features: detected: Spectre-v3a
+[    0.000000] CPU features: detected: Spectre-v4
+[    0.000000] CPU features: detected: Spectre-BHB
+[    0.000000] CPU features: detected: ARM erratum 1742098
+[    0.000000] CPU features: detected: ARM errata 1165522, 1319367, or 1530923
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: talos.platform=metal console=ttyAMA0,115200 slab_nomerge pti=on consoleblank=0 printk.devkmsg=on selinux=1 module.sig_enforce=1 proc_mem.force_override=never earlycon=pl011,mmio32,0x09000000
+[    0.000000] Unknown kernel command line parameters "pti=on selinux=1", will be passed to user space.
+[    0.000000] printk: log buffer data + meta data: 262144 + 1114112 = 1376256 bytes
+[    0.000000] Dentry cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size adjusted to 3MB
+[    0.000000] software IO TLB: area num 2.
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size roundup to 4MB
+[    0.000000] software IO TLB: mapped [mem 0x00000000fa400000-0x00000000fa800000] (4MB)
+[    0.000000] Fallback order for Node 0: 0 
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 786432
+[    0.000000] Policy zone: DMA
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.000000] allocated 6291456 bytes of page_ext
+[    0.000000] ftrace: allocating 91529 entries in 358 pages
+[    0.000000] ftrace: allocated 358 pages with 5 groups
+[    0.000000] Dynamic Preempt: lazy
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=4096 to nr_cpu_ids=2.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Rude variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[    0.000000] RCU Tasks: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.000000] RCU Tasks Rude: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv2m: ACPI overriding V2M MSI_TYPER (base:80, num:64)
+[    0.000000] GICv2m: range[mem 0x08020000-0x08020fff], SPI[80:143]
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.000000] arch_timer: cp15 timer running at 62.50MHz (virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+[    0.000055] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+[    0.006471] kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+[    0.015873] Console: colour dummy device 80x25
+[    0.020239] ACPI: Core revision 20260408
+[    0.027444] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
+[    0.027899] pid_max: default: 32768 minimum: 301
+[    0.040456] Yama: becoming mindful.
+[    0.040901] SELinux:  Initializing.
+[    0.054330] LSM support for eBPF active
+[    0.055098] landlock: Up and running.
+[    0.060283] VFS: Disk quotas dquot_6.6.0
+[    0.060844] VFS: Dquot-cache hash table entries: 512 (4096 bytes)
+[    0.061681] Mount-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.061976] Mountpoint-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.075813] VFS: Finished mounting rootfs on nullfs
+[    0.128074] rcu: Hierarchical SRCU implementation.
+[    0.128337] rcu: 	Max phase no-delay instances is 1000.
+[    0.130475] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.136139] Remapping and enabling EFI services.
+[    0.139441] smp: Bringing up secondary CPUs ...
+[    0.147728] Detected PIPT I-cache on CPU1
+[    0.148864] CPU1: Booted secondary processor 0x0000000001 [0x410fd083]
+[    0.152351] smp: Brought up 1 node, 2 CPUs
+[    0.152833] SMP: Total of 2 processors activated.
+[    0.152983] CPU: All CPU(s) started at EL1
+[    0.153372] CPU features: detected: 32-bit EL0 Support
+[    0.153556] CPU features: detected: 32-bit EL1 Support
+[    0.153742] CPU features: detected: CRC32 instructions
+[    0.154047] CPU features: detected: PMUv3
+[    0.165657] alternatives: applying system-wide alternatives
+[    0.175057] CPU features: emulated: Privileged Access Never (PAN) using TTBR0_EL1 switching
+[    0.198269] Memory: 2880544K/3145728K available (34432K kernel code, 7294K rwdata, 21512K rodata, 5184K init, 9900K bss, 235048K reserved, 16384K cma-reserved)
+[    0.231401] devtmpfs: initialized
+[    0.261931] posixtimers hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    0.262896] futex hash table entries: 512 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).
+[    0.267375] 13104 pages in range for non-PLT usage
+[    0.267490] 504624 pages in range for PLT usage
+[    0.289745] DMI: SMBIOS 3.0.0 present.
+[    0.292728] DMI: QEMU QEMU Virtual Machine, BIOS 2024.02-2ubuntu0.10 09/23/2026
+[    0.293365] DMI: Memory slots populated: 1/1
+[    0.316605] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.333012] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.334423] audit: initializing netlink subsys (disabled)
+[    0.338961] audit: type=2000 audit(0.308:1): state=initialized audit_enabled=0 res=1
+[    0.471545] thermal_sys: Registered thermal governor 'step_wise'
+[    0.471658] thermal_sys: Registered thermal governor 'user_space'
+[    0.472747] cpuidle: using governor ladder
+[    0.473339] cpuidle: using governor menu
+[    0.476240] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.477299] ASID allocator initialised with 65536 entries
+[    0.483117] acpiphp: ACPI Hot Plug PCI Controller Driver version: 0.5
+[    0.486296] Serial: AMBA PL011 UART driver
+[    0.509401] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.509685] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.509843] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    0.509984] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[    0.510118] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.510259] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.510394] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    0.510547] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    0.551233] ACPI: Added _OSI(Module Device)
+[    0.551458] ACPI: Added _OSI(Processor Device)
+[    0.551598] ACPI: Added _OSI(Processor Aggregator Device)
+[    0.564710] ACPI: 1 ACPI AML tables successfully acquired and loaded
+[    0.570848] ACPI: \_SB_: platform _OSC: OS support mask [006e6efe]
+[    0.572886] ACPI: Interpreter enabled
+[    0.573073] ACPI: Using GIC for interrupt routing
+[    0.574796] ACPI: MCFG table detected, 1 entries
+[    0.609136] ACPI: CPU0 has been hot-added
+[    0.610349] ACPI: CPU1 has been hot-added
+[    0.621236] ARMH0011:00: ttyAMA0 MMIO32:0x0000000009000000 (irq = 12, base_baud = 0) is a SBSA
+[    0.622846] printk: console [ttyAMA0] enabled
+[    0.622846] printk: console [ttyAMA0] enabled
+[    0.624024] printk: legacy bootconsole [pl11] disabled
+[    0.624024] printk: legacy bootconsole [pl11] disabled
+[    0.657212] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
+[    0.658919] acpi PNP0A08:00: _OSC: OS supports [ExtendedConfig ASPM ClockPM Segments MSI EDR HPX-Type3]
+[    0.665680] acpi PNP0A08:00: _OSC: platform does not support [LTR DPC]
+[    0.666573] acpi PNP0A08:00: _OSC: OS now controls [PCIeHotplug SHPCHotplug PME AER PCIeCapability]
+[    0.670016] acpi PNP0A08:00: ECAM area [mem 0x4010000000-0x401fffffff] reserved by PNP0C02:00
+[    0.670458] acpi PNP0A08:00: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
+[    0.671367] ACPI: Remapped I/O 0x000000003eff0000 to [io  0x0000-0xffff window]
+[    0.675128] PCI host bridge to bus 0000:00
+[    0.675609] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff window]
+[    0.675651] pci_bus 0000:00: root bus resource [io  0x0000-0xffff window]
+[    0.675664] pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff window]
+[    0.675750] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    0.675928] acpi PNP0A08:00: OS native features: SHPCHotplug+ PCIeHotplug+ PME+ AER+ DPC- LTR-
+[    0.678312] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+[    0.683298] pci 0000:00:01.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+[    0.683974] pci 0000:00:01.0: BAR 0 [io  0x0000-0x007f]
+[    0.684037] pci 0000:00:01.0: BAR 1 [mem 0x10081000-0x10081fff]
+[    0.684066] pci 0000:00:01.0: BAR 4 [mem 0x8000000000-0x8000003fff 64bit pref]
+[    0.685141] pci 0000:00:02.0: [1af4:1000] type 00 class 0x020000 conventional PCI endpoint
+[    0.686666] pci 0000:00:02.0: BAR 0 [io  0x0080-0x009f]
+[    0.686712] pci 0000:00:02.0: BAR 1 [mem 0x10080000-0x10080fff]
+[    0.686730] pci 0000:00:02.0: BAR 4 [mem 0x8000004000-0x8000007fff 64bit pref]
+[    0.686786] pci 0000:00:02.0: ROM [mem 0xfff80000-0xffffffff pref]
+[    0.689036] pci 0000:00:02.0: ROM [mem 0x10000000-0x1007ffff pref]: assigned
+[    0.689230] pci 0000:00:01.0: BAR 4 [mem 0x8000000000-0x8000003fff 64bit pref]: assigned
+[    0.689378] pci 0000:00:02.0: BAR 4 [mem 0x8000004000-0x8000007fff 64bit pref]: assigned
+[    0.689402] pci 0000:00:01.0: BAR 1 [mem 0x10080000-0x10080fff]: assigned
+[    0.689448] pci 0000:00:02.0: BAR 1 [mem 0x10081000-0x10081fff]: assigned
+[    0.689477] pci 0000:00:01.0: BAR 0 [io  0x1000-0x107f]: assigned
+[    0.691500] pci 0000:00:02.0: BAR 0 [io  0x1080-0x109f]: assigned
+[    0.692064] pci_bus 0000:00: resource 4 [mem 0x10000000-0x3efeffff window]
+[    0.692119] pci_bus 0000:00: resource 5 [io  0x0000-0xffff window]
+[    0.692132] pci_bus 0000:00: resource 6 [mem 0x8000000000-0xffffffffff window]
+[    0.693619] ACPI: PCI: Interrupt link GSI0 configured for IRQ 35
+[    0.693764] ACPI: PCI: Interrupt link GSI1 configured for IRQ 36
+[    0.693816] ACPI: PCI: Interrupt link GSI2 configured for IRQ 37
+[    0.693862] ACPI: PCI: Interrupt link GSI3 configured for IRQ 38
+[    0.706064] iommu: Default domain type: Translated
+[    0.706130] iommu: DMA domain TLB invalidation policy: lazy mode
+[    0.712884] SCSI subsystem initialized
+[    0.716046] ACPI: bus type USB registered
+[    0.716464] usbcore: registered new interface driver usbfs
+[    0.716760] usbcore: registered new interface driver hub
+[    0.716942] usbcore: registered new device driver usb
+[    0.719731] pps_core: LinuxPPS API ver. 1 registered
+[    0.719758] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.719842] PTP clock support registered
+[    0.722378] EDAC MC: Ver: 3.0.0
+[    0.726842] scmi_core: SCMI protocol bus registered
+[    0.729944] efivars: Registered efivars operations
+[    0.749483] NetLabel: Initializing
+[    0.749552] NetLabel:  domain hash size = 128
+[    0.749568] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    0.750382] NetLabel:  unlabeled traffic allowed by default
+[    0.752144] vgaarb: loaded
+[    0.765472] clocksource: Switched to clocksource arch_sys_counter
+[    0.784880] netfs: FS-Cache loaded
+[    0.787643] acpi PNP0C02:00: Could not reserve [mem 0x4010000000-0x401fffffff window]
+[    0.788117] pnp: PnP ACPI init
+[    0.788841] pnp: PnP ACPI: found 0 devices
+[    0.825864] NET: Registered PF_INET protocol family
+[    0.830436] IP idents hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.844219] tcp_listen_portaddr_hash hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    0.844465] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.845085] TCP established hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.849687] TCP bind hash table entries: 32768 (order: 8, 1048576 bytes, linear)
+[    0.850177] TCP: Hash tables configured (established 32768 bind 32768)
+[    0.852001] MPTCP token hash table entries: 4096 (order: 5, 98304 bytes, linear)
+[    0.852575] UDP hash table entries: 2048 (order: 5, 131072 bytes, linear)
+[    0.855752] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.865632] RPC: Registered named UNIX socket transport module.
+[    0.865695] RPC: Registered udp transport module.
+[    0.865704] RPC: Registered tcp transport module.
+[    0.865713] RPC: Registered tcp-with-tls transport module.
+[    0.865722] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.865803] NET: Registered PF_XDP protocol family
+[    0.866235] PCI: CLS 0 bytes, default 64
+[    0.877989] kvm [1]: HYP mode not available
+[    0.886643] Trying to unpack rootfs image as initramfs...
+[    0.898879] Initialise system trusted keyrings
+[    0.900133] Key type blacklist registered
+[    0.911305] workingset: timestamp_bits=40 (anon: 35) max_order=20 bucket_order=0 (anon: 0)
+[    0.949718] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.963244] NFS: Registering the id_resolver key type
+[    0.963596] Key type id_resolver registered
+[    0.963625] Key type id_legacy registered
+[    0.964079] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    0.964391] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    1.021774] Key type cifs.spnego registered
+[    1.021958] Key type cifs.idmap registered
+[    1.026121] fuse: init (API version 7.46)
+[    1.037923] SGI XFS with ACLs, security attributes, scrub, repair, quota, no debug enabled
+[    1.056694] ceph: loaded (mds proto 32)
+[    1.063076] integrity: Platform Keyring initialized
+[    1.065155] cryptd: max_cpu_qlen set to 1000
+[    1.099335] Key type asymmetric registered
+[    1.099469] Asymmetric key parser 'x509' registered
+[    1.100022] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 240)
+[    1.118047] io scheduler mq-deadline registered
+[    1.118147] io scheduler kyber registered
+[    1.118659] io scheduler bfq registered
+[    1.185454] ledtrig-cpu: registered to indicate activity on CPUs
+[    1.201469] IPMI message handler: version 39.2
+[    1.201731] ipmi device interface
+[    1.217770] IPMI poweroff: Copyright (C) 2004 MontaVista Software - IPMI Powerdown via sys_reboot
+[    1.372108] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    1.389831] Serial: AMBA driver
+[    1.391369] msm_serial: driver initialized
+[    1.391821] SuperH (H)SCI(F) driver initialized
+[    1.409160] ACPI: bus type drm_connector registered
+[    1.525043] brd: module loaded
+[    1.594679] loop: module loaded
+[    1.606052] rbd: loaded (major 253)
+[    1.617956] Loading iSCSI transport class v2.0-870.
+[    1.641709] alua: device handler registered
+[    1.642239] iscsi: registered transport (tcp)
+[    1.722053] wireguard: WireGuard 1.0.0 loaded. See www.wireguard.com for information.
+[    1.722111] wireguard: Copyright (C) 2015-2019 Jason A. Donenfeld <Jason@zx2c4.com>. All Rights Reserved.
+[    1.759494] tun: Universal TUN/TAP device driver, 1.6
+[    1.769827] PPP generic driver version 2.4.2
+[    1.777583] pegasus: Pegasus/Pegasus II USB Ethernet driver
+[    1.777889] usbcore: registered new interface driver pegasus
+[    1.778088] usbcore: registered new interface driver rtl8150
+[    1.778251] usbcore: registered new interface driver lan78xx
+[    1.789426] usbcore: registered new interface driver mdc800
+[    1.789479] mdc800: v0.7.5 (30/10/2000):USB Driver for Mustek MDC800 Digital Camera
+[    1.789734] usbcore: registered new interface driver microtekX6
+[    1.791827] usbcore: registered new interface driver usbserial_generic
+[    1.792052] usbserial: USB Serial support registered for generic
+[    1.792289] usbcore: registered new interface driver adutux
+[    1.792461] usbcore: registered new interface driver appledisplay
+[    1.792664] usbcore: registered new interface driver cypress_cy7c63
+[    1.792855] usbcore: registered new interface driver cytherm
+[    1.793017] usbcore: registered new interface driver emi26 - firmware loader
+[    1.793468] usbcore: registered new interface driver emi62 - firmware loader
+[    1.793731] usbcore: registered new interface driver idmouse
+[    1.793916] usbcore: registered new interface driver iowarrior
+[    1.794089] usbcore: registered new interface driver isight_firmware
+[    1.794253] usbcore: registered new interface driver usblcd
+[    1.794467] usbcore: registered new interface driver ldusb
+[    1.794686] usbcore: registered new interface driver legousbtower
+[    1.794894] usbcore: registered new interface driver usbtest
+[    1.795073] usbcore: registered new interface driver usb_ehset_test
+[    1.795234] usbcore: registered new interface driver trancevibrator
+[    1.795388] usbcore: registered new interface driver usbsevseg
+[    1.795625] usbcore: registered new interface driver yurex
+[    1.796439] usbcore: registered new interface driver chaoskey
+[    1.796650] usbcore: registered new interface driver lvs
+[    1.803315] vhci_hcd vhci_hcd.0: USB/IP Virtual Host Controller
+[    1.803553] vhci_hcd vhci_hcd.0: new USB bus registered, assigned bus number 1
+[    1.804364] vhci_hcd vhci_hcd.0: created sysfs vhci_hcd.0
+[    1.828195] hub 1-0:1.0: USB hub found
+[    1.830081] hub 1-0:1.0: 8 ports detected
+[    1.843366] vhci_hcd vhci_hcd.0: USB/IP Virtual Host Controller
+[    1.843408] vhci_hcd vhci_hcd.0: new USB bus registered, assigned bus number 2
+[    1.844078] usb usb2: We don't know the algorithms for LPM for this host, disabling LPM.
+[    1.846674] hub 2-0:1.0: USB hub found
+[    1.846944] hub 2-0:1.0: 8 ports detected
+[    1.851232] usbcore: registered new device driver usbip-host
+[    1.861502] mousedev: PS/2 mouse device common for all mice
+[    1.889937] rtc-efi rtc-efi.0: registered as rtc0
+[    1.894288] rtc-efi rtc-efi.0: setting system clock to 2026-12-13T06:32:00 UTC (1797143520)
+[    1.898463] i2c_dev: i2c /dev entries driver
+[    1.914155] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[    1.942296] Freeing initrd memory: 82108K
+[    1.946987] No iBFT detected.
+[    1.962639] hid: raw HID events driver (C) Jiri Kosina
+[    1.964601] Key type turris-signing-key registered
+[    1.979084] hw perfevents: enabled with armv8_pmuv3_0 PMU driver, 7 (0,8000003f) counters available
+[    1.984235] GACT probability NOT on
+[    1.984522] Mirror/redirect action on
+[    1.984990] Simple TC action Loaded
+[    1.988593] u32 classifier
+[    1.988624]     input device check on
+[    1.988632]     Actions configured
+[    1.994205] The pptp conntrack helper is scheduled for removal.
+[    1.994205] Please contact the netfilter-devel mailing list if you still need this.
+[    2.000579] The DCCP match is deprecated and scheduled to be removed in 2027.
+[    2.000579] Please contact the netfilter-devel mailing list or update your iptables rules
+[    2.002481] xt_time: kernel timezone is -0000
+[    2.003637] ipip: IPv4 and MPLS over IPv4 tunneling driver
+[    2.007349] gre: GRE over IPv4 demultiplexer driver
+[    2.010555] Initializing XFRM netlink socket
+[    2.011770] NET: Registered PF_INET6 protocol family
+[    2.027155] Segment Routing with IPv6
+[    2.027577] In-situ OAM (IOAM) with IPv6
+[    2.028959] mip6: Mobile IPv6
+[    2.030958] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    2.036806] NET: Registered PF_PACKET protocol family
+[    2.038356] Bridge firewalling registered
+[    2.049904] l2tp_core: L2TP core driver, V2.0
+[    2.049973] 8021q: 802.1Q VLAN Support v1.8
+[    2.051147] sctp: Hash tables configured (bind 256/256)
+[    2.055110] Key type dns_resolver registered
+[    2.055288] Key type ceph registered
+[    2.056564] libceph: loaded (mon/osd proto 15/24)
+[    2.056758] openvswitch: Open vSwitch switching datapath
+[    2.060783] NET: Registered PF_VSOCK protocol family
+[    2.061145] mpls_gso: MPLS GSO support
+[    2.132038] registered taskstats version 1
+[    2.135564] Loading compiled-in X.509 certificates
+[    2.155272] Loaded X.509 cert 'HeimdallOS ephemeral kernel modules: 29f6d7cc3244bf18f841545ce17d3573c9a55867'
+[    2.261487] Demotion targets for Node 0: null
+[    2.262550] Key type .fscrypt registered
+[    2.262596] Key type fscrypt-provisioning registered
+[    2.266796] integrity: secureboot mode disabled
+[    2.270139] netconsole: network logging started
+[    2.419829] clk: Disabling unused clocks
+[    2.420257] PM: genpd: Disabling unused power domains
+[    2.538813] Freeing unused kernel memory: 5184K
+[    2.640949] Checked W+X mappings: passed, no W+X pages found
+[    2.641827] Run /init as init process
+[    3.039427] [talos] [initramfs] TPM 2.0 device is not available
+[    3.040354] [talos] [initramfs] TPM 2.0 device is not available, skipping PCR extension
+[    3.042266] [talos] [initramfs] booting HeimdallOS v1.15.0-kernel.49076497653
+[    3.042577] [talos] [initramfs] CPU: , 2 core(s), 1 thread(s) per core
+[    3.042937] [talos] [initramfs] mounting the rootfs
+[    3.062691] [talos] [initramfs] enabling system extension modules.dep 7.3.8-heimdall
+[    3.062929] [talos] [initramfs] enabling system extension v4l2loopback 0.15.4-heimdall-test
+[    3.068033] loop0: detected capacity change from 0 to 624
+[    3.084193] loop1: detected capacity change from 0 to 112
+[    3.100472] loop2: detected capacity change from 0 to 158880
+[    3.198040] [talos] [initramfs] bind mounting /.extra
+[    3.200833] [talos] [initramfs] entering the rootfs
+[    3.201138] [talos] [initramfs] moving mounts to the new rootfs
+[    3.204432] [talos] [initramfs] changing working directory into /root
+[    3.206391] [talos] [initramfs] moving /root to /
+[    3.207250] [talos] [initramfs] changing root directory
+[    3.207764] [talos] [initramfs] cleaning up initramfs
+[    3.227871] [talos] [initramfs] selinux: loading policy
+[    3.265032] SELinux:  policy capability network_peer_controls=0
+[    3.265111] SELinux:  policy capability open_perms=1
+[    3.265126] SELinux:  policy capability extended_socket_class=1
+[    3.265138] SELinux:  policy capability always_check_network=0
+[    3.265591] SELinux:  policy capability cgroup_seclabel=1
+[    3.265651] SELinux:  policy capability nnp_nosuid_transition=1
+[    3.265669] SELinux:  policy capability genfs_seclabel_symlinks=1
+[    3.265683] SELinux:  policy capability ioctl_skip_cloexec=1
+[    3.265697] SELinux:  policy capability userspace_initial_context=1
+[    3.265758] SELinux:  policy capability netlink_xperm=0
+[    3.265784] SELinux:  policy capability netif_wildcard=0
+[    3.265799] SELinux:  policy capability genfs_seclabel_wildcard=0
+[    3.265818] SELinux:  policy capability functionfs_seclabel=0
+[    3.265833] SELinux:  policy capability memfd_class=1
+[    3.265846] SELinux:  policy capability bpf_token_perms=1
+[    3.294914] audit: type=1403 audit(1797143521.896:2): auid=4294967295 ses=4294967295 lsm=selinux res=1
+[    3.296009] [talos] [initramfs] selinux: policy loaded
+[    3.296687] [talos] [initramfs] TPM 2.0 device is not available, skipping PCR extension
+[    3.296943] [talos] [initramfs] executing /sbin/init
+[    7.109815] random: crng init done
+[    9.082789] [talos] machined logger initialized
+[    9.124391] [talos] platform information {"component": "early-startup", "mode": "metal"}
+[    9.125128] [talos] FIPS mode {"component": "early-startup", "enabled": false, "strict": false}
+[    9.131764] [talos] mounting "" to "/run" {"component": "early-startup"}
+[    9.141022] [talos] mounting "" to "/system" {"component": "early-startup"}
+[    9.152254] [talos] mounting "" to "/tmp" {"component": "early-startup"}
+[    9.192589] [talos] initializing cgroups {"component": "early-startup", "root": "/"}
+[    9.317860] [talos] early startup done {"component": "early-startup", "duration": "195.820336ms"}
+[    9.354086] [talos] initialize sequence: 8 phase(s)
+[    9.354541] [talos] phase systemRequirements (1/8): 1 tasks(s)
+[    9.355912] [talos] task enforceKSPPRequirements (1/1): starting
+[    9.410395] [talos] mounting "" to "/etc/cni" {"component": "controller-runtime"}
+[    9.416427] [talos] mounting "" to "/etc/kubernetes" {"component": "controller-runtime"}
+[    9.418320] [talos] composed writable /etc overlay, bound read-only at /etc {"component": "controller-runtime"}
+[   10.087918] [talos] mounted writable udev hwdb at /usr/lib/udev/hwdb.bin {"component": "controller-runtime"}
+[   10.094046] [talos] mounted extension service config tmpfs {"component": "controller-runtime", "target": "/system/overlays/extensions"}
+[   10.459287] [talos] boot partition detected {"component": "controller-runtime", "controller": "runtime.BootPartitionStatusController", "partition_uuid": "bca5174b-0118-8a6a-af0b-2c6e1585acae", "source": "efi"}
+[   10.814861] [talos] service[udevd](Starting): Starting service
+[   10.816046] [talos] service[udevd](Preparing): Running pre state
+[   10.955603] [talos] assigned address {"component": "controller-runtime", "controller": "network.AddressSpecController", "address": "127.0.0.1/8", "link": "lo"}
+[   11.041133] [talos] TPM 2.0 device is not available, skipping PCR extension
+[   11.142613] [talos] service[udevd](Preparing): Creating service runner
+[   11.150917] [talos] TPM is ready for disk encryption operations (if available) {"component": "controller-runtime", "controller": "hardware.PCRStatusController"}
+[   11.167624] [talos] setting time servers {"component": "controller-runtime", "controller": "network.TimeServerSpecController", "addresses": ["time.cloudflare.com"], "nts": true}
+[   11.424237] [talos] pre-created iptables-nft table 'mangle'/'KUBE-IPTABLES-HINT' {"component": "controller-runtime", "controller": "network.NfTablesChainController"}
+[   11.435315] [talos] nftables chains updated {"component": "controller-runtime", "controller": "network.NfTablesChainController", "chains": []}
+[   11.513115] [talos] setting time servers {"component": "controller-runtime", "controller": "network.TimeServerSpecController", "addresses": ["time.cloudflare.com"], "nts": true}
+[   11.561602] [talos] reconcile succeeded {"component": "controller-runtime", "controller": "files.EtcFileController", "namespace": "files", "type": "EtcFileSpecs.files.talos.dev", "id": "hosts", "job": "reconcile", "busy": "74.981696ms"}
+[   11.628430] [talos] pids limit updated {"component": "controller-runtime", "controller": "runtime.WorkloadPidsController", "cgroup": "taloscontainers", "previous": "max", "limit": "23812", "capacity": 23912}
+[   11.695830] [talos] setting resolvers {"component": "controller-runtime", "controller": "network.ResolverSpecController", "resolvers": ["1.1.1.1", "8.8.8.8", "2606:4700:4700::1111", "2001:4860:4860::8888"], "search_domains": []}
+[   11.699157] [talos] setting resolvers {"component": "controller-runtime", "controller": "network.ResolverSpecController", "resolvers": ["1.1.1.1", "8.8.8.8", "2606:4700:4700::1111", "2001:4860:4860::8888"], "search_domains": []}
+[   11.792715] [talos] pids limit updated {"component": "controller-runtime", "controller": "runtime.WorkloadPidsController", "cgroup": "virtualmachines.partition", "previous": "max", "limit": "23812", "capacity": 23912}
+[   11.936261] [talos] pids limit updated {"component": "controller-runtime", "controller": "runtime.WorkloadPidsController", "cgroup": "system/extensions", "previous": "max", "limit": "23812", "capacity": 23912}
+[   11.954237] [talos] reconcile succeeded {"component": "controller-runtime", "controller": "files.EtcFileController", "namespace": "files", "type": "EtcFileSpecs.files.talos.dev", "id": "hosts", "job": "reconcile", "busy": "381.39352ms"}
+[   11.956230] [talos] reconcile succeeded {"component": "controller-runtime", "controller": "files.EtcFileController", "namespace": "files", "type": "EtcFileSpecs.files.talos.dev", "id": "ssl/certs/ca-certificates.crt", "job": "reconcile", "busy": "1.13736ms"}
+[   12.041474] [talos] reconcile succeeded {"component": "controller-runtime", "controller": "files.EtcFileController", "namespace": "files", "type": "EtcFileSpecs.files.talos.dev", "id": "cri/conf.d/base-spec.json", "job": "reconcile", "busy": "84.121648ms"}
+[   12.129658] [talos] reconcile succeeded {"component": "controller-runtime", "controller": "files.EtcFileController", "namespace": "files", "type": "EtcFileSpecs.files.talos.dev", "id": "resolv.conf", "job": "reconcile", "busy": "330.032µs"}
+[   12.200449] [talos] reconcile succeeded {"component": "controller-runtime", "controller": "files.EtcFileController", "namespace": "files", "type": "EtcFileSpecs.files.talos.dev", "id": "cri/conf.d/cri.toml", "job": "reconcile", "busy": "420.416µs"}
+[   12.216266] [talos] service[udevd](Running): Process Process(["/sbin/systemd-udevd" "--resolve-names=never"]) started with PID 105
+[   12.447781] [talos] reconcile succeeded {"component": "controller-runtime", "controller": "files.EtcFileController", "namespace": "files", "type": "EtcFileSpecs.files.talos.dev", "id": "cri/conf.d/base-spec.json", "job": "reconcile", "busy": "183.211056ms"}
+[   12.736555] [talos] reconcile succeeded {"component": "controller-runtime", "controller": "files.EtcFileController", "namespace": "files", "type": "EtcFileSpecs.files.talos.dev", "id": "ssl/certs/ca-certificates.crt", "job": "reconcile", "busy": "288.034912ms"}
+[   12.831808] [talos] reconcile succeeded {"component": "controller-runtime", "controller": "files.EtcFileController", "namespace": "files", "type": "EtcFileSpecs.files.talos.dev", "id": "resolv.conf", "job": "reconcile", "busy": "94.512592ms"}
+[   13.030448] [talos] reconcile succeeded {"component": "controller-runtime", "controller": "files.EtcFileController", "namespace": "files", "type": "EtcFileSpecs.files.talos.dev", "id": "cri/conf.d/cri.toml", "job": "reconcile", "busy": "197.930736ms"}
+[   13.504940] [talos] task enforceKSPPRequirements (1/1): done, 4.1490524s
+[   13.509912] [talos] phase systemRequirements (1/8): done, 4.155439712s
+[   13.510209] [talos] phase earlyServices (2/8): 7 tasks(s)
+[   13.511097] [talos] task startSandboxd (7/7): starting
+[   13.512058] [talos] service[sandboxd](Starting): Starting service
+[   13.527096] [talos] task startSandboxd (7/7): done, 16.019568ms
+[   13.528627] [talos] task startMachined (1/7): starting
+[   13.530925] [talos] service[machined](Starting): Starting service
+[   13.531285] [talos] service[machined](Preparing): Running pre state
+[   13.531627] [talos] service[machined](Preparing): Creating service runner
+[   13.532728] [talos] task waitForUdevd (2/7): starting
+[   13.534756] [talos] task startApid (3/7): starting
+[   13.548027] [talos] service[apid](Starting): Starting service
+[   13.553868] [talos] service[apid](Waiting): Waiting for service "containerd" to be "up", api certificates, config to be ready
+[   13.570618] [talos] task startApid (3/7): done, 17.276656ms
+[   13.570876] [talos] task startSyslogd (5/7): starting
+[   13.572068] [talos] service[syslogd](Starting): Starting service
+[   13.572544] [talos] service[syslogd](Waiting): Waiting for service "machined" to be "up"
+[   13.574981] [talos] task startContainerd (6/7): starting
+[   13.575318] [talos] service[machined](Running): Service started as goroutine
+[   13.584299] [talos] task startAuditd (4/7): starting
+[   13.590864] [talos] task startSyslogd (5/7): done, 52.52096ms
+[   13.591147] [talos] service[sandboxd](Waiting): Waiting for volumes /var/lib, /var/lib/cni, CRI, /var/run, /var/run/lock, /opt to be mounted
+[   13.594922] [talos] service[containerd](Starting): Starting service
+[   13.595284] [talos] service[containerd](Preparing): Running pre state
+[   13.595630] [talos] service[containerd](Preparing): Creating service runner
+[   13.599725] [talos] service[auditd](Starting): Starting service
+[   13.600083] [talos] service[auditd](Preparing): Running pre state
+[   13.600397] [talos] service[auditd](Preparing): Creating service runner
+[   13.647929] [talos] task startAuditd (4/7): done, 109.711744ms
+[   13.649771] [talos] service[auditd](Running): Service started as goroutine
+[   13.758482] [talos] service[auditd](Running): Health check successful
+[   13.831722] [talos] service[machined](Running): Health check successful
+[   13.855378] [talos] task startMachined (1/7): done, 326.776272ms
+[   13.856092] [talos] service[syslogd](Preparing): Running pre state
+[   13.856442] [talos] service[syslogd](Preparing): Creating service runner
+[   13.883292] [talos] service[syslogd](Running): Service started as goroutine
+[   13.925690] audit: type=1305 audit(1797143532.520:3): op=set audit_rate_limit=4096 old=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 res=1
+[   14.012368] [talos] service[containerd](Running): Process Process(["/bin/containerd" "--address" "/system/run/containerd/containerd.sock" "--state" "/system/run/containerd" "--root" "/system/var/lib/containerd"]) started with PID 130
+[   14.023721] [talos] controller failed {"component": "controller-runtime", "controller": "runtime.KernelModuleStatusController", "error": "error preloading built-in modules: error opening /usr/lib/modules/7.3.8-talos/modules.builtin: open /usr/lib/modules/7.3.8-talos/modules.builtin: no such file or directory"}
+[   14.050830] [talos] service[syslogd](Running): Health check successful
+[   14.195134] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   14.736296] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   15.203610] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   15.568253] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   16.052909] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   16.343625] [talos] service[containerd](Running): Health check failed: rpc error: code = DeadlineExceeded desc = context deadline exceeded while waiting for connections to become ready
+[   16.473974] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   16.787905] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   17.207555] [talos] controller failed {"component": "controller-runtime", "controller": "runtime.KernelModuleStatusController", "error": "error preloading built-in modules: error opening /usr/lib/modules/7.3.8-talos/modules.builtin: open /usr/lib/modules/7.3.8-talos/modules.builtin: no such file or directory"}
+[   17.377432] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   18.075177] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   18.819957] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   19.316403] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   20.015981] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   20.371400] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   20.964552] [talos] service[containerd](Running): Health check successful
+[   20.966359] [talos] task startContainerd (6/7): done, 7.42795088s
+[   21.070902] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   21.570659] [talos] service[apid](Waiting): Waiting for api certificates, config to be ready
+[   21.648407] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   22.116737] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   22.278727] [talos] controller failed {"component": "controller-runtime", "controller": "runtime.KernelModuleStatusController", "error": "error preloading built-in modules: error opening /usr/lib/modules/7.3.8-talos/modules.builtin: open /usr/lib/modules/7.3.8-talos/modules.builtin: no such file or directory"}
+[   22.632785] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   23.253572] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   23.339695] modprobe refusing to load "crypto-pkcs1(rsa,sha512)": invalid module name
+[   23.648110] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   24.136916] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   24.798146] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   25.031473] modprobe refusing to load "crypto-pkcs1(rsa,sha512)-all": invalid module name
+[   25.368585] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   25.844331] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   26.011360] input: Power Button as /devices/platform/PNP0C0C:00/input/input0
+[   26.059082] ACPI: button: Power Button [PWRB]
+[   26.179856] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   26.339568] ACPI: \_SB_.PCI0.GSI1: Enabled at IRQ 36
+[   26.340349] virtio-pci 0000:00:01.0: enabling device (0005 -> 0007)
+[   26.441406] ACPI: \_SB_.PCI0.GSI2: Enabled at IRQ 37
+[   26.441590] virtio-pci 0000:00:02.0: enabling device (0005 -> 0007)
+[   26.811184] [talos] controller failed {"component": "controller-runtime", "controller": "runtime.KernelModuleStatusController", "error": "error preloading built-in modules: error opening /usr/lib/modules/7.3.8-talos/modules.builtin: open /usr/lib/modules/7.3.8-talos/modules.builtin: no such file or directory"}
+[   26.920271] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   27.037025] pstore: Using crash dump compression: deflate
+[   27.077545] pstore: Registered efi_pstore as persistent store backend
+[   27.572192] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   28.244196] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   28.598325] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   29.150631] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   29.420770] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   29.912919] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   30.380073] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   31.026331] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   31.393729] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   31.757044] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   31.790706] virtio_blk virtio0: 2/0/0 default/read/poll queues
+[   31.831805] virtio_blk virtio0: [vda] 4599808 512-byte logical blocks (2.36 GB/2.19 GiB)
+[   31.945770]  vda: vda1 vda2
+[   32.459755] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   32.830979] virtio_net virtio1 enp0s2: renamed from eth0
+[   32.972736] [talos] volume status {"component": "controller-runtime", "controller": "block.VolumeManagerController", "volume": "META", "phase": "waiting -> ready", "location": "/dev/vda2", "parentLocation": "/dev/vda"}
+[   33.072262] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   33.548364] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   33.642605] [talos] controller failed {"component": "controller-runtime", "controller": "runtime.KernelModuleStatusController", "error": "error preloading built-in modules: error opening /usr/lib/modules/7.3.8-talos/modules.builtin: open /usr/lib/modules/7.3.8-talos/modules.builtin: no such file or directory"}
+[   34.031272] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   34.746801] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   35.338500] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   35.902980] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   36.522103] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   36.900699] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   37.530462] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   38.008278] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   38.656645] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   38.979653] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   39.247988] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   39.679184] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   40.114269] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   40.707874] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   41.044139] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   41.691196] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   42.003552] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   42.711016] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   43.323951] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   43.876686] [talos] controller failed {"component": "controller-runtime", "controller": "runtime.KernelModuleStatusController", "error": "error preloading built-in modules: error opening /usr/lib/modules/7.3.8-talos/modules.builtin: open /usr/lib/modules/7.3.8-talos/modules.builtin: no such file or directory"}
+[   44.072827] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   44.604269] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   45.245125] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   45.724233] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   46.087672] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   46.752153] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   47.168938] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   47.473006] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   48.043279] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   48.406892] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   48.835585] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   49.345476] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   49.873008] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   50.537789] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   50.872825] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   51.619674] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   52.103402] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   52.635032] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   53.398244] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   53.926548] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   54.263550] [talos] controller failed {"component": "controller-runtime", "controller": "runtime.KernelModuleStatusController", "error": "error preloading built-in modules: error opening /usr/lib/modules/7.3.8-talos/modules.builtin: open /usr/lib/modules/7.3.8-talos/modules.builtin: no such file or directory"}
+[   54.435159] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   54.990958] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   55.536085] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   55.968337] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   56.514616] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   56.832961] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   57.492306] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   57.777469] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   58.369775] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   58.884883] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   59.199886] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   59.874863] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   60.244389] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   60.834302] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   61.176479] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   61.800320] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   62.077934] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   62.736117] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   63.423179] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   63.876711] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   64.190546] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   64.596688] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   65.284152] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   65.909722] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   66.301024] [talos] service[udevd](Running): Health check failed: signal: killed: 
+[   66.582657] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   67.192187] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   67.871755] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   68.266478] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   69.003492] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   69.318061] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   69.822186] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   70.307261] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   70.963762] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   71.505004] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   72.215198] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   72.863327] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   73.218959] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   73.559265] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   73.992658] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   74.272344] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   74.936794] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   75.403801] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   75.894496] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   76.631288] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   77.318195] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   77.951887] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   78.246897] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   78.770188] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   79.505154] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   80.327263] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   81.095688] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   81.700329] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   82.436061] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   83.114166] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   83.512057] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   84.015230] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   84.574992] [talos] controller failed {"component": "controller-runtime", "controller": "runtime.KernelModuleStatusController", "error": "error preloading built-in modules: error opening /usr/lib/modules/7.3.8-talos/modules.builtin: open /usr/lib/modules/7.3.8-talos/modules.builtin: no such file or directory"}
+[   84.680159] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   85.238600] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   85.511617] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   85.815988] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   86.317117] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   86.671092] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   87.197025] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   87.884617] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   88.356136] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   88.916418] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   89.226710] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   89.822749] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   90.167000] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   90.456351] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   90.786230] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   91.044348] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   91.429821] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   91.920013] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   92.344416] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   92.759196] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   93.232059] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   93.735202] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   94.083543] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   94.707946] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   95.146800] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   95.743644] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   96.102499] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   96.480314] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   97.046779] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   97.547835] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   98.196183] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   98.570143] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   99.256628] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[   99.927074] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  100.346425] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  100.865062] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  101.369129] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  101.862492] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  102.514285] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  102.871704] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  103.336714] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  103.692036] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  104.407278] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  105.039206] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  105.379658] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  105.700616] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  106.207597] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  106.809539] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  107.492465] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  108.157926] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  108.692648] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  109.036890] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  109.700805] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  110.086537] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  110.708563] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  111.320596] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  112.040364] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  112.779574] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  113.096387] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  113.598880] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  113.679237] [talos] controller failed {"component": "controller-runtime", "controller": "runtime.KernelModuleStatusController", "error": "error preloading built-in modules: error opening /usr/lib/modules/7.3.8-talos/modules.builtin: open /usr/lib/modules/7.3.8-talos/modules.builtin: no such file or directory"}
+[  113.948354] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  114.671883] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  115.356414] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  115.792083] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  116.184238] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  116.669073] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  117.199242] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  117.686905] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  118.029000] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  118.597549] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  118.908035] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  119.188191] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  119.766933] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  120.478680] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  120.836855] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  121.548615] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  122.072298] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  122.697057] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  123.292412] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  123.842986] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  124.488055] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  125.103420] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  125.782473] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  126.196458] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  126.619753] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  127.184740] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  127.522645] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  128.262114] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  128.712157] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  129.155135] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  129.541063] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  130.190572] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  130.576395] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  131.297125] [talos] controller failed {"component": "controller-runtime", "controller": "network.DNSResolveCacheController", "error": "error updating dns runner 'Network: udp, Addr: 127.0.0.53:53': error creating runner: error creating \"udp\" packet conn: listen udp4 127.0.0.53:53: bind: cannot assign requested address"}
+[  131.595832] [talos] service[udevd](Running): Health check successful
+[  131.596827] [talos] task waitForUdevd (2/7): done, 1m58.064051856s
+[  131.600292] [talos] phase earlyServices (2/8): done, 1m58.08704328s
+[  131.600593] [talos] phase meta (3/8): 1 tasks(s)
+[  131.601051] [talos] task reloadMeta (1/1): starting
+[  131.608786] [talos] META: loading from /dev/vda2
+[  131.778249] [talos] META: loaded 0 keys
+[  131.788394] [talos] task reloadMeta (1/1): done, 186.816784ms
+[  131.789857] [talos] phase meta (3/8): done, 188.49912ms
+[  131.790335] [talos] phase dashboard (5/8): 1 tasks(s)
+[  131.791173] [talos] task startDashboard (1/1): starting
+[  131.791774] [talos] service[dashboard](Starting): Starting service
+[  131.797005] [talos] task startDashboard (1/1): done, 5.836768ms
+[  131.803144] [talos] phase dashboard (5/8): done, 12.822048ms
+[  131.804328] [talos] phase config (8/8): 1 tasks(s)
+[  131.804751] [talos] task loadConfig (1/1): starting
+[  131.831814] [talos] service[dashboard](Waiting): Waiting for service "machined" to be "up", file "/system/run/machined/machine.sock" to exist
+[  131.840751] [talos] service[dashboard](Preparing): Running pre state
+[  131.991693] [talos] updated dns server nameservers {"component": "dns-resolve-cache", "addrs": ["1.1.1.1:53", "8.8.8.8:53", "[2606:4700:4700::1111]:53", "[2001:4860:4860::8888]:53"]}
+[  131.998932] [talos] service[dashboard](Preparing): Creating service runner
+[  132.182767] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[  132.184586] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[  132.220118] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[  132.245478] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2606:4700:4700::1111]:53", "error": "dial udp [2606:4700:4700::1111]:53: connect: network is unreachable"}
+[  132.247453] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  132.248980] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "1.1.1.1:53", "error": "dial udp 1.1.1.1:53: connect: network is unreachable"}
+[  132.266802] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "[2001:4860:4860::8888]:53", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  132.268258] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp [2001:4860:4860::8888]:53: connect: network is unreachable"}
+[  132.321493] [talos] dns request to upstream failed {"component": "dns-resolve-cache", "question": "time.cloudflare.com.", "upstream": "8.8.8.8:53", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[  132.392858] [talos] error serving dns request {"component": "dns-resolve-cache", "error": "dial udp 8.8.8.8:53: connect: network is unreachable"}
+[  132.416692] [talos] service[dashboard](Running): Process Process(["/sbin/dashboard"]) started with PID 580
+[  132.582093] 8021q: adding VLAN 0 to HW filter on device enp0s2
+[  132.840967] [talos] link state changed {"component": "controller-runtime", "controller": "network.LinkStatusController", "link": "enp0s2", "up": true}
+[  133.179568] [talos] setting resolvers {"component": "controller-runtime", "controller": "network.ResolverSpecController", "resolvers": ["10.0.2.3", "2606:4700:4700::1111", "2001:4860:4860::8888"], "search_domains": []}
+[  133.288333] [talos] assigned address {"component": "controller-runtime", "controller": "network.AddressSpecController", "address": "10.0.2.15/24", "link": "enp0s2"}
+[  133.343537] [talos] updated dns server nameservers {"component": "dns-resolve-cache", "addrs": ["10.0.2.3:53", "[2606:4700:4700::1111]:53", "[2001:4860:4860::8888]:53"]}
+[  133.495938] [talos] created route {"component": "controller-runtime", "controller": "network.RouteSpecController", "destination": "default", "gateway": "10.0.2.2", "table": "main", "link": "enp0s2", "priority": 1024, "family": "inet4", "type": "unicast"}
+[  134.292739] [talos] storage devices settled {"component": "controller-runtime", "controller": "block.DiscoveredVolumesStatusController", "duration": "2.215092912s", "devices": 190}
+[  134.382939] [talos] established NTS session {"component": "controller-runtime", "controller": "time.SyncController", "server": "time.cloudflare.com"}
+[  134.443475] [talos] adjusting time (slew) by -385.281218ms via time.cloudflare.com, state TIME_OK, status STA_PLL | STA_NANO {"component": "controller-runtime", "controller": "time.SyncController"}
+[  134.570227] [talos] service[apid](Waiting): Waiting for config to be ready
+[  134.674945] [talos] boot partition discovered {"component": "controller-runtime", "controller": "block.VolumeManagerController", "partition_uuid": "bca5174b-0118-8a6a-af0b-2c6e1585acae"}
+[  134.677570] [talos] volume status {"component": "controller-runtime", "controller": "block.VolumeManagerController", "volume": "STATE", "phase": "waiting -> missing"}
+[  134.695852] [talos] downloading config {"component": "controller-runtime", "controller": "config.AcquireController", "platform": "metal"}
+[  134.696445] [talos] entering maintenance service {"component": "controller-runtime", "controller": "config.AcquireController"}
+[  134.715883] [talos] this machine is reachable at: {"component": "controller-runtime", "controller": "runtime.MaintenanceServiceInformController"}
+[  134.716410] [talos]  10.0.2.15 {"component": "controller-runtime", "controller": "runtime.MaintenanceServiceInformController"}
+[  134.716766] [talos]  fec0::5054:ff:fe12:3456 {"component": "controller-runtime", "controller": "runtime.MaintenanceServiceInformController"}
+[  134.725761] [talos] service[apid](Preparing): Running pre state
+[  134.748997] [talos] server certificate issued {"component": "controller-runtime", "controller": "runtime.MaintenanceServiceInformController", "fingerprint": "qc7gbRtVlmp8THjZ/XCs1wGIMc3ETLvXCR5EMS0GRcw="}
+[  134.774094] [talos] upload configuration using talosctl: {"component": "controller-runtime", "controller": "runtime.MaintenanceServiceInformController"}
+[  134.774482] [talos]  talosctl apply-config --insecure --nodes 10.0.2.15 --file <config.yaml> {"component": "controller-runtime", "controller": "runtime.MaintenanceServiceInformController"}
+[  134.774871] [talos] optionally with node fingerprint check: {"component": "controller-runtime", "controller": "runtime.MaintenanceServiceInformController"}
+[  134.775273] [talos]  talosctl apply-config --insecure --nodes 10.0.2.15 --cert-fingerprint 'qc7gbRtVlmp8THjZ/XCs1wGIMc3ETLvXCR5EMS0GRcw=' --file <config.yaml> {"component": "controller-runtime", "controller": "runtime.MaintenanceServiceInformController"}
+[  134.785090] [talos] service[apid](Preparing): Creating service runner
