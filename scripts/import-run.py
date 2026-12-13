@@ -88,10 +88,15 @@ def get(path, raw=False, binary=False):
     except urllib.error.HTTPError as e:
         if e.code in (301, 302, 307) and (raw or binary):
             # Logs and artifacts are served from blob storage, which rejects the API token.
-            with urllib.request.urlopen(e.headers["Location"], timeout=120) as resp:
-                data = resp.read()
-                return data if binary else data.decode("utf-8", "replace")
-        if e.code == 410 and (raw or binary):
+            try:
+                with urllib.request.urlopen(e.headers["Location"], timeout=120) as resp:
+                    data = resp.read()
+                    return data if binary else data.decode("utf-8", "replace")
+            except urllib.error.HTTPError as download_error:
+                if download_error.code in (404, 410):
+                    return b"" if binary else ""
+                raise SystemExit(f"GitHub download {path}: HTTP {download_error.code}") from download_error
+        if e.code in (404, 410) and (raw or binary):
             return b"" if binary else ""  # logs or artifacts expired
         raise SystemExit(f"GitHub API {path}: HTTP {e.code} {e.reason}")
     if binary:
@@ -145,6 +150,8 @@ def suites_for_run(repo, run_id):
             status = STATUS.get(job["conclusion"], job["conclusion"] or "failed")
         log = get(f"/repos/{repo}/actions/jobs/{job['id']}/logs", raw=True) if job["status"] == "completed" else ""
         passed, failed, skipped, unit, note = count_from_log(log)
+        if job["status"] == "completed" and not log:
+            note = "The job log is unavailable; no counts can be recovered from it."
         if "codeql" in job["name"].lower() and status == "passed":
             failed = codeql_results(repo, run["head_sha"], run["head_branch"])
             if failed is not None:

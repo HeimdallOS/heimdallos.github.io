@@ -29,6 +29,8 @@ no conformance or benchmark result.
 When `import-run.py` finds a `compliance-summary` artifact, it imports one suite
 per check and takes the tested version and source commit from the artifact.
 Without that evidence it retains the job outcome and the workflow branch.
+If GitHub has removed a job log, the report keeps the status from the Jobs API,
+leaves counts empty and records that the log is unavailable.
 
 The compliance importer polls completed runs hourly and groups new reports in
 one pull request per UTC week. A manual `run_id` uses a separate pull request.
