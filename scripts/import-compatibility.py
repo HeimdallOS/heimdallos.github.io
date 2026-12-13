@@ -75,9 +75,12 @@ def scenarios(recording, suite, conclusion, link, recording_url):
     return result
 
 
-def artifact_payload(run_id):
+def artifact_payload(run_id, started_at=None):
     artifacts = import_run.get(f"/repos/{REPO}/actions/runs/{run_id}/artifacts?per_page=100")["artifacts"]
-    artifact = next((item for item in artifacts if item["name"] == "compatibility-recording" and not item["expired"]), None)
+    candidates = [item for item in artifacts
+                  if item["name"] == "compatibility-recording" and not item["expired"]
+                  and (started_at is None or item.get("created_at", "") >= started_at)]
+    artifact = max(candidates, key=lambda item: (item["created_at"], item["id"])) if candidates else None
     if not artifact:
         return None, None
     data = import_run.get(f"/repos/{REPO}/actions/artifacts/{artifact['id']}/zip", binary=True)
@@ -116,7 +119,7 @@ def main():
     if output.exists():
         print(f"already imported {identifier}")
         return
-    metadata, recording = artifact_payload(args.run)
+    metadata, recording = artifact_payload(args.run, run["run_started_at"])
     metadata = metadata or {"version": "main", "commit": run["head_sha"]}
     name = identifier + ".cast"
     relative = "content/docs/how-to/move-from-talos/" + name
