@@ -45,7 +45,7 @@ Agent exploration is additional coverage. Without a configured provider token, d
 
 [PR #104](https://github.com/HeimdallOS/heimdall/pull/104) adds agent-proof role reviews. Security and SRE cover node API, machine configuration, installer, reset, upgrade, and boot changes. Red-team covers workflow and tooling changes. Maintainer covers other changes above 200 changed lines.
 
-The [manual no-token run](https://github.com/HeimdallOS/heimdall/actions/runs/49058904884) completed successfully and posted one comment on the PR:
+The [manual no-token run](https://github.com/HeimdallOS/heimdall/actions/runs/49058904884) completed successfully and posted one comment on the PR. A [second run](/reports/agent-role-review-49061028651-1/) updated that same comment:
 
 > Selected roles: red-team.
 >
@@ -58,6 +58,12 @@ With a token, the review uses Claude Code or Copilot CLI. It accepts a finding o
 Builds, tests, and linters run on Linux development pods or CI runners. QEMU jobs use runners with KVM and destroy their test clusters afterward. Pull-request checks provide fast feedback; full fault scenarios and deterministic security rounds are intended to run nightly. Weekly and release-candidate checks add agent exploration.
 
 Read the workflow's actual run before relying on its schedule. Scheduled workflows had stopped firing in December; manual dispatch is needed to verify them. Release jobs take priority over fault and security experiments on shared runners.
+
+## Publishing a result
+
+The site's `import-fault-security` workflow checks completed scenario, security stand, and role-review runs hourly. It uses `scripts/import-run.py` for job evidence and adds the public verdict artifact when one exists. It opens a report PR for review; merging that PR publishes the result. It never downloads the encrypted private findings artifact.
+
+To import one completed run manually, dispatch `import-fault-security.yaml` in `HeimdallOS/heimdallos.github.io` with its numeric `run_id`. A missing or expired public artifact is stated in the report. Advisory review jobs do not count as completed agent reviews: their PR comments say whether the provider ran or was skipped.
 
 ## Frequently asked questions
 
