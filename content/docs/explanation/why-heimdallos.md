@@ -77,6 +77,10 @@ Today you manage the nodes with `talosctl`, which has its own configuration file
 !!! note "In progress"
     The design is [docs/design/0001-kubectl-node-api.md](https://github.com/HeimdallOS/heimdall/blob/main/docs/design/0001-kubectl-node-api.md), with status "proposed". The work is tracked in [issue #15](https://github.com/HeimdallOS/heimdall/issues/15).
 
+## Its own name and its own kubelet image
+
+Talos is a trademark of Sidero Labs, so HeimdallOS does not call itself Talos in what a user sees: a new node that generates its hostname names itself `heimdall-xxx-yyy`, and the installer, the boot menus and the node's messages use the HeimdallOS name. Nodes also stopped pulling the kubelet from Sidero's registry by default. New configurations run `ghcr.io/heimdallos/kubelet`, which HeimdallOS builds and signs from the kubelet binaries of the Kubernetes project. A node that you upgrade from Talos keeps its hostname and its kubelet image, so its Kubernetes node name does not change. [Names and defaults](/docs/explanation/names-and-defaults/) explains what changed, what keeps the Talos name and why. The change is tracked in [pull request #90](https://github.com/HeimdallOS/heimdall/pull/90).
+
 ## What stays the same
 
 HeimdallOS keeps the Talos API and the machine configuration format compatible. You can move a cluster from Talos to HeimdallOS node by node and move it back the same way; the [migration guide](/docs/how-to/move-from-talos/) describes the steps. If something that works on Talos does not work on HeimdallOS, it is a bug, and the project wants to hear about it in the [issue tracker](https://github.com/HeimdallOS/heimdall/issues).

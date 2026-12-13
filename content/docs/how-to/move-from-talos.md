@@ -260,6 +260,8 @@ The log of the counter has two start lines. The pod first started at 12:54:47 wi
 
 Recording: [mig-5-check.cast](mig-5-check.cast).
 
+The nodes of this cluster got their hostnames from DHCP, so the move could not change them. A node that generated its own hostname keeps it too: HeimdallOS gives `heimdall-` hostnames only to nodes it installs from scratch, and a node that ran Talos stays `talos-xxx-yyy`, with the same Kubernetes node name. The kubelet keeps the image that the Talos configuration names, `ghcr.io/siderolabs/kubelet`, until you run `talosctl upgrade-k8s`, which moves it to `ghcr.io/heimdallos/kubelet` on builds made after [pull request #90](https://github.com/HeimdallOS/heimdall/pull/90). [Names and defaults](/docs/explanation/names-and-defaults/) shows both checks from an end-to-end run.
+
 ## Switch discovery to the cluster itself
 
 A migrated cluster keeps sending its member list to `discovery.talos.dev`. To stop that, run the discovery service inside the cluster with the [in-cluster recipe](https://github.com/HeimdallOS/discovery-service/blob/main/docs/talos-in-cluster.md) of HeimdallOS/discovery-service. The recipe runs the server as a static pod on every control plane node, gives it a certificate from a CA of its own, and points every node at all control plane nodes, so the cluster keeps its member list and its KubeSpan mesh while one control plane node is down.
