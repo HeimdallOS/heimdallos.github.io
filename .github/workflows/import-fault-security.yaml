@@ -1,0 +1,74 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright The HeimdallOS Authors.
+# Reads public run evidence with the site token; no cross-repository secret.
+name: import-fault-security
+"on":
+  schedule:
+    - cron: "40 * * * *"
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Scenario, security stand, or role-review run ID; empty imports recent completed runs
+        default: ""
+permissions:
+  contents: read
+concurrency:
+  group: import-fault-security
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: install dependencies
+        run: pip install -r requirements.txt
+      - name: import completed runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_RUN_ID: ${{ inputs.run_id }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [[ -n "${INPUT_RUN_ID}" ]]; then
+            [[ "${INPUT_RUN_ID}" =~ ^[0-9]+$ ]] || exit 1
+            runs="${INPUT_RUN_ID}"
+            branch="reports/fault-security-${INPUT_RUN_ID}"
+          else
+            runs="$(for workflow in heimdall-scenarios.yaml heimdall-redteam.yaml heimdall-role-review.yaml; do
+              gh run list -R HeimdallOS/heimdall --workflow "$workflow" --status completed --limit 20 \
+                --json databaseId,conclusion --jq '.[] | select(.conclusion != "skipped") | .databaseId'
+            done)"
+            branch="reports/fault-security-$(date -u +%G-W%V)"
+          fi
+          if git ls-remote --exit-code --heads origin "${branch}" >/dev/null; then
+            git fetch origin "${branch}"
+            git checkout -b "${branch}" FETCH_HEAD
+            git merge --no-edit --signoff origin/main -m "chore(reports): merge main" -m "Assisted-by: LLM"
+          else
+            git checkout -b "${branch}" origin/main
+          fi
+          for run in ${runs}; do
+            python3 scripts/import-fault-security.py "${run}"
+            git add reports/
+          done
+          git diff --cached --quiet && exit 0
+          python3 scripts/build.py --out _site
+          git commit -s -m "feat(reports): import fault and security runs" -m "Assisted-by: LLM"
+          git push origin "${branch}"
+          gh workflow run site.yaml -R HeimdallOS/heimdallos.github.io --ref "${branch}"
+          if [[ -z "$(gh pr list -R HeimdallOS/heimdallos.github.io --head "${branch}" --state open --json number --jq '.[].number')" ]]; then
+            gh pr create -R HeimdallOS/heimdallos.github.io --base main --head "${branch}" \
+              --title "feat(reports): import fault and security evidence" \
+              --body "Imports completed scenario, security stand, and advisory review runs. Public verdict artifacts supply test outcomes; missing artifacts remain explicit."
+          fi

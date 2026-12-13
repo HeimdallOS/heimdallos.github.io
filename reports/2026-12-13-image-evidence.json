@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "2026-12-13-image-evidence",
+  "title": "Platform signatures and SBOM attestations",
+  "version": "main",
+  "repository": "HeimdallOS/.github",
+  "commit": "f14757b3fc967c387e6ed7c6f65aceba08dd69f7",
+  "date": "2026-12-13T03:30:09Z",
+  "runs": [
+    "https://github.com/HeimdallOS/.github/actions/runs/49061460290"
+  ],
+  "notes": "Temporary amd64 and arm64 probe; not a HeimdallOS release. The recorded run verifies the index, both platform manifests, and both SPDX and CycloneDX attestation types.",
+  "suites": [
+    {
+      "name": "image-evidence / syntax",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/.github/actions/runs/49061460290/job/150913795469",
+      "commit": "f14757b3fc967c387e6ed7c6f65aceba08dd69f7",
+      "ref": "ci/w3-supply-action",
+      "date": "2026-12-13T03:25:57Z",
+      "notes": ""
+    },
+    {
+      "name": "image-evidence / probe",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/.github/actions/runs/49061460290/job/150913851663",
+      "commit": "f14757b3fc967c387e6ed7c6f65aceba08dd69f7",
+      "ref": "ci/w3-supply-action",
+      "date": "2026-12-13T03:27:42Z",
+      "notes": ""
+    }
+  ],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
