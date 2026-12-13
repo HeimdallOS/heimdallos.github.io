@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "id": "2026-12-12-reset-quorum-down-member",
+  "title": "Reset refuses when another voting member is down",
+  "version": "docs/reset-quorum-recording",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "80e2ec3487dd6b5b0db037507e8550b06d7d3530",
+  "date": "2026-12-13T03:42:00Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/48977336781"
+  ],
+  "notes": "Recorded on a three-control-plane QEMU cluster with one member paused. This is branch evidence for PR 80, not a published heimdall.2 release or a concurrent-reset safety claim.",
+  "suites": [
+    {
+      "name": "docs-reset-quorum / record",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/48977336781/job/150641728836",
+      "commit": "80e2ec3487dd6b5b0db037507e8550b06d7d3530",
+      "ref": "docs/reset-quorum-recording",
+      "date": "2026-12-12T13:08:28Z",
+      "notes": ""
+    },
+    {
+      "name": "unit tests",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "QEMU cluster tests",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "Kubernetes conformance",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "upgrade and rollback",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "govulncheck",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "osv-scanner",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "CodeQL",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "Reset with another member down",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/how-to/reset-and-wipe/reset-member-down.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/48977336781",
+      "notes": "Three control plane nodes; one paused member; reset refused to preserve quorum."
+    }
+  ],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
