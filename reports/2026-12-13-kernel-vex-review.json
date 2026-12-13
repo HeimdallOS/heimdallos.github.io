@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "2026-12-13-kernel-vex-review",
+  "title": "Reviewed kernel suffix findings and digest-scoped VEX",
+  "version": "v1.15.0-heimdall.1",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "e8bb4e4e47b3fde1b6d61b786f093d90bdc33d75",
+  "date": "2026-12-13T08:35:28Z",
+  "runs": [],
+  "notes": "Live follow-up in Rivendell dev2 against the published .1 imager; not a claim that the original release ran this gate. The scanner retains unknown-severity findings.",
+  "suites": [],
+  "evidence": [],
+  "scenarios": [
+    {
+      "name": "Kernel version-suffix control",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/explanation/image-evidence/suffix-probe.cast",
+      "link": "https://heimdallos.github.io/docs/explanation/image-evidence/kernel-review.json",
+      "notes": "All 69 Linux CNA records mark 7.3.8 unaffected; diagnostic normalization removes matches on the same database."
+    },
+    {
+      "name": "Exact-digest VEX gate",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/explanation/image-evidence/vex-live.cast",
+      "link": "https://heimdallos.github.io/docs/explanation/image-evidence/reviewed-kernel-evidence.tar.gz",
+      "notes": "Reviewed digest passes Grype and Trivy; a wrong-digest VEX still fails Grype."
+    }
+  ],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
