@@ -71,6 +71,20 @@ class ComplianceEvidenceTests(unittest.TestCase):
             self.assertEqual((Path(out) / "evidence/1/hydrophone/e2e.log").read_text(), "real output")
             self.assertFalse((Path(out) / "e2e.log").exists())
 
+    def test_reusable_call_uses_executed_job_and_preserves_case_counts(self):
+        run = {"name": "release", "head_sha": "workflow", "head_branch": "main", "html_url": "https://example.org/run"}
+        jobs = [{"name": "release / compliance", "status": "skipped", "link": "https://example.org/skipped", "date": "early"},
+                {"name": "release / probe / compliance", "status": "passed", "link": "https://example.org/executed", "date": "later"}]
+        summary = {"suites": [{"name": "Sonobuoy, quick mode", "status": "passed", "passed": 8, "unit": "tests"}]}
+        result = importer.compliance_suites(run, jobs, summary)
+        self.assertEqual(result[0], jobs[0])
+        self.assertEqual(result[1]["link"], "https://example.org/executed")
+        self.assertEqual(result[1]["date"], "later")
+        self.assertEqual(result[1]["passed"], 8)
+        self.assertEqual(result[1]["unit"], "reported cases")
+        jobs[0]["status"] = "passed"
+        self.assertEqual(importer.compliance_suites(run, jobs, summary)[-1]["link"], run["html_url"])
+
     def test_checked_commit_differs_from_workflow_commit(self):
         run = {"name": "compliance", "head_sha": "workflow", "head_branch": "main", "html_url": "https://example.org"}
         summary = {"commit": "image", "version": "v1", "suites": [{"name": "PSS", "status": "passed"}]}
