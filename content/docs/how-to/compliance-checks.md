@@ -56,11 +56,11 @@ In the diagnostic run [49058742387](https://github.com/HeimdallOS/heimdall/actio
 
 CIS check 4.1.1 looked for `/etc/systemd/system/kubelet.service.d/10-kubeadm.conf`. A subsequent live inspection found no such file on the control planes or sampled worker, while the HeimdallOS service list showed kubelet running. The versioned exceptions file annotates this different service layout and retains the raw failure. Effective configuration and equivalent controls still need review.
 
-![Live control-plane service and file inspection](compliance-checks/cis-layout.gif)
+![Live control-plane service and file inspection](cis-layout.gif)
 
-![Live worker service and file inspection](compliance-checks/cis-layout-worker.gif)
+![Live worker service and file inspection](cis-layout-worker.gif)
 
-Download the [control-plane recording](compliance-checks/cis-layout.cast) and [worker recording](compliance-checks/cis-layout-worker.cast). These are read-only inspections of the disposable test cluster.
+Download the [control-plane recording](cis-layout.cast) and [worker recording](cis-layout-worker.cast). These are read-only inspections of the disposable test cluster.
 
 ## Schedule and publication
 
