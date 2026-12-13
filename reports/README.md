@@ -19,15 +19,29 @@ The token comes from `GH_TOKEN`, `GITHUB_TOKEN` or `gh auth token`.
 
 ## Compliance reports
 
-The `compliance` workflow in `heimdall` boots a QEMU cluster from a published installer image and checks it with the Kubernetes conformance tests (Sonobuoy), the CIS Kubernetes Benchmark (kube-bench) and the NSA, MITRE and CIS frameworks of Kubescape. It runs after every release, every night in quick mode, and by hand. Each run leaves an artifact named `compliance-summary` with one file, `summary.json`.
+The proposed `compliance` workflow checks a published installer in QEMU using
+Hydrophone or Sonobuoy, Pod Security admission, kube-bench and Kubescape.
+Its triggers cover completed releases, weekly edge runs and manual dispatch.
+These are workflow capabilities; a report only records checks that actually ran.
+The diagnostic run `49057764565` was cancelled before cluster boot and supplies
+no conformance or benchmark result.
 
-When a run given to `import-run.py` has that artifact, the script replaces the run's job with one suite per check and takes the version and commit from the summary, because the images were built from an earlier commit than the one the workflow ran from:
+When `import-run.py` finds a `compliance-summary` artifact, it imports one suite
+per check and takes the tested version and source commit from the artifact.
+Without that evidence it retains the job outcome and the workflow branch.
 
-```bash
-python3 scripts/import-run.py --run 48771044785 --id compliance-48771044785 --no-expected
-```
+The compliance importer polls completed runs hourly and groups new reports in
+one pull request per UTC week. A manual `run_id` uses a separate pull request.
+Preparation failures are retained even when there is no summary artifact; in
+that case the report names the workflow branch and does not invent a tested
+release or test counts. Scheduled execution must be verified with
+`workflow_dispatch` while GitHub scheduled triggers are unavailable.
 
-The `import-compliance` workflow here does this every hour for new runs, writes `reports/compliance-<run-id>.json` on a branch, starts the `site` check on it and opens a pull request. Runs started by a push to a branch are tests of the workflow and get no report.
+The importer reads the public source repository with the site's own token.
+A release workflow cannot dispatch it across repositories with its default
+`GITHUB_TOKEN`. Direct release dispatch remains an integration gap until the
+maintainers choose an authorization mechanism. No secret is created by this
+workflow.
 
 `summary.json` has the format `heimdall-compliance/1`:
 
@@ -36,11 +50,11 @@ The `import-compliance` workflow here does this every hour for new runs, writes 
 | `format` | `heimdall-compliance/1` |
 | `version` | The version that was checked |
 | `commit` | The commit its images were built from |
-| `context` | `installer` (image with digest), `kubernetes` (server version), `mode` (Sonobuoy mode), `run_id` and `run_url` |
+| `context` | `installer` (image with digest), `kubernetes` (server version), `mode` (full or quick selection), `backend` (runner), `run_id` and `run_url` |
 | `cluster` | `controlplanes` and `workers` |
 | `suites` | One entry per check, with the fields of a report suite plus `score`: the Kubescape compliance score, or for kube-bench the share of passed checks among passed and failed ones, in percent |
 
-Findings of kube-bench and Kubescape count as failures, as they do for the other scanners. The page shows the score in the suite's notes. A CI job in `heimdall` calls the script at the end of a release pipeline with `--run "$GITHUB_RUN_ID"` and opens a pull request here with the new file; the `site` workflow builds the site and checks the report before it is merged.
+Findings of kube-bench and Kubescape count as failures, as they do for the other scanners. The page shows the score in the suite's notes. The `site` workflow builds and validates each report before merge.
 
 ## Format
 

@@ -1,15 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright The HeimdallOS Authors.
-#
-# Turns finished runs of the compliance workflow in HeimdallOS/heimdall into
-# reports: for each run that has results and no report yet, it writes
-# reports/compliance-<run-id>.json with scripts/import-run.py on a branch,
-# starts the site check on it and opens a pull request. A maintainer merges it
-# after the check passes.
-#
-# The heimdall workflow cannot push here without a token of this repository,
-# so this workflow looks for new runs on a schedule instead. A run can also be
-# imported by hand.
+# Reads public run evidence with the site token; no cross-repository secret.
 name: import-compliance
 "on":
   schedule:
@@ -17,16 +8,13 @@ name: import-compliance
   workflow_dispatch:
     inputs:
       run_id:
-        description: ID of a compliance run in HeimdallOS/heimdall; empty means every new run
+        description: Compliance run ID; empty batches completed runs for the current UTC week
         default: ""
 permissions:
   contents: read
 concurrency:
   group: import-compliance
   cancel-in-progress: false
-env:
-  SOURCE_REPO: HeimdallOS/heimdall
-  SOURCE_WORKFLOW: heimdall-compliance.yaml
 jobs:
   import:
     runs-on: ubuntu-latest
@@ -37,58 +25,51 @@ jobs:
     steps:
       - name: checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: install dependencies
         run: pip install -r requirements.txt
-      - name: import new runs and open pull requests
+      - name: import completed runs
         env:
           GH_TOKEN: ${{ github.token }}
           INPUT_RUN_ID: ${{ inputs.run_id }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
           if [[ -n "${INPUT_RUN_ID}" ]]; then
+            [[ "${INPUT_RUN_ID}" =~ ^[0-9]+$ ]] || exit 1
             runs="${INPUT_RUN_ID}"
+            branch="reports/compliance-${INPUT_RUN_ID}"
           else
-            # Runs on pushes to a branch are tests of the workflow itself, not
-            # checks of a release, and get no report.
-            runs="$(gh run list --repo "${SOURCE_REPO}" --workflow "${SOURCE_WORKFLOW}" --status completed --limit 20 \
-              --json databaseId,event,conclusion \
-              --jq '.[] | select(.event != "push" and .conclusion != "cancelled" and .conclusion != "skipped") | .databaseId')"
+            runs="$(gh run list -R HeimdallOS/heimdall --workflow heimdall-compliance.yaml --status completed --limit 100 \
+              --json databaseId,event,conclusion --jq '.[] | select(.event != "push" and .conclusion != "skipped") | .databaseId')"
+            branch="reports/compliance-$(date -u +%G-W%V)"
           fi
-
+          if git ls-remote --exit-code --heads origin "${branch}" >/dev/null; then
+            git fetch origin "${branch}"
+            git checkout -b "${branch}" FETCH_HEAD
+            git merge --no-edit --signoff origin/main -m "chore(reports): merge main" -m "Assisted-by: LLM"
+          else
+            git checkout -b "${branch}" origin/main
+          fi
           for run in ${runs}; do
             id="compliance-${run}"
-            branch="reports/${id}"
-
-            if [[ -e "reports/${id}.json" ]] || git ls-remote --exit-code --heads origin "${branch}" >/dev/null; then
-              echo "run ${run}: already imported or waiting in ${branch}"
-              continue
-            fi
-            git checkout -q -B "${branch}" origin/main
-            python3 scripts/import-run.py --repo "${SOURCE_REPO}" --run "${run}" --id "${id}" --no-expected \
-              --notes "Kubernetes conformance tests and security benchmarks of a published installer image, run by the compliance workflow in a QEMU cluster on our CI runner."
-            python3 scripts/build.py --out _site
+            [[ ! -e "reports/${id}.json" ]] || continue
+            python3 scripts/import-run.py --repo HeimdallOS/heimdall --run "${run}" --id "${id}" --no-expected \
+              --notes "Compliance workflow evidence. A failed or cancelled preparation run is not a conformance result."
             git add "reports/${id}.json"
-            git commit -q -s -m "feat(reports): add the compliance report of run ${run}" -m "Assisted-by: LLM"
-            git push -q origin "${branch}"
-
-            # Pull requests and pushes made with this workflow's token do not
-            # start other workflows, so the site check is started by hand.
-            gh workflow run site.yaml -R HeimdallOS/heimdallos.github.io --ref "${branch}"
-
-            title="$(jq -r .title "reports/${id}.json")"
-            body="Adds the report made from https://github.com/${SOURCE_REPO}/actions/runs/${run} by scripts/import-run.py. The counts are the ones the tools reported, failures included."
-            # The organization may not let workflows open pull requests. The
-            # branch is pushed and checked either way, and the job page links
-            # to the form that opens the pull request.
-            if ! gh pr create -R HeimdallOS/heimdallos.github.io --base main --head "${branch}" \
-              --title "feat(reports): add the compliance report for ${title}" --body "${body}"; then
-              echo "::warning::could not open a pull request for ${branch}; open it at ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/main...${branch}?expand=1"
-              echo "- Open the pull request for run ${run}: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/main...${branch}?expand=1" >> "${GITHUB_STEP_SUMMARY}"
-            fi
           done
+          git diff --cached --quiet && exit 0
+          python3 scripts/build.py --out _site
+          git commit -s -m "feat(reports): import completed compliance runs" -m "Assisted-by: LLM"
+          git push origin "${branch}"
+          gh workflow run site.yaml -R HeimdallOS/heimdallos.github.io --ref "${branch}"
+          if [[ -z "$(gh pr list -R HeimdallOS/heimdallos.github.io --head "${branch}" --state open --json number --jq '.[].number')" ]]; then
+            gh pr create -R HeimdallOS/heimdallos.github.io --base main --head "${branch}" \
+              --title "feat(reports): import compliance evidence" \
+              --body "Imports completed compliance workflow runs, including preparation failures. Counts come from the recorded tool results."
+          fi
