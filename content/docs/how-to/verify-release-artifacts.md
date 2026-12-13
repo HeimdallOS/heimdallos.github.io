@@ -30,11 +30,13 @@ The script verifies the two signed checksum manifests, checks the files against 
 Release signatures, installer SPDX attestation and checksums verified.
 ```
 
-![Release signature verification](verify-release-artifacts/verify.gif)
+![Release signature verification](verify.gif)
 
-[Download the terminal recording](verify-release-artifacts/verify.cast). The recording was made in the `dev` pod on Rivendell on 13 December 2026 against the published release. Changing `images.txt` or using the wrong certificate identity caused the check to fail in separate negative tests.
+[Download the terminal recording](verify.cast). The recording was made in the `dev` pod on Rivendell on 13 December 2026 against the published release. Changing `images.txt` or using the wrong certificate identity caused the check to fail in separate negative tests.
 
 The release workflow runs the same check before uploading the release assets. A failed check stops release creation. Images have already been pushed at this stage; this check does not make registry tags private while verification runs.
+
+To repeat the published-release check in CI, dispatch `heimdall-release-verification.yaml` with `version=v1.15.0-heimdall.1`. The [manual run](https://github.com/HeimdallOS/heimdall/actions/runs/49058632284) passed on 13 December 2026. Its `release-verification` artifact contains the verification log.
 
 ## What this release proves
 
