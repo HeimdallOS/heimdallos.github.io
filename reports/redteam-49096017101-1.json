@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-49096017101-1",
+  "title": "main at f102257",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "f102257669953e738c6271749c99a3f97bb25610",
+  "date": "2026-12-13T18:22:21Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49096017101"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49096017101/job/151023060085",
+      "commit": "f102257669953e738c6271749c99a3f97bb25610",
+      "ref": "feat/w3-kernel-boards",
+      "date": "2026-12-13T10:03:02Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49096017101/job/151023061452",
+      "commit": "f102257669953e738c6271749c99a3f97bb25610",
+      "ref": "feat/w3-kernel-boards",
+      "date": "2026-12-13T10:02:54Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49096017101/job/151023061595",
+      "commit": "f102257669953e738c6271749c99a3f97bb25610",
+      "ref": "feat/w3-kernel-boards",
+      "date": "2026-12-13T10:02:54Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49096017101/job/151023062065",
+      "commit": "f102257669953e738c6271749c99a3f97bb25610",
+      "ref": "feat/w3-kernel-boards",
+      "date": "2026-12-13T10:02:54Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

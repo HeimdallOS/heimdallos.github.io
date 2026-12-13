@@ -1,0 +1,227 @@
+{
+  "schema": 1,
+  "id": "scenarios-48977274753-1",
+  "title": "v1.15.0-dev.8 at 832b170",
+  "version": "v1.15.0-dev.8",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "832b170e81bb594db5b203e5616b4739aa7df623",
+  "date": "2026-12-13T18:22:02Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/48977274753"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/48977274753/job/150641538198",
+      "commit": "832b170e81bb594db5b203e5616b4739aa7df623",
+      "ref": "feat/scenario-runner",
+      "date": "2026-12-12T13:01:07Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/48977274753/job/150641575206",
+      "commit": "832b170e81bb594db5b203e5616b4739aa7df623",
+      "ref": "feat/scenario-runner",
+      "date": "2026-12-12T13:04:24Z",
+      "notes": "Skipped packages have no test files."
+    },
+    {
+      "name": "scenarios / upgrade.rollback",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/48977274753/job/150642561758",
+      "commit": "832b170e81bb594db5b203e5616b4739aa7df623",
+      "ref": "feat/scenario-runner",
+      "date": "2026-12-12T13:12:38Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / etcd.quorum-loss",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/48977274753/job/150642561774",
+      "commit": "832b170e81bb594db5b203e5616b4739aa7df623",
+      "ref": "feat/scenario-runner",
+      "date": "2026-12-12T14:03:34Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / lifecycle.reboot-under-load",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/48977274753/job/150642561777",
+      "commit": "832b170e81bb594db5b203e5616b4739aa7df623",
+      "ref": "feat/scenario-runner",
+      "date": "2026-12-12T13:13:12Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / config.bad-patch-rollback",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/48977274753/job/150642561785",
+      "commit": "832b170e81bb594db5b203e5616b4739aa7df623",
+      "ref": "feat/scenario-runner",
+      "date": "2026-12-12T13:38:44Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / etcd.partition",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/48977274753/job/150642561789",
+      "commit": "832b170e81bb594db5b203e5616b4739aa7df623",
+      "ref": "feat/scenario-runner",
+      "date": "2026-12-12T13:59:50Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / storage.ephemeral-full",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/48977274753/job/150642561793",
+      "commit": "832b170e81bb594db5b203e5616b4739aa7df623",
+      "ref": "feat/scenario-runner",
+      "date": "2026-12-12T13:47:08Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / network.kubespan-nat",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/48977274753/job/150642561807",
+      "commit": "832b170e81bb594db5b203e5616b4739aa7df623",
+      "ref": "feat/scenario-runner",
+      "date": "2026-12-12T13:30:30Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / etcd.member-loss",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/48977274753/job/150642561814",
+      "commit": "832b170e81bb594db5b203e5616b4739aa7df623",
+      "ref": "feat/scenario-runner",
+      "date": "2026-12-12T14:01:40Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / report",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/48977274753/job/150660509304",
+      "commit": "832b170e81bb594db5b203e5616b4739aa7df623",
+      "ref": "feat/scenario-runner",
+      "date": "2026-12-12T14:03:46Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [
+    {
+      "name": "config.bad-patch-rollback: Reject an invalid patch, and roll back harmful patches applied in try mode",
+      "verdict": "fail",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-48977274753-artifact-16619601033.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/48977274753",
+      "notes": "Cluster: QEMU, ha-3cp-3w, 172.20.20.0/24. HeimdallOS v1.15.0-dev.8. Took 4m0s. step 3 (Break the kubelet of worker-1 in try mode, with a rollback after three minutes) failed: the command failed: exit status 1"
+    },
+    {
+      "name": "etcd.member-loss: Lose the control plane node that leads etcd and bring it back",
+      "verdict": "fail",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-48977274753-artifact-16620756634.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/48977274753",
+      "notes": "Cluster: QEMU, ha-3cp-3w, 172.20.21.0/24. HeimdallOS v1.15.0-dev.8. Took 13m0s. invariant etcd.writes-max-gap <= 30s does not hold: the longest time without an acknowledged write, outside expected outages, was 45s"
+    },
+    {
+      "name": "etcd.partition: Cut the etcd leader off from the other control plane nodes and heal the partition",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-48977274753-artifact-16620237734.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/48977274753",
+      "notes": "Cluster: QEMU, ha-3cp-3w, 172.20.22.0/24. HeimdallOS v1.15.0-dev.8. Took 11m0s."
+    },
+    {
+      "name": "etcd.quorum-loss: Lose two of three control plane nodes with their disks and restore etcd from a snapshot",
+      "verdict": "fail",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-48977274753-artifact-16620446988.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/48977274753",
+      "notes": "Cluster: QEMU, ha-3cp-3w, 172.20.23.0/24. HeimdallOS v1.15.0-dev.8. Took 24m0s. step 8 (etcd on cp-1 waits to be bootstrapped) failed: still not done after 15m0s: cp-1 has no service etcd invariant web.available >= 99% does not hold: 86.15% of 657 requests succeeded outside expected outages; longest failure 0s; first error: GET http://172.20.23.4:31237/hostname: Get \"http://172.20.23.4:31237/hostname\": dial tcp 172.20.23.4:31237: connect: connection refused invariant workloads.no-data-loss does not hold: counter: 407 reads, never lower than an earlier read, last value 2043; etcd-writer: cannot list the written ConfigMaps: Get \"https://172.20.23.1:6443/api/v1/namespaces/scn-etcd-quorum-loss-6dc52a/configmaps?labelSelector=heimdallos.dev%2Fwriter%3D6dc52a7c&limit=2000\": EOF"
+    },
+    {
+      "name": "lifecycle.reboot-under-load: Reboot every node in turn while the workloads run",
+      "verdict": "fail",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-48977274753-artifact-16619085129.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/48977274753",
+      "notes": "Cluster: QEMU, ha-3cp-3w, 172.20.24.0/24. HeimdallOS v1.15.0-dev.8. Took 3m0s. step 1 (Drain and reboot the workers one by one, then the control plane nodes) failed: reboot of worker-1: exit status 1 invariant web.available >= 99% does not hold: 98.36% of 61 requests succeeded outside expected outages; longest failure 0s; first error: GET http://172.20.24.4:30991/hostname: Get \"http://172.20.24.4:30991/hostname\": dial tcp 172.20.24.4:30991: connect: connection refused"
+    },
+    {
+      "name": "network.kubespan-nat: Join a worker behind NAT to the cluster through KubeSpan",
+      "verdict": "fail",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-48977274753-artifact-16619392039.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/48977274753",
+      "notes": "Cluster: QEMU, ha-3cp-3w, 172.20.25.0/24. HeimdallOS v1.15.0-dev.8. Took 10m0s. setup: talosctl cluster create failed: exit status 1"
+    },
+    {
+      "name": "storage.ephemeral-full: Fill the EPHEMERAL volume of a worker; the node evicts pods, stays up and recovers",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-48977274753-artifact-16619189170.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/48977274753",
+      "notes": "Cluster: QEMU, ha-3cp-3w, 172.20.26.0/24. HeimdallOS v1.15.0-dev.8. Took 15m0s."
+    },
+    {
+      "name": "upgrade.rollback: Upgrade every node under load, then roll a control plane node and a worker back",
+      "verdict": "fail",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-48977274753-artifact-16617904472.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/48977274753",
+      "notes": "Cluster: QEMU, ha-3cp-3w, 172.20.27.0/24. HeimdallOS v1.15.0-dev.7. Took 7m0s. step 1 (Upgrade the control plane nodes one by one, then the workers) failed: upgrade of worker-1: exit status 1 invariant nodes.no-reboot-loop does not hold: cp-2 booted again in the last two minutes of the run; cp-3 booted again in the last two minutes of the run"
+    }
+  ],
+  "coverage": {
+    "percent": 1.29,
+    "link": null,
+    "verified_live": {
+      "percent": 1.29,
+      "covered": 40,
+      "total": 3080,
+      "notes": "inventory elements named in covers: of scenarios that passed on a live cluster"
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-49089864459-1",
+  "title": "main at 12910c6",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "12910c6376ff7f2af7f0288ba31bebdb2e8d606e",
+  "date": "2026-12-13T18:22:34Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49089864459"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49089864459/job/151003699633",
+      "commit": "12910c6376ff7f2af7f0288ba31bebdb2e8d606e",
+      "ref": "ci/w3-supply-chain",
+      "date": "2026-12-13T08:57:13Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49089864459/job/151003700695",
+      "commit": "12910c6376ff7f2af7f0288ba31bebdb2e8d606e",
+      "ref": "ci/w3-supply-chain",
+      "date": "2026-12-13T08:57:04Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49089864459/job/151003700749",
+      "commit": "12910c6376ff7f2af7f0288ba31bebdb2e8d606e",
+      "ref": "ci/w3-supply-chain",
+      "date": "2026-12-13T08:57:04Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49089864459/job/151003700928",
+      "commit": "12910c6376ff7f2af7f0288ba31bebdb2e8d606e",
+      "ref": "ci/w3-supply-chain",
+      "date": "2026-12-13T08:57:04Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
