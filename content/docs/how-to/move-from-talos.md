@@ -227,7 +227,9 @@ hourly and accepts a manual `run_id`. It proposes a report PR with the terminal
 recording, tested version and command outcomes, then explicitly runs site
 validation. It does not merge that PR. A manually tested all-skipped workflow
 produced no report. Missing, interrupted or unsupported commands are never
-inferred to have passed from the job status.
+inferred to have passed from the job status. Each report uses artifacts created
+since the current run attempt started. If a rerun fails before recording commands,
+the importer does not reuse a recording from an earlier attempt.
 
 ## Before you start
 

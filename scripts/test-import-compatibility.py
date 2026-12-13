@@ -2,9 +2,11 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright The HeimdallOS Authors.
 import importlib.util
+import io
 import json
 from pathlib import Path
 import unittest
+import zipfile
 from unittest.mock import patch
 
 spec = importlib.util.spec_from_file_location("compat", Path(__file__).with_name("import-compatibility.py"))
@@ -58,6 +60,26 @@ class Results(unittest.TestCase):
     def test_missing_artifact_does_not_invent_tested_version(self):
         with patch.object(compat.import_run, "get", return_value={"artifacts": []}):
             self.assertEqual(compat.artifact_payload(123), (None, None))
+
+
+    def test_rerun_cannot_reuse_previous_attempt_artifact(self):
+        artifact = {"id": 1, "name": "compatibility-recording", "expired": False,
+                    "created_at": "2026-12-13T05:58:44Z"}
+        with patch.object(compat.import_run, "get", return_value={"artifacts": [artifact]}) as get:
+            self.assertEqual(compat.artifact_payload(123, "2026-12-13T06:03:58Z"), (None, None))
+            get.assert_called_once()
+
+    def test_newest_current_attempt_artifact_wins(self):
+        metadata = {"schema": 1, "version": "v1.15.0-heimdall.1", "commit": "a" * 40, "suite": "corpus"}
+        archive = io.BytesIO()
+        with zipfile.ZipFile(archive, "w") as output:
+            output.writestr("target.json", json.dumps(metadata))
+        artifacts = [{"id": identifier, "name": "compatibility-recording", "expired": False,
+                      "created_at": timestamp} for identifier, timestamp in
+                     [(1, "2026-12-13T06:04:00Z"), (2, "2026-12-13T06:05:00Z")]]
+        with patch.object(compat.import_run, "get", side_effect=[{"artifacts": artifacts}, archive.getvalue()]) as get:
+            self.assertEqual(compat.artifact_payload(123, "2026-12-13T06:03:58Z"), (metadata, None))
+            self.assertIn("/artifacts/2/zip", get.call_args.args[0])
 
 
 if __name__ == "__main__":
