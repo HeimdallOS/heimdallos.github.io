@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "id": "2026-12-12-debrand-e2e-109",
+  "title": "Hostname and kubelet defaults: pre-release checks",
+  "version": "fix/debrand-user-strings",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "1124dd45ad7cf6598f6e5387ec39ada7a573f0b7",
+  "date": "2026-12-13T03:18:06Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/48977757172"
+  ],
+  "notes": "Fresh installation and migration from Talos v1.14.8 passed. The full run failed while creating the previous-HeimdallOS source cluster: duplicate kubelet configuration. This is not release validation. Logs were read from the gh run view cache after the direct download timed out.",
+  "suites": [
+    {
+      "name": "e2e-qemu / e2e-qemu",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/48977757172/job/150643069283",
+      "commit": "1124dd45ad7cf6598f6e5387ec39ada7a573f0b7",
+      "ref": "fix/debrand-user-strings",
+      "date": "2026-12-12T14:34:42Z",
+      "notes": ""
+    },
+    {
+      "name": "unit tests",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "Kubernetes conformance",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "upgrade and rollback",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "govulncheck",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "osv-scanner",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "CodeQL",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "Fresh-install hostnames",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/explanation/names-and-defaults/fresh-fresh-hostname.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/48977757172",
+      "notes": "DHCP hostnames disabled"
+    },
+    {
+      "name": "Talos migration preserves names",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/explanation/names-and-defaults/talos-after-hostname.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/48977757172",
+      "notes": "Talos v1.14.8 to v1.15.0-e2e.109"
+    },
+    {
+      "name": "Previous HeimdallOS migration",
+      "verdict": "fail",
+      "recording": null,
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/48977757172",
+      "notes": "Source cluster rejected duplicate kubelet configuration before upgrade"
+    }
+  ],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
