@@ -185,6 +185,9 @@ sections:
     - title: Why HeimdallOS, and how it differs from Talos
       path: explanation/why-heimdallos.md
       query: talos alternative
+    - title: "HeimdallOS names and upstream defaults"
+      path: explanation/names-and-defaults.md
+      query: heimdallos kubelet image hostname talos
 
   project:
     - title: Roadmap
