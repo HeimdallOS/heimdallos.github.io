@@ -1,0 +1,186 @@
+{
+  "schema": 1,
+  "id": "compliance-49072078589",
+  "title": "v1.15.0-heimdall.1 at e8bb4e4",
+  "version": "v1.15.0-heimdall.1",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "e8bb4e4e47b3fde1b6d61b786f093d90bdc33d75",
+  "date": "2026-12-13T05:45:32Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49072078589"
+  ],
+  "notes": "Compliance workflow evidence. A failed or cancelled preparation run is not a conformance result.",
+  "suites": [
+    {
+      "name": "release / compliance-probe / check-evidence",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49072078589/job/150947736405",
+      "commit": "b854f3d31d8ff6880e7cb7ef686709f0d11b0924",
+      "ref": "ci/compliance-dispatch-check",
+      "date": "2026-12-13T05:32:03Z",
+      "notes": ""
+    },
+    {
+      "name": "release / release",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49072078589/job/150947737413",
+      "commit": "b854f3d31d8ff6880e7cb7ef686709f0d11b0924",
+      "ref": "ci/compliance-dispatch-check",
+      "date": "2026-12-13T05:31:54Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "release / build-test-publish",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49072078589/job/150947737621",
+      "commit": "b854f3d31d8ff6880e7cb7ef686709f0d11b0924",
+      "ref": "ci/compliance-dispatch-check",
+      "date": "2026-12-13T05:31:54Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "release / compliance-probe / compliance",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49072078589/job/150947775875",
+      "commit": "b854f3d31d8ff6880e7cb7ef686709f0d11b0924",
+      "ref": "ci/compliance-dispatch-check",
+      "date": "2026-12-13T05:41:15Z",
+      "notes": ""
+    },
+    {
+      "name": "release / Kubernetes conformance (Sonobuoy, quick mode)",
+      "status": "passed",
+      "passed": 8,
+      "failed": 0,
+      "skipped": 3302,
+      "unit": "tests",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49072078589/job/150947737777",
+      "commit": "e8bb4e4e47b3fde1b6d61b786f093d90bdc33d75",
+      "ref": "v1.15.0-heimdall.1",
+      "date": "2026-12-13T05:31:54Z",
+      "notes": "Quick mode runs a single test to check that the cluster can run conformance tests at all. Checked on 3 control planes and 2 workers in QEMU, Kubernetes v1.38.0-rc.1, installer ghcr.io/heimdallos/installer:v1.15.0-heimdall.1@sha256:e1edcddc8464acc9f30bdac6ade2c2dc05841cff71b9ff4031e91e0e9f4963b4."
+    },
+    {
+      "name": "release / Pod Security Standards",
+      "status": "passed",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "checks",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49072078589/job/150947737777",
+      "commit": "e8bb4e4e47b3fde1b6d61b786f093d90bdc33d75",
+      "ref": "v1.15.0-heimdall.1",
+      "date": "2026-12-13T05:31:54Z",
+      "notes": "Checks baseline enforcement, restricted warnings and explicit restricted admission. Checked on 3 control planes and 2 workers in QEMU, Kubernetes v1.38.0-rc.1, installer ghcr.io/heimdallos/installer:v1.15.0-heimdall.1@sha256:e1edcddc8464acc9f30bdac6ade2c2dc05841cff71b9ff4031e91e0e9f4963b4."
+    },
+    {
+      "name": "release / CIS Kubernetes Benchmark (kube-bench, cis-2.0)",
+      "status": "failed",
+      "passed": 74,
+      "failed": 22,
+      "skipped": 60,
+      "unit": "checks",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49072078589/job/150947737777",
+      "commit": "e8bb4e4e47b3fde1b6d61b786f093d90bdc33d75",
+      "ref": "v1.15.0-heimdall.1",
+      "date": "2026-12-13T05:31:54Z",
+      "notes": "77.1% of the checks that kube-bench decided passed. Skipped counts the warnings: checks that kube-bench cannot decide automatically and leaves for a person to review. The benchmark was written for clusters set up with kubeadm, so checks that look for files in kubeadm locations fail where HeimdallOS keeps the setting elsewhere. Applicability annotations in cis-exceptions.yaml do not change these raw counts. controlplane node compliance-controlplane-1 (master,controlplane,etcd,policies,node): 56 passed, 21 failed, 54 warnings; worker node compliance-worker-1 (node): 18 passed, 1 failed, 6 warnings. Checked on 3 control planes and 2 workers in QEMU, Kubernetes v1.38.0-rc.1, installer ghcr.io/heimdallos/installer:v1.15.0-heimdall.1@sha256:e1edcddc8464acc9f30bdac6ade2c2dc05841cff71b9ff4031e91e0e9f4963b4."
+    },
+    {
+      "name": "release / Kubescape: NSA-CISA Kubernetes Hardening Guidance",
+      "status": "failed",
+      "passed": 8,
+      "failed": 16,
+      "skipped": 2,
+      "unit": "controls",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49072078589/job/150947737777",
+      "commit": "e8bb4e4e47b3fde1b6d61b786f093d90bdc33d75",
+      "ref": "v1.15.0-heimdall.1",
+      "date": "2026-12-13T05:31:54Z",
+      "notes": "Compliance score 63.3%, as Kubescape computes it from the resources that pass each control. Counts are controls. A control is skipped when it needs a manual review or applies to nothing in the cluster, or lacks required host sensor data. Checked on 3 control planes and 2 workers in QEMU, Kubernetes v1.38.0-rc.1, installer ghcr.io/heimdallos/installer:v1.15.0-heimdall.1@sha256:e1edcddc8464acc9f30bdac6ade2c2dc05841cff71b9ff4031e91e0e9f4963b4."
+    },
+    {
+      "name": "release / Kubescape: MITRE ATT&CK",
+      "status": "failed",
+      "passed": 12,
+      "failed": 12,
+      "skipped": 2,
+      "unit": "controls",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49072078589/job/150947737777",
+      "commit": "e8bb4e4e47b3fde1b6d61b786f093d90bdc33d75",
+      "ref": "v1.15.0-heimdall.1",
+      "date": "2026-12-13T05:31:54Z",
+      "notes": "Compliance score 73.9%, as Kubescape computes it from the resources that pass each control. Counts are controls. A control is skipped when it needs a manual review or applies to nothing in the cluster, or lacks required host sensor data. Checked on 3 control planes and 2 workers in QEMU, Kubernetes v1.38.0-rc.1, installer ghcr.io/heimdallos/installer:v1.15.0-heimdall.1@sha256:e1edcddc8464acc9f30bdac6ade2c2dc05841cff71b9ff4031e91e0e9f4963b4."
+    },
+    {
+      "name": "release / Kubescape: CIS Kubernetes Benchmark (cis-v1.12.0)",
+      "status": "failed",
+      "passed": 38,
+      "failed": 40,
+      "skipped": 53,
+      "unit": "controls",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49072078589/job/150947737777",
+      "commit": "e8bb4e4e47b3fde1b6d61b786f093d90bdc33d75",
+      "ref": "v1.15.0-heimdall.1",
+      "date": "2026-12-13T05:31:54Z",
+      "notes": "Compliance score 39.2%, as Kubescape computes it from the resources that pass each control. Counts are controls. A control is skipped when it needs a manual review or applies to nothing in the cluster, or lacks required host sensor data. Checked on 3 control planes and 2 workers in QEMU, Kubernetes v1.38.0-rc.1, installer ghcr.io/heimdallos/installer:v1.15.0-heimdall.1@sha256:e1edcddc8464acc9f30bdac6ade2c2dc05841cff71b9ff4031e91e0e9f4963b4."
+    },
+    {
+      "name": "release / DISA STIG",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "checks",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49072078589/job/150947737777",
+      "commit": "e8bb4e4e47b3fde1b6d61b786f093d90bdc33d75",
+      "ref": "v1.15.0-heimdall.1",
+      "date": "2026-12-13T05:31:54Z",
+      "notes": "Not run: the pinned Kubescape tool's framework catalog has no DISA STIG policy. A reviewed policy source is required. Checked on 3 control planes and 2 workers in QEMU, Kubernetes v1.38.0-rc.1, installer ghcr.io/heimdallos/installer:v1.15.0-heimdall.1@sha256:e1edcddc8464acc9f30bdac6ade2c2dc05841cff71b9ff4031e91e0e9f4963b4."
+    },
+    {
+      "name": "release / FIPS 140-3 userspace",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "checks",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49072078589/job/150947737777",
+      "commit": "e8bb4e4e47b3fde1b6d61b786f093d90bdc33d75",
+      "ref": "v1.15.0-heimdall.1",
+      "date": "2026-12-13T05:31:54Z",
+      "notes": "Not run: optional builds and booted per-service mode checks remain in docs/design/fips-userspace.md. Checked on 3 control planes and 2 workers in QEMU, Kubernetes v1.38.0-rc.1, installer ghcr.io/heimdallos/installer:v1.15.0-heimdall.1@sha256:e1edcddc8464acc9f30bdac6ade2c2dc05841cff71b9ff4031e91e0e9f4963b4."
+    }
+  ],
+  "evidence": [
+    {
+      "name": "49072078589: sonobuoy/plugin/plugins/e2e/results/global/e2e.log",
+      "link": "/reports/evidence/49072078589/sonobuoy/plugin/plugins/e2e/results/global/e2e.log"
+    },
+    {
+      "name": "49072078589: sonobuoy/plugin/plugins/e2e/results/global/junit_01.xml",
+      "link": "/reports/evidence/49072078589/sonobuoy/plugin/plugins/e2e/results/global/junit_01.xml"
+    }
+  ],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
