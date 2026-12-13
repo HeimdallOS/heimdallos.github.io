@@ -32,6 +32,8 @@ jobs:
           python-version: "3.12"
       - name: install dependencies
         run: pip install -r requirements.txt
+      - name: test report imports
+        run: python3 -m unittest discover -s tests
       - name: build the site
         run: python3 scripts/build.py --out _site
       - name: check links
