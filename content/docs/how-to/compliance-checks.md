@@ -44,7 +44,7 @@ Open the run's summary and the corresponding entry under [Test reports](/reports
 
 The conformance artifact preserves `e2e.log` and JUnit. The report importer copies those files beneath `/reports/evidence/<run-id>/` and links them from the report. Raw benchmark JSON and terminal recordings remain in the `compliance-results` workflow artifact. Artifact retention is 90 days; a report with an unavailable artifact says so rather than inventing counts.
 
-The release gate calls the full workflow before GitHub release publication. The release includes `heimdallos-conformance-<version>.tar.gz` and its verification bundle. Its notes link the reports index and source run while the report PR is being published.
+The release gate calls the full workflow before GitHub release publication. The release includes `heimdallos-conformance-<version>.tar.gz` and its verification bundle. The archive is also listed in the signed SHA-256 and SHA-512 checksum files. Its notes link the reports index and source run while the report PR is being published.
 
 Pod Security probes check four cases: an ordinary baseline pod is accepted with a restricted warning, a privileged pod is refused by the default baseline policy, a privileged pod is refused in an explicitly restricted namespace, and a restricted-compliant pod is accepted there. They use server-side dry runs and delete their temporary namespace.
 
