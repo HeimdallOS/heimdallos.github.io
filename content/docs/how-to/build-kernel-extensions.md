@@ -28,6 +28,8 @@ Use the resulting `kernel.release`, configuration, `Module.symvers`, certificate
 
 The [recorded signing helper checks](/docs/explanation/our-kernel/) exercise ephemeral fallback, enrolled identities and rejection of invalid inputs. The module verifier checks the appended signature against the exact public certificate; its tests reject a different signer, modified bytes and missing or truncated signatures.
 
+A separate `kernel-module-candidate` workflow can verify the published SDK and extension by immutable digest and boot a minimal QEMU guest without recompiling the kernel. It requires the signed module to load and unsigned and wrong-key copies to be rejected. No successful runtime result is recorded yet.
+
 Runtime acceptance remains separate: boot the exact candidate kernel, load the signed extension, then verify rejection of unsigned and differently signed copies. A valid signature alone does not prove that the module loads or functions.
 
 ## Undo

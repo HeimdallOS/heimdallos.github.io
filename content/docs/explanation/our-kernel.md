@@ -35,6 +35,8 @@ The signing checks ran in the Rivendell development pod. They accepted a valid k
 
 The [first arm64 attempt](/reports/kernel-candidate-49062244355/) stopped at Buildx filesystem permissions. The [second attempt](/reports/kernel-candidate-49062747441/) found an incompatible Dockerfile frontend. A later attempt reached native compilation and was cancelled to correct a subsequent build command. Public reports retain these outcomes instead of treating them as successful kernel builds.
 
+The [board-profile CI report](/reports/kernel-board-ci-49065957099/) records separate failures in existing Go tests whose expected error wording differs from implementation. Those are not kernel or board boot results.
+
 ## Release gates
 
 The candidate needs successful native builds, a comparison of two clean builds, module loading and rejection checks, and a generic arm64 QEMU boot. Before it becomes the default, the QEMU integration suite, scenarios and the security stand must also pass on that exact kernel. Raspberry Pi hardware acceptance is separate: **needs: Raspberry Pi 5 boards**. A QEMU virt result cannot establish Pi firmware, Ethernet or storage compatibility.
