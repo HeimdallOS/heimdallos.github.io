@@ -9,7 +9,7 @@ This page lists those changes one by one. Some of them already work, and the oth
 
 ## An upstream release with a patch series
 
-Each HeimdallOS release starts from an upstream Talos release tag and applies a small patch series. It keeps the upstream kernel, the `siderolabs/pkgs` package base, the default `ghcr.io/siderolabs/kubelet` image and compatible machine configuration and APIs. The command name `talosctl` stays, with a thin alias over the kubectl node API under development. HeimdallOS adds open replacements for closed services, fixes that upstream does not take, and public checks and reports. Its build and signing pipeline publishes the resulting images.
+HeimdallOS is moving to a release model that applies a small patch series to an upstream Talos release tag. The current development line still has an untagged upstream fork point, recorded in the [upstream-sync report](/docs/project/upstream-sync/). It keeps the upstream kernel, the `siderolabs/pkgs` package base, the default `ghcr.io/siderolabs/kubelet` image and compatible machine configuration and APIs. The command name `talosctl` stays, with a thin alias over the kubectl node API under development. HeimdallOS adds open replacements for closed services, fixes that upstream does not take, and public checks and reports. Its build and signing pipeline publishes the resulting images.
 
 [Names and defaults](/docs/explanation/names-and-defaults/) explains why the operating system presents itself as HeimdallOS while API identifiers and upstream defaults stay compatible. A separate package-base effort is parked as a fallback if the upstream licence changes; it is not the package base of this release.
 

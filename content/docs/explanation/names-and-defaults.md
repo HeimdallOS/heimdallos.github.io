@@ -2,7 +2,7 @@
 title: "HeimdallOS names and upstream defaults"
 description: Why HeimdallOS changes the names people read while keeping Talos API identifiers, hostnames, the upstream kernel, package base, kubelet image and talosctl compatible.
 weight: 30
-verified: pending release validation
+verified: v1.15.0-e2e.136, 2026-12-13
 ---
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <!-- Copyright The HeimdallOS Authors. -->
@@ -10,7 +10,7 @@ HeimdallOS identifies itself by its own name in node and installer messages, log
 
 ## Talos plus a patch series
 
-Each release is an upstream Talos release tag plus the HeimdallOS patch series. The kernel and `siderolabs/pkgs` package base stay upstream. The default kubelet image remains `ghcr.io/siderolabs/kubelet`. The optional HeimdallOS kubelet build remains available, but this change does not select it for users.
+The release model is an upstream Talos release tag plus the HeimdallOS patch series. The current development line still uses the untagged upstream fork point `60990b12`; the [upstream-sync report](/docs/project/upstream-sync/) records that transition explicitly. The kernel and `siderolabs/pkgs` package base stay upstream. The default kubelet image remains `ghcr.io/siderolabs/kubelet`. The optional HeimdallOS kubelet build remains available, but this change does not select it for users.
 
 HeimdallOS focuses on open replacements for Sidero's closed services, a small patch series of fixes, and checks with public reports. The in-cluster discovery service replaces the hosted discovery service because its server is under the Business Source License; the replacement is Apache-2.0 software. Image-builder provides an open image-building service. HeimdallOS keeps its own build, signing and release pipeline.
 
@@ -20,7 +20,28 @@ The separate package-base effort is parked as a fallback if upstream closes its 
 
 The OS name comes from `version.Name`. It appears in `/etc/os-release`, the banner, installation and boot messages, GRUB and ISO entries, and the ISO label. Release images use HeimdallOS image names.
 
-LIVE_RUN_EVIDENCE
+The [manual QEMU run](https://github.com/HeimdallOS/heimdall/actions/runs/49062451118) on 13 December 2026 built `v1.15.0-e2e.136` from `de714598`. The recording read this from a booted control plane node:
+
+```console
+$ talosctl read /etc/os-release
+NAME="HeimdallOS"
+ID=heimdallos
+ID_LIKE=talos
+VERSION_ID=v1.15.0-e2e.136
+PRETTY_NAME="HeimdallOS (v1.15.0-e2e.136)"
+HOME_URL="https://heimdallos.github.io/"
+BUG_REPORT_URL="https://github.com/HeimdallOS/heimdall/issues"
+VENDOR_NAME="The HeimdallOS Authors"
+VENDOR_URL="https://heimdallos.github.io/"
+$ talosctl get kubeletspec -o jsonpath={.spec.image}
+ghcr.io/siderolabs/kubelet:v1.38.0-rc.1
+```
+
+![OS identity and the upstream kubelet image](branding.gif)
+
+[Terminal recording](branding.cast) · [Run report](/reports/2026-12-13-os-branding/)
+
+This is branch evidence, not the published heimdall.2 release. The run passed the short integration suite and node API checks with BIOS boot. Physical UEFI firmware and the release ISO were not exercised by this run.
 
 ## Hostnames and kubelet
 
