@@ -33,6 +33,12 @@ The [etcd partition recording](etcd-partition.cast) comes from that run. It reco
 
 The [heimdall.1 rerun](/reports/scenarios-49060938180-1/) failed two checks: the network patch did not disconnect the node, and the writer stalled through the QEMU proxy during an etcd partition. Kubelet try rollback passed. Direct API and web probes stayed available throughout the partition, and all acknowledged writes survived. These results motivated corrections to the harness; they do not establish that the corrected scenarios pass.
 
+A [second configuration run](https://github.com/HeimdallOS/heimdall/actions/runs/49063778438) identified an operating-system defect in heimdall.1: `LinkConfig` with `up: false` was accepted, but merging it with the DHCP link specification kept the interface up. The node still answered its API thirty seconds later. [Issue #121](https://github.com/HeimdallOS/heimdall/issues/121) tracks the defect and its regression test. The scenario is quarantined against the affected release, with an explicit manual run available to reproduce it; the successful kubelet rollback does not imply that network rollback passed.
+
+![The network patch is accepted but the node still answers](link-down-heimdall-1.gif)
+
+This excerpt shows steps 7–9 of the [complete configuration recording](link-down-heimdall-1.cast). It records the affected release, not a validation of the proposed fix.
+
 A failure can expose an operating-system defect or a mistaken test. In this run, rebooting a worker failed when the client tried to fetch a kubeconfig from the worker API, which only serves kubeconfigs on control plane nodes. The useful result is the reproducible failure and its cause, not a green badge obtained by relaxing an invariant.
 
 ## Security evidence
@@ -40,6 +46,8 @@ A failure can expose an operating-system defect or a mistaken test. In this run,
 The [13 December deterministic round](https://github.com/HeimdallOS/heimdall/actions/runs/49057973309) completed successfully against v1.15.0-heimdall.1. It recorded 78 passes, four informational checks, no errors, and no findings across 82 attempts. The agent did not run. Its [report](/reports/2026-12-13-v1.15.0-heimdall.1-6026b1b/) records the workflow outcome.
 
 The security stand creates disposable QEMU clusters and runs deterministic attacks against their node and Kubernetes APIs. Detailed findings remain private until a fix ships. Public reports contain counts and outcomes; encrypted artifacts are for the maintainers listed as recipients.
+
+The [candidate round](/reports/redteam-49068082220-1/) reproduced the same deterministic result and recorded both tested images explicitly: `ghcr.io/heimdallos/imager:v1.15.0-heimdall.1` and `ghcr.io/heimdallos/installer:v1.15.0-heimdall.1`. The agent was skipped without a token, and cluster cleanup passed. To reproduce this check, dispatch `heimdall-redteam.yaml` with `round=rc` and `release_tag=v1.15.0-heimdall.1`. A supplied candidate must already be published as a prerelease of the newest HeimdallOS line. The workflow also detects candidates published by the release workflow, including releases created with `GITHUB_TOKEN`.
 
 Agent exploration is additional coverage. Provider failures are failed agent suites; reaching the time budget produces a skipped suite with partial attempt counts. An attempt count is not a count of passing security checks. Without a configured provider token, deterministic checks must still run and the report must state that the agent was skipped. The [security stand design](https://github.com/HeimdallOS/heimdall/blob/main/docs/design/0003-security-stand.md) describes the threat models and handling of findings.
 
@@ -55,15 +63,27 @@ The [manual no-token run](https://github.com/HeimdallOS/heimdall/actions/runs/49
 
 With a token, the review uses Claude Code or Copilot CLI. It accepts a finding only when its quoted source matches the named file and line at the reviewed commit. This checks the evidence location, not the truth of the model's conclusion. Review failures and findings are advisory. Forks do not receive provider secrets.
 
+The [expanded role-selection run](/reports/agent-role-review-49068061266-1/) selected maintainer, red-team, security and SRE together for PR #50 and updated one advisory comment. Installer and image-builder sources, reset and boot entry points, and overlapping security/tooling paths are covered by the selector. Invalid provider output is reported as an unavailable review, with no verdict.
+
 ## Where checks run
 
 Builds, tests, and linters run on Linux development pods or CI runners. QEMU jobs use runners with KVM and destroy their test clusters afterward. Pull-request checks provide fast feedback; full fault scenarios and deterministic security rounds are intended to run nightly. Weekly and release-candidate checks add agent exploration.
 
 Read the workflow's actual run before relying on its schedule. Scheduled workflows had stopped firing in December; manual dispatch is needed to verify them. Release jobs take priority over fault and security experiments on shared runners.
 
+| Workflow | Intended schedule | Manual dispatch |
+|---|---|---|
+| `heimdall-scenarios.yaml` | Full nightly set at 01:17 UTC; a short set selected by PR paths | `scenarios` is a regular expression over IDs; an explicit pattern can reproduce quarantined checks |
+| `heimdall-redteam.yaml` | Deterministic checks nightly at 01:17 UTC; agent exploration Sunday at 03:17 UTC and on release candidates | `round=nightly`, `weekly` or `rc`; weekly and RC agent rounds select only the newest line |
+| `heimdall-role-review.yaml` | Advisory review on PR changes | Set `pr` to the pull-request number |
+
+Agent rounds allow 60 minutes and default to `claude-sonnet-5-5`. They use Claude Code when its token is configured, otherwise Copilot CLI, and skip agent work when neither token is present. The live runs above verify the skip mode; authenticated provider calls remain unverified.
+
 ## Publishing a result
 
 The site's `import-fault-security` workflow checks completed scenario, security stand, and role-review runs hourly. It uses `scripts/import-run.py` for job evidence and adds the public verdict artifact when one exists. It opens a report PR for review; merging that PR publishes the result. It publishes scenario terminal recordings next to this page, because GitHub artifact links require authentication and eventually expire. It never downloads the encrypted private findings artifact.
+
+The importer identifies a workflow by its file path. A candidate tag in the displayed run title does not change the report identity or prevent publication.
 
 To import one completed run manually, dispatch `import-fault-security.yaml` in `HeimdallOS/heimdallos.github.io` with its numeric `run_id`. A missing or expired public artifact is stated in the report. Advisory review jobs do not count as completed agent reviews: their PR comments say whether the provider ran or was skipped.
 
