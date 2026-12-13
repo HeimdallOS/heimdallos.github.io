@@ -2,7 +2,7 @@
 title: Differences from Talos Linux
 description: Where HeimdallOS follows Talos Linux and where the fork maintains its own behavior.
 weight: 20
-verified: main (patch-series tooling), 2026-12-13
+verified: v1.15.0-heimdall.1-103-g177ad8654, 2026-12-13
 ---
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <!-- Copyright The HeimdallOS Authors. -->
