@@ -60,6 +60,8 @@ The first dry-run embedded `v0.0.0-test.2026121301` as the OS version. The image
 
 The planned `v1.15.0-heimdall.2` selects the modern boot layout. On the same published imager, GRUB auto-detection reproduced the font error, while the explicit current BIOS platform produced an ISO. [Recorded GRUB comparison](font-probe.cast). This is a boot-tool diagnostic, not a boot of the planned release.
 
+![Legacy GRUB failure and current-platform success](font-probe.gif)
+
 The dry-run correction keeps the `v0.0.0-test.N` publication namespace but builds the OS as `v1.15.0-test.N`, derived from the source release line. It remains under review in [release verification PR 101](https://github.com/HeimdallOS/heimdall/pull/101); a complete candidate run is still required.
 
 ## Limits
