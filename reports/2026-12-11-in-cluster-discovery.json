@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "id": "2026-12-11-in-cluster-discovery",
+  "title": "In-cluster discovery on three control plane nodes",
+  "version": "v1.15.0-e2e.96",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "0afc096867722e717aecf2b32bfb86cf26492d79",
+  "date": "2026-12-13T03:43:06Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/48878176825"
+  ],
+  "notes": "Branch evidence for PR 55, before the later configuration-generator and SELinux test fixes. This is not a heimdall.2 release result.",
+  "suites": [
+    {
+      "name": "e2e-qemu / e2e-qemu",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/48878176825/job/150312373948",
+      "commit": "0afc096867722e717aecf2b32bfb86cf26492d79",
+      "ref": "feat/discoveryd",
+      "date": "2026-12-11T22:50:56Z",
+      "notes": ""
+    },
+    {
+      "name": "unit tests",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "Kubernetes conformance",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "upgrade and rollback",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "govulncheck",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "osv-scanner",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "CodeQL",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "In-cluster discovery and KubeSpan",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/how-to/in-cluster-discovery/discovery.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/48878176825",
+      "notes": "Three control plane nodes and one worker; external discovery blocked; service restart, snapshot loading, node reboot and DNS capture."
+    }
+  ],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
