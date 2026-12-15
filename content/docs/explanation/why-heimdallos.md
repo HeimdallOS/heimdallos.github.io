@@ -58,8 +58,8 @@ The `talosctl` of Talos Linux, which the release notes recommend, still writes `
 
 In HeimdallOS, `talosctl reset` and `talosctl wipe` read the target nodes first, print what will be wiped and what happens to etcd, and ask you to type the node name. A reset that would break etcd quorum is refused unless you pass an explicit override flag, scripts have to pass `--yes`, and `--dry-run` prints the plan without changing anything. The node API stays the same, so other clients keep working.
 
-!!! note "Available when you build talosctl from source"
-    The change was merged in [pull request #26](https://github.com/HeimdallOS/heimdall/pull/26), and the problem it solves is described in [issue #17](https://github.com/HeimdallOS/heimdall/issues/17). The checks run in `talosctl`, not on the node, and HeimdallOS releases do not ship a `talosctl` binary yet, so you get them by building `talosctl` from the HeimdallOS source with `make talosctl`.
+!!! note "Where to get it"
+    The change was merged in [pull request #26](https://github.com/HeimdallOS/heimdall/pull/26), and the problem it solves is described in [issue #17](https://github.com/HeimdallOS/heimdall/issues/17). The checks run in `talosctl`, not on the node. Download `talosctl` from the files of a HeimdallOS release, starting with [v1.15.0-heimdall.2](https://github.com/HeimdallOS/heimdall/releases/tag/v1.15.0-heimdall.2).
 
 ## Reboots that cannot hang
 
