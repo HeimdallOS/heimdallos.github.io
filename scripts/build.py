@@ -4,8 +4,8 @@
 """Build the HeimdallOS website into a directory of static files.
 
 The hand-written pages (index.html, meeting/, brand/) are copied as they are.
-Markdown under content/docs becomes /docs/, and the JSON test reports under
-reports/ become /reports/.
+Markdown under content/docs becomes /docs/, posts under content/blog become
+/blog/, and the JSON test reports under reports/ become /reports/.
 
     python3 scripts/build.py            # writes _site/
     python3 scripts/build.py --out DIR
@@ -38,10 +38,12 @@ NOT_PUBLISHED = {".git", ".github", "_site", "content", "scripts", "reports",
 
 NAV = [
     ("Docs", "/docs/"),
+    ("Blog", "/blog/"),
     ("Test reports", "/reports/"),
     ("Roadmap", "/#roadmap"),
     ("Community", "/#community"),
     ("GitHub", "https://github.com/HeimdallOS/heimdall"),
+    ("Slack", "https://heimdallos.github.io/slack/"),
     ("Telegram", "https://t.me/heimdallOS"),
 ]
 
@@ -1076,6 +1078,99 @@ def finish_html(out, release):
         f.write_text(text.replace("</head>", head + "</head>", 1), encoding="utf-8")
 
 
+# ---------------------------------------------------------------- blog
+#
+# A post is a directory content/blog/<slug>/ with index.md and the images it
+# shows. The front matter needs title, description, date (YYYY-MM-DD) and
+# author; image: names the picture for link previews. Posts are listed newest
+# first at /blog/, and /blog/feed.xml carries them for feed readers.
+
+BLOG = CONTENT / "blog"
+
+
+def load_posts():
+    posts = []
+    if not BLOG.is_dir():
+        return posts
+    for d in sorted(p for p in BLOG.iterdir() if p.is_dir()):
+        src = d / "index.md"
+        meta, body = split_front_matter(src.read_text(encoding="utf-8"), src)
+        for key in ("title", "description", "date", "author"):
+            if not meta.get(key):
+                sys.exit(f"{src}: front matter needs {key}")
+        date = meta["date"]
+        if not isinstance(date, datetime.date):
+            date = datetime.date.fromisoformat(str(date))
+        posts.append({"slug": d.name, "dir": d, "meta": meta, "body": body, "date": date,
+                      "url": f"/blog/{d.name}/"})
+    posts.sort(key=lambda p: (p["date"], p["slug"]), reverse=True)
+    return posts
+
+
+def post_date(post):
+    return f'<time datetime="{post["date"].isoformat()}">{post["date"].strftime("%-d %B %Y")}</time>'
+
+
+def build_blog(out):
+    posts = load_posts()
+    if not posts:
+        return 0
+    feed_head = '\n  <link rel="alternate" type="application/rss+xml" title="HeimdallOS blog" href="/blog/feed.xml">'
+    for post in posts:
+        meta = post["meta"]
+        body, _ = render_markdown(post["body"])
+        image = post["url"] + meta["image"] if meta.get("image") else None
+        data = {"@context": "https://schema.org", "@type": "BlogPosting",
+                "headline": meta["title"], "description": meta["description"],
+                "datePublished": post["date"].isoformat(),
+                "author": {"@type": "Person", "name": meta["author"]},
+                "publisher": PUBLISHER, "mainEntityOfPage": SITE_URL + post["url"]}
+        if image:
+            data["image"] = absolute(image)
+        head = feed_head + f'\n  <script type="application/ld+json">{json.dumps(data)}</script>'
+        content = (f'<main class="wide-main blog"><article class="doc post" id="top">'
+                   f'<p class="kind"><a href="/blog/">Blog</a></p>'
+                   f'<h1>{html.escape(meta["title"])}</h1>'
+                   f'<p class="byline">{html.escape(meta["author"])} · {post_date(post)}</p>'
+                   f'{body}</article></main>')
+        target = out / "blog" / post["slug"] / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(page(meta["title"], meta["description"], content, active="Blog",
+                               extra_head=head, canonical=post["url"], image=image, og_type="article"),
+                          encoding="utf-8")
+        for f in post["dir"].iterdir():
+            if f.is_file() and f.name != "index.md":
+                shutil.copy2(f, target.parent / f.name)
+    items = "".join(
+        f'<li><h2><a href="{p["url"]}">{html.escape(p["meta"]["title"])}</a></h2>'
+        f'<p class="byline">{html.escape(p["meta"]["author"])} · {post_date(p)}</p>'
+        f'<p>{html.escape(p["meta"]["description"])}</p></li>'
+        for p in posts)
+    content = (f'<main class="wide-main blog"><article class="doc" id="top"><h1>Blog</h1>'
+               f'<p>Release notes, design write-ups and stories from the HeimdallOS community. '
+               f'Subscribe with the <a href="/blog/feed.xml">RSS feed</a>.</p>'
+               f'<ul class="posts">{items}</ul></article></main>')
+    (out / "blog").mkdir(parents=True, exist_ok=True)
+    (out / "blog" / "index.html").write_text(
+        page("Blog", "Release notes, design write-ups and stories from the HeimdallOS community.",
+             content, active="Blog", extra_head=feed_head, canonical="/blog/"), encoding="utf-8")
+    rss_items = "".join(
+        "  <item>\n"
+        f"    <title>{html.escape(p['meta']['title'])}</title>\n"
+        f"    <link>{SITE_URL}{p['url']}</link>\n"
+        f"    <guid>{SITE_URL}{p['url']}</guid>\n"
+        f"    <pubDate>{p['date'].strftime('%a, %d %b %Y')} 00:00:00 +0000</pubDate>\n"
+        f"    <description>{html.escape(p['meta']['description'])}</description>\n"
+        "  </item>\n"
+        for p in posts)
+    (out / "blog" / "feed.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>\n'
+        f"  <title>HeimdallOS blog</title>\n  <link>{SITE_URL}/blog/</link>\n"
+        "  <description>Release notes, design write-ups and stories from the HeimdallOS community.</description>\n"
+        f"{rss_items}</channel></rss>\n", encoding="utf-8")
+    return len(posts)
+
+
 # ---------------------------------------------------------------- main
 
 def main():
@@ -1100,11 +1195,12 @@ def main():
     (out / ".nojekyll").write_text("")
     current, versioned, pages = build_docs(out)
     build_llms(out, current.unversioned, current.release or current.name)
+    posts = build_blog(out)
     reports = build_reports(out)
     redirects = build_redirects(out)
     finish_html(out, current.release or current.name)
     indexed = build_sitemap(out, versioned)
-    print(f"built {pages} documentation pages, {reports} test reports and {redirects} redirects "
+    print(f"built {pages} documentation pages, {posts} blog posts, {reports} test reports and {redirects} redirects "
           f"into {out}; {indexed} pages in the sitemap")
 
 

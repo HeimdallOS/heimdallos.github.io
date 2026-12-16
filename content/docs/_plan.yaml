@@ -109,6 +109,8 @@ sections:
       path: how-to/add-and-remove-nodes.md
     - title: Reset and wipe a node
       path: how-to/reset-a-node.md
+    - title: Limit how long a reboot can take
+      path: how-to/bound-shutdown-time.md
     - title: Recover from a loss of etcd quorum
       path: how-to/recover-etcd-quorum.md
     - title: Diagnose the network from a node
