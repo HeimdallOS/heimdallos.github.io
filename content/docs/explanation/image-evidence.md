@@ -82,7 +82,7 @@ $ jq '[.ignoredMatches[] | select(.appliedIgnoreRules[]?["vex-status"] == "not_a
 69
 ```
 
-For a published release, replace the digest with the imager line from `images.txt` and the `@id` shows the release tag. Every statement names an exact image digest, so a statement cannot cover an image that was not reviewed. The [terminal recording](vex-release.cast) shows the same commands on the dry-run candidate, including a check that the attested document and the file are identical; the candidate images were deleted after the recording.
+For a published release, replace the digest with the imager line from `images.txt` and the `@id` shows the release tag. Every statement names an exact image digest, so a statement cannot cover an image that was not reviewed. The [terminal recording](vex-release.cast) shows the same commands on the dry-run candidate, including a check that the attested document and the file are identical. Dry-run candidates are temporary and are removed from the registry after the check, so repeat it with the digest of a published release.
 
 ![Verifying the VEX attestation of the dry-run candidate](vex-release.gif)
 
