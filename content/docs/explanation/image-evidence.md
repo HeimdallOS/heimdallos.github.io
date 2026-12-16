@@ -1,11 +1,13 @@
 ---
 title: Image signatures, SBOMs and vulnerability evidence
-description: Understand platform-specific SBOM attestations and the reviewed kernel-version findings from the release image scans.
+description: Understand the SBOMs, scanner reports and OpenVEX document that ship with every HeimdallOS release, verify the VEX attestation with cosign, and see why the reviewed kernel findings do not block a release.
 weight: 55
-verified: v1.15.0-heimdall.1, 2026-12-13
+verified: v0.0.0-test.2026121601, 2026-12-16
 ---
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <!-- Copyright The HeimdallOS Authors. -->
+
+Every HeimdallOS release ships an SPDX, CycloneDX and Syft software bill of materials (SBOM) for each image and platform, the Trivy and Grype reports the release was checked with, and `release.openvex.json`, an OpenVEX document. VEX, short for Vulnerability Exploitability eXchange, records which reported vulnerabilities the maintainers assessed as not affecting an exact image, and why. The release workflow attaches that document to every image as a signed attestation, so you can check it with cosign before you trust a scan result.
 
 An image signature identifies its publisher, while an SBOM lists the components a cataloger found. A vulnerability scan adds database-dependent findings. HeimdallOS keeps these results separate because a valid signature does not establish that an image is free of vulnerabilities.
 
@@ -52,7 +54,37 @@ The release gate runs both scanners on every SPDX input even after one scan fail
 
 Maintained assessments live in `security/vex/assessments.json`. Each assessment names an exact product digest and the affected component PURL. A `not_affected` exception needs a justification and an impact statement linking to evidence; the generator rejects tag-wide exceptions and incomplete justifications. The release document preserves those product identifiers. A new imager digest receives these kernel assessments only if both embedded kernel files have exactly the reviewed SHA-256 hashes. The generated kernel inventory is retained with the release. Changed or missing kernel bytes receive no inherited exemption.
 
-The [gate changes](https://github.com/HeimdallOS/heimdall/pull/114) are still under review. Until they merge and pass a candidate run, these scan results must not be described as an enforced production release gate.
+The release workflow runs this gate before it sets any release tag. The [dry run of 16 December](https://github.com/HeimdallOS/heimdall/actions/runs/49808292451) built candidate `v0.0.0-test.2026121601`, passed the QEMU integration tests and ran both scanners on the build SBOM and on the three image SBOMs. Its imager has a new digest, but both kernel binaries in it match the reviewed hashes, so the release document carries the 69 kernel assessments for the new digest as well as the reviewed one. Grype ignored exactly those 69 kernel matches as `not_affected` and found no other fixable high or critical vulnerability; Trivy found none in any input. The dry run set no release tags and created no GitHub release.
+
+## Check the VEX of a release
+
+Download `release.openvex.json` from the release files, or read it from any release image. The second way also proves that the release workflow of `HeimdallOS/heimdall` signed the document. The commands need cosign 3; cosign 2.4 reports `no matching attestations` for the same image, because it does not read the bundle format that the release workflow writes.
+
+```console
+$ IMAGER=ghcr.io/heimdallos/imager@sha256:93f3194aa65697823692851d5b301f071196d0cad2cb91a7b934ae4617bd9021
+$ cosign verify-attestation $IMAGER --type https://openvex.dev/ns/v0.2.0 \
+    --certificate-identity-regexp '^https://github.com/HeimdallOS/heimdall/\.github/workflows/heimdall-release\.yaml@' \
+    --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+  | jq -r .payload | base64 -d | jq '.predicate | {id: .["@id"], statements: (.statements | length)}'
+Verification for ghcr.io/heimdallos/imager@sha256:93f3194aa65697823692851d5b301f071196d0cad2cb91a7b934ae4617bd9021 --
+The following checks were performed on each of these signatures:
+  - The cosign claims were validated
+  - Existence of the claims in the transparency log was verified offline
+  - The code-signing certificate was verified using trusted certificate authority certificates
+{
+  "id": "https://github.com/HeimdallOS/heimdall/releases/tag/v0.0.0-test.2026121601#openvex",
+  "statements": 69
+}
+$ jq -r '[.statements[].products[]["@id"]] | group_by(.) | map("\(length) statements: \(.[0])")[]' release.openvex.json
+69 statements: pkg:oci/imager@sha256:93f3194aa65697823692851d5b301f071196d0cad2cb91a7b934ae4617bd9021?repository_url=ghcr.io%2Fheimdallos%2Fimager
+69 statements: pkg:oci/imager@sha256:9bd2dc37b0adfc2a3312b13a76d182b24f669b40485468b41187388f2cda9433?repository_url=ghcr.io%2Fheimdallos%2Fimager
+$ jq '[.ignoredMatches[] | select(.appliedIgnoreRules[]?["vex-status"] == "not_affected")] | length' imager-*.grype.json
+69
+```
+
+For a published release, replace the digest with the imager line from `images.txt` and the `@id` shows the release tag. Every statement names an exact image digest, so a statement cannot cover an image that was not reviewed. The [terminal recording](vex-release.cast) shows the same commands on the dry-run candidate, including a check that the attested document and the file are identical; the candidate images were deleted after the recording.
+
+![Verifying the VEX attestation of the dry-run candidate](vex-release.gif)
 
 ## Why the first release dry-run failed to build an ISO
 
@@ -62,7 +94,7 @@ The planned `v1.15.0-heimdall.2` selects the modern boot layout. On the same pub
 
 ![Legacy GRUB failure and current-platform success](font-probe.gif)
 
-The dry-run correction keeps the `v0.0.0-test.N` publication namespace but builds the OS as `v1.15.0-test.N`, derived from the source release line. It remains under review in [release verification PR 101](https://github.com/HeimdallOS/heimdall/pull/101); a complete candidate run is still required.
+The dry-run correction keeps the `v0.0.0-test.N` publication namespace but builds the OS as `v1.15.0-test.N`, derived from the source release line. The [dry run of 16 December](https://github.com/HeimdallOS/heimdall/actions/runs/49808292451) used this correction: it built `v1.15.0-test.2026121601` and produced the ISO and disk image.
 
 ## Limits
 
