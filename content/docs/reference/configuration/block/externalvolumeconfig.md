@@ -1,7 +1,7 @@
 ---
 title: ExternalVolumeConfig
 description: "ExternalVolumeConfig is an external disk mount configuration document. External volumes allow to mount volumes that were created outside of Talos, over the network or API. Volume will be mounted under `/var/mnt/<name>`. The name must not be taken by a user, existing or inline data volume."
-generated_from: https://github.com/HeimdallOS/heimdall/blob/cac505f7eaa9fa209298ffbef167b059c0d74aec/website/content/v1.15/reference/configuration/block/externalvolumeconfig.md
+generated_from: https://github.com/HeimdallOS/heimdall/blob/64c3739e30b4f8ecf811aee394343bbda5eea23a/website/content/v1.15/reference/configuration/block/externalvolumeconfig.md
 ---
 <!-- Generated from HeimdallOS/heimdall by scripts/import-reference.py. Licensed under MPL-2.0. Do not edit by hand. -->
 
