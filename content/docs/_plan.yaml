@@ -21,6 +21,9 @@ sections:
       query: immutable kubernetes os
     - title: Create your first cluster in QEMU
       path: tutorials/first-cluster.md
+    - title: Give talosctl the CNI plugins for a local QEMU cluster
+      path: how-to/qemu-cni-plugins.md
+      query: talosctl cluster create cni bundle 404
     - title: First cluster in Docker
       path: tutorials/first-cluster-docker.md
     - title: First cluster on bare metal
