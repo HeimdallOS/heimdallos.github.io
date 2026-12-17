@@ -1,7 +1,7 @@
 ---
 title: KubeNetworkConfig
 description: "KubeNetworkConfig configures Kubernetes base network settings."
-generated_from: https://github.com/HeimdallOS/heimdall/blob/cac505f7eaa9fa209298ffbef167b059c0d74aec/website/content/v1.15/reference/configuration/kubernetes/kubenetworkconfig.md
+generated_from: https://github.com/HeimdallOS/heimdall/blob/64c3739e30b4f8ecf811aee394343bbda5eea23a/website/content/v1.15/reference/configuration/kubernetes/kubenetworkconfig.md
 ---
 <!-- Generated from HeimdallOS/heimdall by scripts/import-reference.py. Licensed under MPL-2.0. Do not edit by hand. -->
 
