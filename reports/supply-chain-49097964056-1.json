@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "supply-chain-49097964056-1",
+  "title": "reproducible-build \u2014 attempt 1",
+  "version": "test/w3-repro-run",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "1c6b32dea031b3f78734d71ac04f4f1bfe907cb2",
+  "date": "2026-12-14T01:22:48Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49097964056"
+  ],
+  "notes": "Results belong to this workflow attempt. The version group is its source ref; a failed preparation is not a completed scan or release. No current-attempt scanner/comparison artifact was available; no scanner or reproducibility verdict is inferred.",
+  "suites": [
+    {
+      "name": "reproducible-build / first / build",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49097964056/job/151029248738",
+      "commit": "1c6b32dea031b3f78734d71ac04f4f1bfe907cb2",
+      "ref": "test/w3-repro-run",
+      "date": "2026-12-13T10:24:53Z",
+      "notes": ""
+    },
+    {
+      "name": "reproducible-build / syntax",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49097964056/job/151029250077",
+      "commit": "1c6b32dea031b3f78734d71ac04f4f1bfe907cb2",
+      "ref": "test/w3-repro-run",
+      "date": "2026-12-13T10:23:47Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "reproducible-build / compare",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49097964056/job/151029574767",
+      "commit": "1c6b32dea031b3f78734d71ac04f4f1bfe907cb2",
+      "ref": "test/w3-repro-run",
+      "date": "2026-12-13T10:24:54Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "reproducible-build / second",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49097964056/job/151029574990",
+      "commit": "1c6b32dea031b3f78734d71ac04f4f1bfe907cb2",
+      "ref": "test/w3-repro-run",
+      "date": "2026-12-13T10:24:54Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

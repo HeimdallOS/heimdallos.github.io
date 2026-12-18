@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "supply-chain-49058632284-1",
+  "title": "release-verification \u2014 attempt 1",
+  "version": "ci/w3-supply-chain",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "85c15c5e695397e81844e09b74eefb4310ba6036",
+  "date": "2026-12-14T01:22:44Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49058632284"
+  ],
+  "notes": "Results belong to this workflow attempt. The version group is its source ref; a failed preparation is not a completed scan or release.",
+  "suites": [
+    {
+      "name": "release-verification / verify",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49058632284/job/150904695180",
+      "commit": "85c15c5e695397e81844e09b74eefb4310ba6036",
+      "ref": "ci/w3-supply-chain",
+      "date": "2026-12-13T02:53:16Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [
+    {
+      "name": "release-verification",
+      "link": "/reports/evidence/supply-chain-49058632284-1/release-verification.zip"
+    }
+  ],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

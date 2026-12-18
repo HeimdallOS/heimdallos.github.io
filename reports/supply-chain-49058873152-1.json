@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "id": "supply-chain-49058873152-1",
+  "title": "scorecard \u2014 attempt 1",
+  "version": "ci/w3-scorecard",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "29ba7b3dea2d322e6d636a11f80f94f80590f7dc",
+  "date": "2026-12-14T01:23:03Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49058873152"
+  ],
+  "notes": "Results belong to this workflow attempt. The version group is its source ref; a failed preparation is not a completed scan or release. No current-attempt scanner/comparison artifact was available; no scanner or reproducibility verdict is inferred.",
+  "suites": [
+    {
+      "name": "scorecard / analyze",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49058873152/job/150908640648",
+      "commit": "29ba7b3dea2d322e6d636a11f80f94f80590f7dc",
+      "ref": "ci/w3-scorecard",
+      "date": "2026-12-13T03:07:24Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

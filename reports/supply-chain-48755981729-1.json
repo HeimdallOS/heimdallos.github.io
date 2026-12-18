@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "supply-chain-48755981729-1",
+  "title": "release \u2014 attempt 1",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "11b437f84167fa0a5ae7b957d68d5b38a73a14ff",
+  "date": "2026-12-14T01:22:26Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/48755981729"
+  ],
+  "notes": "Results belong to this workflow attempt. The version group is its source ref; a failed preparation is not a completed scan or release. No current-attempt scanner/comparison artifact was available; no scanner or reproducibility verdict is inferred.",
+  "suites": [
+    {
+      "name": "release / build-test-publish",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/48755981729/job/149883425347",
+      "commit": "11b437f84167fa0a5ae7b957d68d5b38a73a14ff",
+      "ref": "main",
+      "date": "2026-12-11T10:02:31Z",
+      "notes": ""
+    },
+    {
+      "name": "release / release",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/48755981729/job/149896540056",
+      "commit": "11b437f84167fa0a5ae7b957d68d5b38a73a14ff",
+      "ref": "main",
+      "date": "2026-12-11T10:04:21Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
