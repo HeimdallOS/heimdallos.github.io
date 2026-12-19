@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-49086291191-1",
+  "title": "main at 32ca5e0",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "32ca5e01a3b48a8eab599aa5c5e908b46be731dd",
+  "date": "2026-12-14T08:15:23Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49086291191"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49086291191/job/150992379312",
+      "commit": "32ca5e01a3b48a8eab599aa5c5e908b46be731dd",
+      "ref": "feat/scenario-runner",
+      "date": "2026-12-13T08:18:07Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49086291191/job/150992380758",
+      "commit": "32ca5e01a3b48a8eab599aa5c5e908b46be731dd",
+      "ref": "feat/scenario-runner",
+      "date": "2026-12-13T08:17:58Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49086291191/job/150992380900",
+      "commit": "32ca5e01a3b48a8eab599aa5c5e908b46be731dd",
+      "ref": "feat/scenario-runner",
+      "date": "2026-12-13T08:17:58Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49086291191/job/150992380999",
+      "commit": "32ca5e01a3b48a8eab599aa5c5e908b46be731dd",
+      "ref": "feat/scenario-runner",
+      "date": "2026-12-13T08:17:58Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
