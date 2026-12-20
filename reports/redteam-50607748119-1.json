@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-50607748119-1",
+  "title": "main at 392e680",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "392e6804490bd87d35b16e6af3b94768a2f7ebc2",
+  "date": "2026-12-20T13:44:26Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/50607748119"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50607748119/job/156156884815",
+      "commit": "392e6804490bd87d35b16e6af3b94768a2f7ebc2",
+      "ref": "main",
+      "date": "2026-12-20T09:29:54Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50607748119/job/156156885070",
+      "commit": "392e6804490bd87d35b16e6af3b94768a2f7ebc2",
+      "ref": "main",
+      "date": "2026-12-20T09:30:02Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / round (v1.15)",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50607748119/job/156157001556",
+      "commit": "392e6804490bd87d35b16e6af3b94768a2f7ebc2",
+      "ref": "main",
+      "date": "2026-12-20T09:30:30Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50607748119/job/156157155357",
+      "commit": "392e6804490bd87d35b16e6af3b94768a2f7ebc2",
+      "ref": "main",
+      "date": "2026-12-20T09:30:44Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
