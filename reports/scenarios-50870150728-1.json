@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "scenarios-50870150728-1",
+  "title": "v1.15.0-heimdall.1 at 357ba90",
+  "version": "v1.15.0-heimdall.1",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "357ba900146948e3728e4769c7cb543585d4173d",
+  "date": "2026-12-21T19:24:13Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/50870150728"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50870150728/job/157014574578",
+      "commit": "357ba900146948e3728e4769c7cb543585d4173d",
+      "ref": "fix/runner-workspace-owner",
+      "date": "2026-12-21T18:32:03Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50870150728/job/157014692243",
+      "commit": "357ba900146948e3728e4769c7cb543585d4173d",
+      "ref": "fix/runner-workspace-owner",
+      "date": "2026-12-21T18:56:25Z",
+      "notes": "Skipped packages have no test files."
+    },
+    {
+      "name": "scenarios / lifecycle.reboot-under-load",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50870150728/job/157030497074",
+      "commit": "357ba900146948e3728e4769c7cb543585d4173d",
+      "ref": "fix/runner-workspace-owner",
+      "date": "2026-12-21T19:08:31Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / report",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50870150728/job/157038421861",
+      "commit": "357ba900146948e3728e4769c7cb543585d4173d",
+      "ref": "fix/runner-workspace-owner",
+      "date": "2026-12-21T19:08:56Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [
+    {
+      "name": "lifecycle.reboot-under-load: Reboot every node in turn while the workloads run",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-50870150728-artifact-17470142520.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50870150728",
+      "notes": "Cluster: QEMU, ha-3cp-3w, 172.20.20.0/24. HeimdallOS v1.15.0-heimdall.1. Took 11m0s."
+    },
+    {
+      "name": "config.bad-patch-rollback",
+      "verdict": "not-run",
+      "recording": null,
+      "link": "https://github.com/HeimdallOS/heimdall/issues/121",
+      "notes": "Quarantined pending the linked issue; this is not a pass."
+    }
+  ],
+  "coverage": {
+    "percent": 0.19,
+    "link": null,
+    "verified_live": {
+      "percent": 0.19,
+      "covered": 6,
+      "total": 3092,
+      "notes": "inventory elements named in covers: of scenarios that passed on a live cluster"
+    }
+  }
+}

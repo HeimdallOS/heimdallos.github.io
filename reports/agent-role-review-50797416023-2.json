@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "agent-role-review-50797416023-2",
+  "title": "main at cfb52d4",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "cfb52d4dab559a292229dd480549f9c6cc1547cb",
+  "date": "2026-12-21T19:24:40Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/50797416023"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. This is advisory workflow evidence. A green job may have skipped the agent; read its PR comment for the review outcome.",
+  "suites": [
+    {
+      "name": "agent-role-review / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50797416023/job/157006239048",
+      "commit": "cfb52d4dab559a292229dd480549f9c6cc1547cb",
+      "ref": "test/dns-silent-upstream",
+      "date": "2026-12-21T18:19:39Z",
+      "notes": ""
+    },
+    {
+      "name": "agent-role-review / review",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50797416023/job/157006242612",
+      "commit": "cfb52d4dab559a292229dd480549f9c6cc1547cb",
+      "ref": "test/dns-silent-upstream",
+      "date": "2026-12-21T18:19:06Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
