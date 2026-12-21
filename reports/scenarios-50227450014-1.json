@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-50227450014-1",
+  "title": "main at 51430d3",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "51430d38ae0f58064f56c87e9e8bd0a0b22f008d",
+  "date": "2026-12-18T07:08:09Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/50227450014"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50227450014/job/154909248494",
+      "commit": "51430d38ae0f58064f56c87e9e8bd0a0b22f008d",
+      "ref": "docs/votes-with-approvals",
+      "date": "2026-12-18T04:48:59Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / matrix.id",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50227450014/job/154909306286",
+      "commit": "51430d38ae0f58064f56c87e9e8bd0a0b22f008d",
+      "ref": "docs/votes-with-approvals",
+      "date": "2026-12-18T04:48:59Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / build",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50227450014/job/154909306336",
+      "commit": "51430d38ae0f58064f56c87e9e8bd0a0b22f008d",
+      "ref": "docs/votes-with-approvals",
+      "date": "2026-12-18T04:48:59Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50227450014/job/154909307181",
+      "commit": "51430d38ae0f58064f56c87e9e8bd0a0b22f008d",
+      "ref": "docs/votes-with-approvals",
+      "date": "2026-12-18T04:48:59Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

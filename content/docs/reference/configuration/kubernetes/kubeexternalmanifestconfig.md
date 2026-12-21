@@ -1,7 +1,7 @@
 ---
 title: KubeExternalManifestConfig
 description: "KubeExternalManifestConfig configures a Kubernetes manifest which is downloaded from a URL."
-generated_from: https://github.com/HeimdallOS/heimdall/blob/cac505f7eaa9fa209298ffbef167b059c0d74aec/website/content/v1.15/reference/configuration/kubernetes/kubeexternalmanifestconfig.md
+generated_from: https://github.com/HeimdallOS/heimdall/blob/64c3739e30b4f8ecf811aee394343bbda5eea23a/website/content/v1.15/reference/configuration/kubernetes/kubeexternalmanifestconfig.md
 ---
 <!-- Generated from HeimdallOS/heimdall by scripts/import-reference.py. Licensed under MPL-2.0. Do not edit by hand. -->
 

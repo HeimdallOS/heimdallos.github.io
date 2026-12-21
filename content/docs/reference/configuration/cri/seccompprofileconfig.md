@@ -1,7 +1,7 @@
 ---
 title: SeccompProfileConfig
 description: "SeccompProfileConfig declares a named seccomp profile. SeccompProfileConfig declares a seccomp profile which can be referenced by name. Every profile is written to `/var/lib/kubelet/seccomp/profiles/<name>`, so Kubernetes pods can use it with `securityContext.seccompProfile.type: Localhost` and `localhostProfile: profiles/<name>`. This document replaces the deprecated `.machine.seccompProfiles` field."
-generated_from: https://github.com/HeimdallOS/heimdall/blob/cac505f7eaa9fa209298ffbef167b059c0d74aec/website/content/v1.15/reference/configuration/cri/seccompprofileconfig.md
+generated_from: https://github.com/HeimdallOS/heimdall/blob/64c3739e30b4f8ecf811aee394343bbda5eea23a/website/content/v1.15/reference/configuration/cri/seccompprofileconfig.md
 ---
 <!-- Generated from HeimdallOS/heimdall by scripts/import-reference.py. Licensed under MPL-2.0. Do not edit by hand. -->
 

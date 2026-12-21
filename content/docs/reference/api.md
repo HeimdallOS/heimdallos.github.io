@@ -1,7 +1,7 @@
 ---
 title: gRPC API
 description: "Services and messages of the node API, generated from the protobuf definitions."
-generated_from: https://github.com/HeimdallOS/heimdall/blob/cac505f7eaa9fa209298ffbef167b059c0d74aec/website/content/v1.15/reference/api.md
+generated_from: https://github.com/HeimdallOS/heimdall/blob/64c3739e30b4f8ecf811aee394343bbda5eea23a/website/content/v1.15/reference/api.md
 weight: 20
 ---
 <!-- Generated from HeimdallOS/heimdall by scripts/import-reference.py. Licensed under MPL-2.0. Do not edit by hand. -->
@@ -5238,6 +5238,7 @@ The request message containing the containerd namespace.
 | ----- | ---- | ----- | ----------- |
 | task | [string](#string) |  |  |
 | action | [TaskEvent.Action](#machine.TaskEvent.Action) |  |  |
+| message | [string](#string) |  | Message describes the progress of a running task: the step it is waiting for, a step it skipped and why, or a fallback it took. It is empty for the events which only mark the start and the end of a task. |
 
 
 

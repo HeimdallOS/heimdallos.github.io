@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-50241231835-1",
+  "title": "main at b364ec8",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "b364ec8dbc38069e802506e3777518ce24ae6ebd",
+  "date": "2026-12-18T07:08:01Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/50241231835"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50241231835/job/154954054548",
+      "commit": "b364ec8dbc38069e802506e3777518ce24ae6ebd",
+      "ref": "fix/tools-ar-fork",
+      "date": "2026-12-18T06:35:47Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50241231835/job/154954112705",
+      "commit": "b364ec8dbc38069e802506e3777518ce24ae6ebd",
+      "ref": "fix/tools-ar-fork",
+      "date": "2026-12-18T06:35:47Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / matrix.id",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50241231835/job/154954114182",
+      "commit": "b364ec8dbc38069e802506e3777518ce24ae6ebd",
+      "ref": "fix/tools-ar-fork",
+      "date": "2026-12-18T06:35:47Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50241231835/job/154954114470",
+      "commit": "b364ec8dbc38069e802506e3777518ce24ae6ebd",
+      "ref": "fix/tools-ar-fork",
+      "date": "2026-12-18T06:35:47Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

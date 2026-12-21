@@ -1,7 +1,7 @@
 ---
 title: talosctl CLI
 description: "Commands and flags of talosctl, generated from the code."
-generated_from: https://github.com/HeimdallOS/heimdall/blob/cac505f7eaa9fa209298ffbef167b059c0d74aec/website/content/v1.15/reference/cli.md
+generated_from: https://github.com/HeimdallOS/heimdall/blob/64c3739e30b4f8ecf811aee394343bbda5eea23a/website/content/v1.15/reference/cli.md
 weight: 10
 ---
 <!-- Generated from HeimdallOS/heimdall by scripts/import-reference.py. Licensed under MPL-2.0. Do not edit by hand. -->
@@ -136,7 +136,7 @@ talosctl cluster create dev [flags]
       --bad-rtc[=true|false]                          launch VM with bad RTC state
       --cidr string                                   CIDR of the cluster network (IPv4, ULA network for IPv6 is derived in automated way) (default "10.5.0.0/24")
       --cni-bin-path strings                          search path for CNI binaries (default [/home/user/.talos/cni/bin])
-      --cni-bundle-url string                         URL to download CNI bundle from (default "https://github.com/siderolabs/talos/releases/download/v1.15.0-beta.1/talosctl-cni-bundle-${ARCH}.tar.gz")
+      --cni-bundle-url string                         URL or path of the CNI bundle to download when the CNI plugins are missing (${ARCH} is replaced with the host architecture) (default "https://github.com/HeimdallOS/heimdall/releases/latest/download/talosctl-cni-bundle-${ARCH}.tar.gz")
       --cni-cache-dir string                          CNI cache directory path (default "/home/user/.talos/cni/cache")
       --cni-conf-dir string                           CNI config directory path (default "/home/user/.talos/cni/conf.d")
       --config-injection-method string                a method to inject machine config: default is HTTP server, 'metal-iso' to mount an ISO
@@ -320,6 +320,7 @@ talosctl cluster create qemu [flags]
 
 ```
       --cidr string                              CIDR of the cluster network (default "10.5.0.0/24")
+      --cni-bundle-url string                    URL or path of the CNI bundle to download when the CNI plugins are missing (${ARCH} is replaced with the host architecture) (default "https://github.com/HeimdallOS/heimdall/releases/latest/download/talosctl-cni-bundle-${ARCH}.tar.gz")
       --config-patch stringArray                 patch generated machineconfigs (applied to all node types), use @file to read a patch from file
       --config-patch-controlplanes stringArray   patch generated machineconfigs (applied to 'controlplane' type)
       --config-patch-workers stringArray         patch generated machineconfigs (applied to 'worker' type)
@@ -2106,7 +2107,7 @@ talosctl gen config <cluster name> [<cluster endpoint>] [flags]
       --config-patch-worker stringArray          patch generated machineconfigs (applied to 'worker' type)
       --dns-domain string                        the dns domain to use for cluster (default "cluster.local")
   -h, --help[=true|false]                        help for config
-      --in-cluster-discovery[=true|false]        point cluster discovery at the discovery service on the control plane (the cluster endpoint host, port 3000) instead of the hosted service
+      --in-cluster-discovery[=true|false]        point cluster discovery at the discovery service on the control plane (the cluster endpoint host, port 3000); with false, the configuration has no discovery service endpoint (default true)
       --install-disk string                      the disk to install to (default "/dev/sda")
       --install-image string                     the image used to perform an installation (default "factory.talos.dev/metal-installer/376567988ad370138ad8b2698212367b8edcb69b5fd68c80be1f2ec7d603b4ba:latest")
       --kubernetes-version string                desired kubernetes version to run (default "1.38.0-rc.1")
@@ -3376,8 +3377,10 @@ the summary and exit without resetting anything.
 
 talosctl refuses a reset that would leave etcd without quorum, for example
 resetting two of three control plane nodes at once, or the only control plane
-node of a cluster which has other nodes. Pass --force-quorum-loss to reset
-anyway.
+node of a cluster which has other nodes. An etcd member whose node does not
+answer counts as lost: after a reset with --graceful=false the member of the
+reset node stays registered, so resetting a second control plane node of three
+is refused. Pass --force-quorum-loss to reset anyway.
 
 ```
 talosctl reset [flags]

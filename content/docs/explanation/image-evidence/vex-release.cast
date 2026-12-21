@@ -1,0 +1,13 @@
+{"version": 2, "width": 110, "height": 34, "timestamp": 1797430576, "env": {"SHELL": "/bin/bash", "TERM": "tmux-256color"}}
+[0.007198, "o", "\u001b[1m$ IMAGER=ghcr.io/heimdallos/imager@sha256:93f3194aa65697823692851d5b301f071196d0cad2cb91a7b934ae4617bd9021\u001b[0m\r\n"]
+[1.006334, "o", "\u001b[1m$ cosign version | grep GitVersion\u001b[0m\r\n"]
+[2.058469, "o", "GitVersion:    v3.1.6\r\n"]
+[2.063041, "o", "\u001b[1m$ cosign verify-attestation $IMAGER --type https://openvex.dev/ns/v0.2.0 \\\r\n    --certificate-identity-regexp '^https://github.com/HeimdallOS/heimdall/\\.github/workflows/heimdall-release\\.yaml@' \\\r\n    --certificate-oidc-issuer https://token.actions.githubusercontent.com \\\r\n  | jq -r .payload | base64 -d | jq '.predicate | {id: .[\"@id\"], statements: (.statements | length)}'\u001b[0m\r\n"]
+[10.065479, "o", "Verification for ghcr.io/heimdallos/imager@sha256:93f3194aa65697823692851d5b301f071196d0cad2cb91a7b934ae4617bd9021 --\r\nThe following checks were performed on each of these signatures:\r\n  - The cosign claims were validated\r\n  - Existence of the claims in the transparency log was verified offline\r\n  - The code-signing certificate was verified using trusted certificate authority certificates\r\n"]
+[10.077787, "o", "\u001b[1;39m{\r\n  \u001b[0m\u001b[1;34m\"id\"\u001b[0m\u001b[1;39m: \u001b[0m\u001b[0;32m\"https://github.com/HeimdallOS/heimdall/releases/tag/v0.0.0-test.2026121601#openvex\"\u001b[0m\u001b[1;39m,\r\n  \u001b[0m\u001b[1;34m\"statements\"\u001b[0m\u001b[1;39m: \u001b[0m\u001b[0;39m69\u001b[0m\u001b[1;39m\r\n\u001b[1;39m}\u001b[0m\r\n"]
+[10.078212, "o", "\u001b[1m$ jq -r '.payload' att.json | base64 -d | jq -S .predicate | cmp - <(jq -S . release.openvex.json) && echo same document\u001b[0m\r\n"]
+[11.091624, "o", "same document\r\n\u001b[1m$ jq -r '[.statements[].products[][\"@id\"]] | group_by(.) | map(\"\\(length) statements: \\(.[0])\")[]' release.openvex.json\u001b[0m\r\n"]
+[12.098323, "o", "69 statements: pkg:oci/imager@sha256:93f3194aa65697823692851d5b301f071196d0cad2cb91a7b934ae4617bd9021?repository_url=ghcr.io%2Fheimdallos%2Fimager\r\n69 statements: pkg:oci/imager@sha256:9bd2dc37b0adfc2a3312b13a76d182b24f669b40485468b41187388f2cda9433?repository_url=ghcr.io%2Fheimdallos%2Fimager\r\n"]
+[12.098751, "o", "\u001b[1m$ jq '[.matches[] | select(.vulnerability.severity == (\"High\",\"Critical\") and .vulnerability.fix.state == \"fixed\")] | length' imager-*.grype.json\u001b[0m\r\n"]
+[13.121201, "o", "\u001b[0;39m0\u001b[0m\r\n\u001b[1m$ jq '[.ignoredMatches[] | select(.appliedIgnoreRules[]?[\"vex-status\"] == \"not_affected\")] | length' imager-*.grype.json\u001b[0m\r\n"]
+[14.141422, "o", "\u001b[0;39m69\u001b[0m\r\n"]

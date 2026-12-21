@@ -19,7 +19,7 @@ You also need QEMU to run the virtual machines and `curl` to download files. Our
 
 ## Download talosctl, kubectl and the boot images
 
-HeimdallOS does not ship its own command-line client. It keeps the Talos API, so `talosctl` from the [Talos releases](https://github.com/siderolabs/talos/releases) manages HeimdallOS nodes; take the one with the same minor version, here v1.15.0-rc.0. Download it together with `kubectl` for Kubernetes v1.38.0-rc.0, the version that this `talosctl` installs by default:
+Every HeimdallOS release since v1.15.0-heimdall.2 has `talosctl` for Linux and macOS among its files, and that client asks for confirmation before `reset` and `wipe` and refuses a reset that would break etcd quorum. HeimdallOS keeps the Talos API, so `talosctl` from the [Talos releases](https://github.com/siderolabs/talos/releases) of the same minor version also manages HeimdallOS nodes. This tutorial was recorded with the Talos client v1.15.0-rc.0. Download it together with `kubectl` for Kubernetes v1.38.0-rc.0, the version that this `talosctl` installs by default:
 
 ```console
 $ curl -fsSLo talosctl https://github.com/siderolabs/talos/releases/download/v1.15.0-rc.0/talosctl-linux-amd64

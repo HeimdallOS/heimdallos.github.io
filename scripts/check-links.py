@@ -36,6 +36,11 @@ EXTERNAL_SKIP = (
     "https://calendar.google.com/",
 )
 
+# Paths on this host that other repositories of the organization publish with
+# their own GitHub Pages, such as the Slack invitation from HeimdallOS/slack.
+# They are not part of this build, so they are checked over HTTP.
+OTHER_REPO_PAGES = ("/slack/",)
+
 
 class Collector(html.parser.HTMLParser):
     def __init__(self):
@@ -107,6 +112,9 @@ def main():
     broken, external = [], {}
     for page, c in pages.items():
         for raw in c.links:
+            if raw.startswith(tuple(SITE_URL + p for p in OTHER_REPO_PAGES)):
+                external.setdefault(raw.split("#")[0], page)
+                continue
             if raw.startswith(SITE_URL + "/"):
                 # An absolute link to this site, such as a canonical link, must
                 # point to a page of this build.
@@ -138,7 +146,11 @@ def main():
 
     warnings = []
     if args.external:
-        todo = {u: p for u, p in external.items() if not u.startswith(EXTERNAL_SKIP)}
+        todo = {
+            u: p
+            for u, p in external.items()
+            if not u.startswith(EXTERNAL_SKIP) or u.startswith(tuple(SITE_URL + p for p in OTHER_REPO_PAGES))
+        }
 
         def check(url):
             req = urllib.request.Request(url, headers={"User-Agent": "heimdallos-link-check"})
