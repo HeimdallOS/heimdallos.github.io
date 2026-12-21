@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "agent-role-review-50241228179-1",
+  "title": "main at b3e3704",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "b3e3704189ced4ea6defa7c160f046244a8eea75",
+  "date": "2026-12-21T02:37:23Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/50241228179"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. This is advisory workflow evidence. A green job may have skipped the agent; read its PR comment for the review outcome.",
+  "suites": [
+    {
+      "name": "agent-role-review / review",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50241228179/job/154954042915",
+      "commit": "b3e3704189ced4ea6defa7c160f046244a8eea75",
+      "ref": "chore/remove-python-bytecode",
+      "date": "2026-12-18T06:36:10Z",
+      "notes": ""
+    },
+    {
+      "name": "agent-role-review / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50241228179/job/154954043236",
+      "commit": "b3e3704189ced4ea6defa7c160f046244a8eea75",
+      "ref": "chore/remove-python-bytecode",
+      "date": "2026-12-18T06:35:45Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-49843651789-1",
+  "title": "main at 1e92b44",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "1e92b446b12c4f955b7ad6267c1bdaf27389c271",
+  "date": "2026-12-21T02:37:03Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49843651789"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49843651789/job/153583658537",
+      "commit": "1e92b446b12c4f955b7ad6267c1bdaf27389c271",
+      "ref": "feat/bounded-shutdown",
+      "date": "2026-12-16T16:16:04Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49843651789/job/153583662446",
+      "commit": "1e92b446b12c4f955b7ad6267c1bdaf27389c271",
+      "ref": "feat/bounded-shutdown",
+      "date": "2026-12-16T16:15:54Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49843651789/job/153583662822",
+      "commit": "1e92b446b12c4f955b7ad6267c1bdaf27389c271",
+      "ref": "feat/bounded-shutdown",
+      "date": "2026-12-16T16:15:54Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49843651789/job/153583666284",
+      "commit": "1e92b446b12c4f955b7ad6267c1bdaf27389c271",
+      "ref": "feat/bounded-shutdown",
+      "date": "2026-12-16T16:15:54Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

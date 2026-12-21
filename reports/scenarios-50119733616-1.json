@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-50119733616-1",
+  "title": "main at eff6ba5",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "eff6ba5e1702f7b5d209e7655cec34db0d568c9b",
+  "date": "2026-12-21T02:36:11Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/50119733616"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50119733616/job/154538382597",
+      "commit": "eff6ba5e1702f7b5d209e7655cec34db0d568c9b",
+      "ref": "ci/dispatch-cni-check",
+      "date": "2026-12-17T17:56:07Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50119733616/job/154538491820",
+      "commit": "eff6ba5e1702f7b5d209e7655cec34db0d568c9b",
+      "ref": "ci/dispatch-cni-check",
+      "date": "2026-12-17T17:56:07Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / matrix.id",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50119733616/job/154538492492",
+      "commit": "eff6ba5e1702f7b5d209e7655cec34db0d568c9b",
+      "ref": "ci/dispatch-cni-check",
+      "date": "2026-12-17T17:56:07Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50119733616/job/154538492719",
+      "commit": "eff6ba5e1702f7b5d209e7655cec34db0d568c9b",
+      "ref": "ci/dispatch-cni-check",
+      "date": "2026-12-17T17:56:07Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
