@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "id": "upstream-49445550072",
+  "title": "Upstream patch-series check",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "3d1f1bd32d77a6b04e625002b266aefc7a916c32",
+  "date": "2026-12-15T05:24:34Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49445550072"
+  ],
+  "notes": "Applicability and tag-discovery evidence only. See the run artifact for per-patch files and outcomes; this is not an OS test verdict.",
+  "suites": [
+    {
+      "name": "heimdall-upstream / sync",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49445550072/job/152205651262",
+      "commit": "3d1f1bd32d77a6b04e625002b266aefc7a916c32",
+      "ref": "main",
+      "date": "2026-12-15T02:18:22Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
