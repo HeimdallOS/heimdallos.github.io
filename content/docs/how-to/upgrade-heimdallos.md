@@ -7,6 +7,8 @@ Upgrade HeimdallOS when a new version fixes a bug or a vulnerability that affect
 
 This page was recorded on 11 December 2026 on a cluster of three control plane nodes and one worker, created as in [Create your first cluster](/docs/tutorials/first-cluster/) and running a small web service. The cluster ran HeimdallOS v1.15.0-dev.7, and we upgraded it to v1.15.0-dev.8. While we did it, a script on the host asked the web service for a page once a second through any node that answered. [Upgrades and rollback: what happens on the node](/docs/explanation/upgrades-and-rollback/) explains what each step does on the node.
 
+Coming from Talos? A Talos node moves to HeimdallOS with the same `talosctl upgrade` and the HeimdallOS installer; [Move a cluster from Talos to HeimdallOS](/docs/how-to/move-from-talos/) covers the checks, the order of the nodes and the way back. To follow the versions and readiness of all nodes with `kubectl` while you upgrade, use `kubectl get nodeinfos`, described in [Manage nodes with kubectl](/docs/how-to/manage-nodes-with-kubectl/).
+
 ## Before you start
 
 You need:
