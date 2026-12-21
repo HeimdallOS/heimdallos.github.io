@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-50226084195-1",
+  "title": "main at 00fd31c",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "00fd31c47e2da9b3cfcda584f59bd9375c2ed2c2",
+  "date": "2026-12-18T07:08:23Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/50226084195"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50226084195/job/154904811247",
+      "commit": "00fd31c47e2da9b3cfcda584f59bd9375c2ed2c2",
+      "ref": "ci/role-review-pull-request",
+      "date": "2026-12-18T04:38:00Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50226084195/job/154904906423",
+      "commit": "00fd31c47e2da9b3cfcda584f59bd9375c2ed2c2",
+      "ref": "ci/role-review-pull-request",
+      "date": "2026-12-18T04:38:00Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / matrix.id",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50226084195/job/154904907936",
+      "commit": "00fd31c47e2da9b3cfcda584f59bd9375c2ed2c2",
+      "ref": "ci/role-review-pull-request",
+      "date": "2026-12-18T04:38:00Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50226084195/job/154904908293",
+      "commit": "00fd31c47e2da9b3cfcda584f59bd9375c2ed2c2",
+      "ref": "ci/role-review-pull-request",
+      "date": "2026-12-18T04:38:00Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

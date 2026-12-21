@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-49843590289-1",
+  "title": "main at 5c8f83a",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "5c8f83ac9211e1cafe1d0c54f565ad9490ea8f04",
+  "date": "2026-12-16T21:55:31Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49843590289"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49843590289/job/153583433481",
+      "commit": "5c8f83ac9211e1cafe1d0c54f565ad9490ea8f04",
+      "ref": "feat/bounded-shutdown",
+      "date": "2026-12-16T16:15:47Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49843590289/job/153583569729",
+      "commit": "5c8f83ac9211e1cafe1d0c54f565ad9490ea8f04",
+      "ref": "feat/bounded-shutdown",
+      "date": "2026-12-16T16:15:53Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / report",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49843590289/job/153583657965",
+      "commit": "5c8f83ac9211e1cafe1d0c54f565ad9490ea8f04",
+      "ref": "feat/bounded-shutdown",
+      "date": "2026-12-16T16:16:03Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / matrix.id",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49843590289/job/153583661575",
+      "commit": "5c8f83ac9211e1cafe1d0c54f565ad9490ea8f04",
+      "ref": "feat/bounded-shutdown",
+      "date": "2026-12-16T16:15:53Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

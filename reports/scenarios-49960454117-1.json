@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-49960454117-1",
+  "title": "main at 57e1088",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "57e1088d5e0b7bf0e064c382da18585a8fbf79c6",
+  "date": "2026-12-17T02:45:08Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49960454117"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49960454117/job/153994146245",
+      "commit": "57e1088d5e0b7bf0e064c382da18585a8fbf79c6",
+      "ref": "fix/ci-unit-parallelism",
+      "date": "2026-12-17T02:34:54Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49960454117/job/153994234830",
+      "commit": "57e1088d5e0b7bf0e064c382da18585a8fbf79c6",
+      "ref": "fix/ci-unit-parallelism",
+      "date": "2026-12-17T02:34:54Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / matrix.id",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49960454117/job/153994235643",
+      "commit": "57e1088d5e0b7bf0e064c382da18585a8fbf79c6",
+      "ref": "fix/ci-unit-parallelism",
+      "date": "2026-12-17T02:34:54Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49960454117/job/153994236518",
+      "commit": "57e1088d5e0b7bf0e064c382da18585a8fbf79c6",
+      "ref": "fix/ci-unit-parallelism",
+      "date": "2026-12-17T02:34:55Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

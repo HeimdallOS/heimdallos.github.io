@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-49821979839-1",
+  "title": "main at 59ed314",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "59ed31402e7e20001c4c48baea29e62096ba63e1",
+  "date": "2026-12-16T21:55:46Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49821979839"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49821979839/job/153506729682",
+      "commit": "59ed31402e7e20001c4c48baea29e62096ba63e1",
+      "ref": "feat/bounded-shutdown",
+      "date": "2026-12-16T14:38:29Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49821979839/job/153507033108",
+      "commit": "59ed31402e7e20001c4c48baea29e62096ba63e1",
+      "ref": "feat/bounded-shutdown",
+      "date": "2026-12-16T14:52:30Z",
+      "notes": "Skipped packages have no test files."
+    },
+    {
+      "name": "scenarios / lifecycle.reboot-under-load",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49821979839/job/153517780828",
+      "commit": "59ed31402e7e20001c4c48baea29e62096ba63e1",
+      "ref": "feat/bounded-shutdown",
+      "date": "2026-12-16T15:02:06Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / report",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49821979839/job/153525184922",
+      "commit": "59ed31402e7e20001c4c48baea29e62096ba63e1",
+      "ref": "feat/bounded-shutdown",
+      "date": "2026-12-16T15:02:29Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

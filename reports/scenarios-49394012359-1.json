@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-49394012359-1",
+  "title": "main at f3b5884",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "f3b5884d175e30fe7064358bf8fd3ed58ce840af",
+  "date": "2026-12-15T05:36:52Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49394012359"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49394012359/job/152025584723",
+      "commit": "f3b5884d175e30fe7064358bf8fd3ed58ce840af",
+      "ref": "ci/release-clients",
+      "date": "2026-12-14T21:12:35Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49394012359/job/152025727144",
+      "commit": "f3b5884d175e30fe7064358bf8fd3ed58ce840af",
+      "ref": "ci/release-clients",
+      "date": "2026-12-14T21:24:02Z",
+      "notes": "Skipped packages have no test files."
+    },
+    {
+      "name": "scenarios / lifecycle.reboot-under-load",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49394012359/job/152034021188",
+      "commit": "f3b5884d175e30fe7064358bf8fd3ed58ce840af",
+      "ref": "ci/release-clients",
+      "date": "2026-12-14T21:36:22Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / report",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49394012359/job/152042846488",
+      "commit": "f3b5884d175e30fe7064358bf8fd3ed58ce840af",
+      "ref": "ci/release-clients",
+      "date": "2026-12-14T21:36:36Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

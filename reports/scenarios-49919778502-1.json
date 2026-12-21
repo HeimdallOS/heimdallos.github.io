@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-49919778502-1",
+  "title": "main at ba44009",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "ba4400988e42326d0dd757a0014da71d795ee67b",
+  "date": "2026-12-17T02:45:33Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49919778502"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49919778502/job/153855363322",
+      "commit": "ba4400988e42326d0dd757a0014da71d795ee67b",
+      "ref": "fix/cni-bundle-url",
+      "date": "2026-12-16T22:22:35Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49919778502/job/153855477270",
+      "commit": "ba4400988e42326d0dd757a0014da71d795ee67b",
+      "ref": "fix/cni-bundle-url",
+      "date": "2026-12-16T22:36:17Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / report",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49919778502/job/153864574690",
+      "commit": "ba4400988e42326d0dd757a0014da71d795ee67b",
+      "ref": "fix/cni-bundle-url",
+      "date": "2026-12-16T22:36:26Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / matrix.id",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49919778502/job/153864577728",
+      "commit": "ba4400988e42326d0dd757a0014da71d795ee67b",
+      "ref": "fix/cni-bundle-url",
+      "date": "2026-12-16T22:36:17Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
