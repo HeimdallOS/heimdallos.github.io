@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "supply-chain-49059986468-1",
+  "title": "reproducible-build \u2014 attempt 1",
+  "version": "ci/w3-reproducible",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "fae089f79d257f44f3ee817a88af49c4886a818b",
+  "date": "2026-12-21T06:22:53Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49059986468"
+  ],
+  "notes": "Results belong to this workflow attempt. The version group is its source ref; a failed preparation is not a completed scan or release. No current-attempt scanner/comparison artifact was available; no scanner or reproducibility verdict is inferred.",
+  "suites": [
+    {
+      "name": "reproducible-build / first / build",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49059986468/job/150909385295",
+      "commit": "fae089f79d257f44f3ee817a88af49c4886a818b",
+      "ref": "ci/w3-reproducible",
+      "date": "2026-12-13T03:19:16Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "reproducible-build / syntax",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49059986468/job/150909386810",
+      "commit": "fae089f79d257f44f3ee817a88af49c4886a818b",
+      "ref": "ci/w3-reproducible",
+      "date": "2026-12-13T03:09:53Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "reproducible-build / second",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49059986468/job/150911999813",
+      "commit": "fae089f79d257f44f3ee817a88af49c4886a818b",
+      "ref": "ci/w3-reproducible",
+      "date": "2026-12-13T03:19:17Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "reproducible-build / compare",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49059986468/job/150912000522",
+      "commit": "fae089f79d257f44f3ee817a88af49c4886a818b",
+      "ref": "ci/w3-reproducible",
+      "date": "2026-12-13T03:19:17Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
