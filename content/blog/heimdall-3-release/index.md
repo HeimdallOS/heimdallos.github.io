@@ -25,7 +25,7 @@ When a node resolves names over DNS-over-HTTPS and the configuration switches to
 
 ## Changes to how releases are built and checked
 
-Every release now ships `talosctl` for Linux and macOS on amd64 and arm64, and an archive of our patch series on top of the Talos tag the release is built from, so you can see exactly how the HeimdallOS code differs from Talos. Before publishing, the release workflow verifies the signatures and attestations of every candidate image and does not publish the release if any image lacks them or a signature doesn't match. The unreachable NFS test from the first section is now a required release check: the next release goes out only if the node in that test reboots within its timeout.
+Before publishing, the release workflow now verifies the signatures and attestations of every candidate image and does not publish the release if any image lacks them or a signature doesn't match. The unreachable NFS test from the first section is now one of the release checks: a release is published only if the node in that test reboots within its time limit, and heimdall.3 passed it.
 
 Since 15 December, builds and unit tests on our own CI runners had been failing now and then. The image builder lost packets during TLS handshakes with the registry, because its network had a larger MTU than the network of the runner VM, and some tests ran out of time on the slow network-replicated disk. The builder now runs in the runner's network, test temporary files live in memory, and the main branch passes the build and the tests without manual reruns. Jens van de Wiel fixed the tests that failed on a busy machine.
 
