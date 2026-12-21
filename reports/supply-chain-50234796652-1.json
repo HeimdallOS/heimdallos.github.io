@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "supply-chain-50234796652-1",
+  "title": "scorecard \u2014 attempt 1",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "9e0b79ce1af833c9b03a060c074e88455ae78a15",
+  "date": "2026-12-21T06:23:02Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/50234796652"
+  ],
+  "notes": "Results belong to this workflow attempt. The version group is its source ref; a failed preparation is not a completed scan or release.",
+  "suites": [
+    {
+      "name": "scorecard / analyze",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50234796652/job/154933097141",
+      "commit": "9e0b79ce1af833c9b03a060c074e88455ae78a15",
+      "ref": "main",
+      "date": "2026-12-18T05:47:54Z",
+      "notes": ""
+    },
+    {
+      "name": "OpenSSF Scorecard findings",
+      "status": "failed",
+      "passed": 0,
+      "failed": 345,
+      "skipped": 0,
+      "unit": "SARIF entries",
+      "link": "/reports/evidence/supply-chain-50234796652-1/scorecard.zip",
+      "notes": "Repository-practice findings, not a count of distinct CVEs."
+    }
+  ],
+  "evidence": [
+    {
+      "name": "scorecard",
+      "link": "/reports/evidence/supply-chain-50234796652-1/scorecard.zip"
+    }
+  ],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

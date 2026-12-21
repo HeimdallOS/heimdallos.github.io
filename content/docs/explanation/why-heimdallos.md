@@ -58,14 +58,14 @@ The `talosctl` of Talos Linux, which the release notes recommend, still writes `
 
 In HeimdallOS, `talosctl reset` and `talosctl wipe` read the target nodes first, print what will be wiped and what happens to etcd, and ask you to type the node name. A reset that would break etcd quorum is refused unless you pass an explicit override flag, scripts have to pass `--yes`, and `--dry-run` prints the plan without changing anything. The node API stays the same, so other clients keep working.
 
-!!! note "Available when you build talosctl from source"
-    The change was merged in [pull request #26](https://github.com/HeimdallOS/heimdall/pull/26), and the problem it solves is described in [issue #17](https://github.com/HeimdallOS/heimdall/issues/17). The checks run in `talosctl`, not on the node, and HeimdallOS releases do not ship a `talosctl` binary yet, so you get them by building `talosctl` from the HeimdallOS source with `make talosctl`.
+!!! note "Where to get it"
+    The change was merged in [pull request #26](https://github.com/HeimdallOS/heimdall/pull/26), and the problem it solves is described in [issue #17](https://github.com/HeimdallOS/heimdall/issues/17). The checks run in `talosctl`, not on the node. Download `talosctl` from the files of a HeimdallOS release, starting with [v1.15.0-heimdall.2](https://github.com/HeimdallOS/heimdall/releases/tag/v1.15.0-heimdall.2).
 
 ## Reboots that cannot hang
 
-Before a node reboots, shuts down or upgrades, it stops its pods and services and unmounts its volumes. Only stopping the pods has a time limit. If an NFS server or a Ceph cluster behind a pod volume does not answer, or if the Kubernetes API is unreachable during the drain, the node can wait forever with its services already stopped. The only way out today is `talosctl reboot --mode force`, which also skips the steps that would have worked.
+Before a node reboots, shuts down or upgrades, it stops its pods and services and unmounts its volumes. If an NFS server or a Ceph cluster behind a pod volume does not answer, or if the Kubernetes API is unreachable during the drain, the node can wait forever with its services already stopped. Talos v1.14.8 limits the unmount of pod volumes, but in Talos v1.15.0-rc.0 and HeimdallOS v1.15.0-heimdall.2 the node hangs earlier: in our test with an unreachable NFS server it waited in the phase that stops system services, after `Sending SIGKILL to sandboxd`, until the server came back. The only way out is `talosctl reboot --mode force`, which also skips the steps that would have worked.
 
-HeimdallOS is adding a deadline to the whole shutdown sequence, ten minutes by default and configurable in the machine configuration. Draining the node and leaving etcd get their own shorter limits, a pod volume that does not unmount is forced and then detached, and every skipped step is logged. `talosctl reboot --wait` and `talosctl events` will show which step the node is waiting for.
+HeimdallOS is adding a deadline to the whole shutdown sequence, ten minutes by default and configurable in the machine configuration. Draining the node and leaving etcd get their own shorter limits, a pod volume that does not unmount is forced and then detached, and when the deadline passes the node logs the step it was stuck in and reboots. [Limit how long a reboot can take](/docs/how-to/bound-shutdown-time/) shows the setting and the test runs.
 
 !!! note "In progress"
     The change is in review in [pull request #31](https://github.com/HeimdallOS/heimdall/pull/31), which adds a `ShutdownConfig` document for the deadline. The problem is described in [issue #21](https://github.com/HeimdallOS/heimdall/issues/21).

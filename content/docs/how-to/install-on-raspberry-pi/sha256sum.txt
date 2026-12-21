@@ -1,0 +1,2 @@
+09b99e1a3ca41605bb6fd409e7559a5ccfbd937cc217c086dea8f4abc724589c  ./raspberrypi-5.raw.xz
+41a70185b9eb5dfcb0b9501c01cb7f3c4265761eefaee934f8868b74bf6bd0b8  ./virt-arm64.raw.xz

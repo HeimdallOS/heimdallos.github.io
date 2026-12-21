@@ -21,6 +21,9 @@ sections:
       query: immutable kubernetes os
     - title: Create your first cluster in QEMU
       path: tutorials/first-cluster.md
+    - title: Give talosctl the CNI plugins for a local QEMU cluster
+      path: how-to/qemu-cni-plugins.md
+      query: talosctl cluster create cni bundle 404
     - title: First cluster in Docker
       path: tutorials/first-cluster-docker.md
     - title: First cluster on bare metal
@@ -71,7 +74,6 @@ sections:
       path: how-to/kubespan.md
     - title: Run the discovery service inside the cluster
       path: how-to/in-cluster-discovery.md
-      in_progress: docs/in-cluster-discovery
       query: talos discovery service self-hosted
     - title: Disks and volumes
       path: how-to/disks-and-volumes.md
@@ -86,6 +88,10 @@ sections:
       in_progress: docs/day-2-operations
     - title: System extensions
       path: how-to/system-extensions.md
+    - title: The HeimdallOS kernel candidate
+      path: explanation/our-kernel.md
+    - title: Build a module extension for the kernel candidate
+      path: how-to/build-kernel-extensions.md
     - title: Kernel modules, sysctls and kubelet settings
       path: how-to/kernel-and-kubelet.md
 
@@ -106,6 +112,8 @@ sections:
       path: how-to/add-and-remove-nodes.md
     - title: Reset and wipe a node
       path: how-to/reset-a-node.md
+    - title: Limit how long a reboot can take
+      path: how-to/bound-shutdown-time.md
     - title: Recover from a loss of etcd quorum
       path: how-to/recover-etcd-quorum.md
     - title: Diagnose the network from a node

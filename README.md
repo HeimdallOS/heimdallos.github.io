@@ -11,6 +11,7 @@ The `site` workflow builds the site with `scripts/build.py`, checks every link w
 | `index.html`, `meeting/`, `style.css`, `brand/` | Hand-written pages and assets, copied to the site as they are |
 | `content/docs/` | The documentation in Markdown, published under `/docs/` |
 | `content/docs/reference/` | The generated reference, imported from `HeimdallOS/heimdall` |
+| `content/blog/` | Blog posts, one directory per post with `index.md` and its images, published under `/blog/` with an RSS feed at `/blog/feed.xml` |
 | `reports/` | Test reports as JSON, published under `/reports/`; the format is described in [reports/README.md](reports/README.md) |
 | `site.css` | Layout of the documentation and the reports |
 
@@ -22,6 +23,10 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python scripts/check-links.py _site
 python3 -m http.server -d _site 8000
 ```
+
+## Writing a blog post
+
+A post is a directory `content/blog/<slug>/` with `index.md` and the images it shows; the slug becomes the address, `/blog/<slug>/`. The front matter needs `title`, `description`, `date` (YYYY-MM-DD) and `author`, and `image` names the picture used in link previews. The post starts with its first paragraph: the title comes from the front matter, and sections are `##` headings. The blog page lists posts newest first. Claims about how HeimdallOS or Talos behave follow the same rule as the documentation: they are checked on a real run, and the post links to it.
 
 ## Writing documentation
 

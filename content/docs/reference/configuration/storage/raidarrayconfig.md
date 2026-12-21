@@ -1,7 +1,7 @@
 ---
 title: RAIDArrayConfig
 description: "RAIDArrayConfig provisions a Linux MD (software RAID) array. Provisions a Linux software RAID (MD) array from matching disks. The array is exposed at `/dev/disk/by-id/md-name-<name>` and can back a user volume. Provisioning is additive: the array and its members are created but never destroyed by this document. Use `talosctl wipe md <device>` to remove an array."
-generated_from: https://github.com/HeimdallOS/heimdall/blob/cac505f7eaa9fa209298ffbef167b059c0d74aec/website/content/v1.15/reference/configuration/storage/raidarrayconfig.md
+generated_from: https://github.com/HeimdallOS/heimdall/blob/64c3739e30b4f8ecf811aee394343bbda5eea23a/website/content/v1.15/reference/configuration/storage/raidarrayconfig.md
 ---
 <!-- Generated from HeimdallOS/heimdall by scripts/import-reference.py. Licensed under MPL-2.0. Do not edit by hand. -->
 

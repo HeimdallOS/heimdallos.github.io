@@ -2,7 +2,7 @@
 title: How HeimdallOS follows Talos Linux
 description: An upstream release base, a small patch series, and weekly conflict reports.
 weight: 25
-verified: v1.15.0-heimdall.1-103-g177ad8654, 2026-12-13
+verified: v1.15.0-heimdall.1-169-g20cba6f67, 2026-12-13
 ---
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <!-- Copyright The HeimdallOS Authors. -->
@@ -14,12 +14,15 @@ public checks, with its own build, signing and release pipeline.
 
 ## Implementation status
 
-The implementation in [PR 108](https://github.com/HeimdallOS/heimdall/pull/108)
-is awaiting a passing full build and unit suite. Its twelve tooling tests pass,
-but three Go test groups fail on error-message expectations. See the
-[validation report](/reports/upstream-sync-validation-49065877012/).
-The weekly schedule described below is not installed on the default branch yet.
-The recorded main trial below was dispatched from the implementation branch.
+[PR 108](https://github.com/HeimdallOS/heimdall/pull/108) merged after thirteen
+tooling tests, lint, license checks, the full Go unit suite and the registry
+resolver race test passed. The [recovered validation report](/reports/upstream-sync-validation-recovered/)
+retains the earlier GHCR failures as history. The post-merge main build passed
+its full unit suite, but its race-test prerequisite hit a GHCR TLS handshake
+timeout; that infrastructure failure is included in the same report.
+The workflow is installed on main;
+the first explicit main-branch trial completed on 13 December 2026.
+Scheduled execution remains unverified while GitHub cron delivery is unavailable.
 
 ## The current base
 
@@ -55,6 +58,21 @@ closed proposals. Keep an unmerged branch until its proposal is resolved.
 No upstream paths are excluded from the base. Our patches preserve authorship
 and sign-offs and add the bot's sign-off when replayed.
 
+## First trial from main
+
+[Run 49096013655](https://github.com/HeimdallOS/heimdall/actions/runs/49096013655)
+replayed **58 patches across 1202 distinct files**. All 58 applied cleanly;
+none needed changes or were dropped. Source was
+`20cba6f67e01152f4d50d1051039211d60d408b5`; upstream target was
+`322dbaec6899773660400d44b533c0038314f0f7`. The workflow used `branch=main`
+and `dry_run=true`; it did not push a replay branch.
+
+The [public run report](/reports/upstream-49096013655/) records workflow status.
+The [complete main-trial JSON](main-trial.json) lists each patch, its original
+reason, every file touched and its outcome. Patch applicability is not an OS
+build, boot or compatibility verdict. The earlier 692-file and 694-file
+snapshots remain historical; the series grew as more changes merged.
+
 ## Recorded trial
 
 A development-pod trial on 13 December 2026 applied **49 patches cleanly**,
@@ -84,27 +102,28 @@ configuration alone is not evidence of execution.
 
 ## Which patches cost the most
 
-The report sorts patches by the number of files they touch. This measures the
+The main-trial report sorts patches by the number of files they touch. This measures the
 surface to review when rebasing, not actual conflict severity. A file can occur
 in several patches, so per-patch counts do not sum to the distinct-file total.
 Merge resolutions are retained without counting topic commits twice.
 
 | Patch | Files touched |
 | --- | ---: |
-| Remove the Talos hypervisor | 426 |
-| Node diagnostics | 32 |
-| Security stand | 30 |
-| Replace default Sidero service contacts and links | 26 |
-| In-cluster discovery design and certificate | 22 |
-| Code style | 22 |
-| kubectl node API | 20 |
+| Merge pull request #5 from HeimdallOS/ci/own-runner-build | 457 |
+| feat!: remove the Talos hypervisor (#29) | 426 |
+| Merge pull request #90 from HeimdallOS/fix/debrand-user-strings | 40 |
+| Merge pull request #56 from HeimdallOS/feat/node-diagnostics | 32 |
+| feat(test): security stand that attacks the release lines (#41) | 30 |
+| fix: stop contacting Sidero services and linking to Sidero sites by default (#28) | 26 |
+| feat: design in-cluster discovery and issue its certificate from the machine CA (#33) | 22 |
 
 The hypervisor removal is a carried patch, not a separate kernel or package
 base. The patch removes the feature because its tests were unstable and its VM
 shutdown step affected even nodes without VMs. Virtualization remains available
 through KubeVirt/Cozystack, with an optional system extension planned for nodes
-that need it. Its size makes it the largest review
-surface in this snapshot. Each patch's original reason and full file list are
+that need it. Its 426 files make it one of the largest patches to review. The 457-file
+merge of build PR #5 is larger in the main-trial snapshot; the JSON lists its
+full merge delta rather than inferring scope from the PR title. Each patch's original reason and full file list are
 in the JSON report; commit messages still need human review for adequate reasons.
 
 ## Running and verifying a trial
