@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "scenarios-49946221819-1",
+  "title": "v1.15.0-heimdall.1 at 4f34872",
+  "version": "v1.15.0-heimdall.1",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "4f3487290dcb82b03a3b8366a1d1a90835e4af6a",
+  "date": "2026-12-17T02:45:13Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49946221819"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49946221819/job/153946502727",
+      "commit": "4f3487290dcb82b03a3b8366a1d1a90835e4af6a",
+      "ref": "test/system-suite-fresh-services",
+      "date": "2026-12-17T00:57:53Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49946221819/job/153946615575",
+      "commit": "4f3487290dcb82b03a3b8366a1d1a90835e4af6a",
+      "ref": "test/system-suite-fresh-services",
+      "date": "2026-12-17T01:41:04Z",
+      "notes": "Skipped packages have no test files."
+    },
+    {
+      "name": "scenarios / lifecycle.reboot-under-load",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49946221819/job/153968421741",
+      "commit": "4f3487290dcb82b03a3b8366a1d1a90835e4af6a",
+      "ref": "test/system-suite-fresh-services",
+      "date": "2026-12-17T01:58:27Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / report",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49946221819/job/153976724502",
+      "commit": "4f3487290dcb82b03a3b8366a1d1a90835e4af6a",
+      "ref": "test/system-suite-fresh-services",
+      "date": "2026-12-17T01:58:41Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [
+    {
+      "name": "lifecycle.reboot-under-load: Reboot every node in turn while the workloads run",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-49946221819-artifact-17069769634.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49946221819",
+      "notes": "Cluster: QEMU, ha-3cp-3w, 172.20.20.0/24. HeimdallOS v1.15.0-heimdall.1. Took 11m0s."
+    },
+    {
+      "name": "config.bad-patch-rollback",
+      "verdict": "not-run",
+      "recording": null,
+      "link": "https://github.com/HeimdallOS/heimdall/issues/121",
+      "notes": "Quarantined pending the linked issue; this is not a pass."
+    }
+  ],
+  "coverage": {
+    "percent": 0.19,
+    "link": null,
+    "verified_live": {
+      "percent": 0.19,
+      "covered": 6,
+      "total": 3091,
+      "notes": "inventory elements named in covers: of scenarios that passed on a live cluster"
+    }
+  }
+}

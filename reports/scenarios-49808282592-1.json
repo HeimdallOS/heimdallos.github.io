@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "id": "scenarios-49808282592-1",
+  "title": "main at bf15ca0",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "bf15ca0e83bc358133fe5e8e1d879204d5f81a9d",
+  "date": "2026-12-16T21:56:07Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49808282592"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49808282592/job/153458204508",
+      "commit": "bf15ca0e83bc358133fe5e8e1d879204d5f81a9d",
+      "ref": "ci/w3-cve-gate",
+      "date": "2026-12-16T13:30:44Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49808282592/job/153458297067",
+      "commit": "bf15ca0e83bc358133fe5e8e1d879204d5f81a9d",
+      "ref": "ci/w3-cve-gate",
+      "date": "2026-12-16T13:58:10Z",
+      "notes": "Skipped packages have no test files."
+    },
+    {
+      "name": "scenarios / lifecycle.reboot-under-load",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49808282592/job/153477139005",
+      "commit": "bf15ca0e83bc358133fe5e8e1d879204d5f81a9d",
+      "ref": "ci/w3-cve-gate",
+      "date": "2026-12-16T14:17:47Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / etcd.partition",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49808282592/job/153477139051",
+      "commit": "bf15ca0e83bc358133fe5e8e1d879204d5f81a9d",
+      "ref": "ci/w3-cve-gate",
+      "date": "2026-12-16T14:18:14Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / report",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49808282592/job/153491698301",
+      "commit": "bf15ca0e83bc358133fe5e8e1d879204d5f81a9d",
+      "ref": "ci/w3-cve-gate",
+      "date": "2026-12-16T14:19:28Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

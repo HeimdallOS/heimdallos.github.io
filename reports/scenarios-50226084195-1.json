@@ -5,7 +5,7 @@
   "version": "main",
   "repository": "HeimdallOS/heimdall",
   "commit": "00fd31c47e2da9b3cfcda584f59bd9375c2ed2c2",
-  "date": "2026-12-21T02:36:09Z",
+  "date": "2026-12-18T07:08:23Z",
   "runs": [
     "https://github.com/HeimdallOS/heimdall/actions/runs/50226084195"
   ],
