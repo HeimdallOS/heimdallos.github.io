@@ -1,24 +1,93 @@
 ---
 title: Upgrade HeimdallOS node by node and roll back
-description: Upgrade the operating system of a running cluster one node at a time without stopping the workload, and return a node to the previous version with talosctl rollback.
+description: Upgrade the operating system of a running cluster one node at a time with kubectl or talosctl, without stopping the workload, and return a node to the previous version with talosctl rollback.
 weight: 100
 ---
-Upgrade HeimdallOS when a new version fixes a bug or a vulnerability that affects you, or when you need a feature it adds. The upgrade replaces the operating system of one node at a time: `talosctl upgrade` installs the new version next to the running one, drains the node, reboots it into the new version and uncordons it. Kubernetes keeps running on the other nodes, and etcd keeps its quorum as long as you upgrade the control plane nodes one by one. If the new version misbehaves on a node, `talosctl rollback` returns that node to the version it ran before.
+Upgrade HeimdallOS when a new version fixes a bug or a vulnerability that affects you, or when you need a feature it adds. The upgrade replaces the operating system of one node at a time. You ask for it with `kubectl`, by creating an `Upgrade` object of the node API, or with `talosctl upgrade`. In both cases the node installs the new version next to the running one, the node is drained, it reboots into the new version, and it is uncordoned once it is back. Kubernetes keeps running on the other nodes, and etcd keeps its quorum as long as you upgrade the control plane nodes one by one. If the new version misbehaves on a node, `talosctl rollback` returns that node to the version it ran before.
 
-This page was recorded on 11 December 2026 on a cluster of three control plane nodes and one worker, created as in [Create your first cluster](/docs/tutorials/first-cluster/) and running a small web service. The cluster ran HeimdallOS v1.15.0-dev.7, and we upgraded it to v1.15.0-dev.8. While we did it, a script on the host asked the web service for a page once a second through any node that answered. [Upgrades and rollback: what happens on the node](/docs/explanation/upgrades-and-rollback/) explains what each step does on the node.
+The `kubectl` steps were recorded on 21 December 2026 by the end-to-end test of HeimdallOS, as described in the next section. The `talosctl` steps were recorded on 11 December 2026 on a cluster of three control plane nodes and one worker, created as in [Create your first cluster](/docs/tutorials/first-cluster/) and running a small web service. The cluster ran HeimdallOS v1.15.0-dev.7, and we upgraded it to v1.15.0-dev.8. While we did it, a script on the host asked the web service for a page once a second through any node that answered. [Upgrades and rollback: what happens on the node](/docs/explanation/upgrades-and-rollback/) explains what each step does on the node.
+
+Coming from Talos? A Talos node moves to HeimdallOS with the same `talosctl upgrade` and the HeimdallOS installer; [Move a cluster from Talos to HeimdallOS](/docs/how-to/move-from-talos/) covers the checks, the order of the nodes and the way back.
 
 ## Before you start
 
 You need:
 
-- `talosctl` of the version you are upgrading to, or newer. A client that is older than the nodes may not know the API calls that the upgrade uses.
-- A `talosconfig` with the `os:admin` role for every node, and a `kubeconfig` for the cluster. `talosctl upgrade` uses the `kubeconfig` to drain the node.
+- For `kubectl`: a `kubeconfig` of a user with the `node.heimdallos.dev:admin` cluster role, and nodes that run a HeimdallOS version with the `Upgrade` resource. It ships in the first HeimdallOS release made after [HeimdallOS/heimdall#196](https://github.com/HeimdallOS/heimdall/pull/196) was merged; `kubectl api-resources --api-group=node.heimdallos.dev` lists `upgrades` when the nodes have it.
+- For `talosctl`: `talosctl` of the version you are upgrading to, or newer, because a client that is older than the nodes may not know the API calls that the upgrade uses. You also need a `talosconfig` with the `os:admin` role for every node and a `kubeconfig` for the cluster, which `talosctl upgrade` uses to drain the node.
 - The installer image of the new version. HeimdallOS publishes it as `ghcr.io/heimdallos/installer:<version>`, for example `ghcr.io/heimdallos/installer:v1.15.0-dev.8`.
 - A healthy etcd cluster. Check it before you start: an upgrade takes one control plane node out of etcd for a minute or two, and a cluster that has already lost a member would lose its quorum.
 
 If your workloads must stay available during the upgrade, run at least two replicas of each and give them a pod disruption budget, so the drain never evicts the last running copy. Our test service ran four replicas with a budget of one unavailable pod.
 
-## Check the versions and etcd
+## Upgrade with kubectl
+
+The end-to-end test of HeimdallOS upgrades its cluster with `kubectl` and records it. [Run 50926156569](https://github.com/HeimdallOS/heimdall/actions/runs/50926156569) of 21 December 2026 used a cluster of one control plane node and one worker in QEMU, running the test build v1.15.0-e2e.242, and upgraded it to v1.15.0-e2e.242-upgrade, an installer that differs from the running version only in its version string. The test served that installer from a registry on the test machine at `172.20.1.1:5005`; on your cluster, use the published image.
+
+![kubectl upgrades the worker and then the control plane node, and kubectl get nodeinfos shows the new version on both, pauses shortened to three seconds](kubectl-upgrade.gif)
+
+Recording: [kubectl-upgrade.cast](kubectl-upgrade.cast).
+
+Check the version that every node runs:
+
+```console
+$ kubectl get nodeinfos
+NAME                      NODE                      TYPE           VERSION           STAGE     READY
+e2e-qemu-controlplane-1   e2e-qemu-controlplane-1   controlplane   v1.15.0-e2e.242   running   true
+e2e-qemu-worker-1         e2e-qemu-worker-1         worker         v1.15.0-e2e.242   running   true
+```
+
+On a cluster with several control plane nodes, also check etcd as described in [Check the versions and etcd](#check-the-versions-and-etcd): `kubectl get etcdmembers` lists the members, and `talosctl etcd status` shows whether each of them answers.
+
+Upgrade one node by creating an `Upgrade` object that names the node and the installer image:
+
+```console
+$ cat upgrade-worker.yaml
+apiVersion: node.heimdallos.dev/v1alpha1
+kind: Upgrade
+metadata:
+  generateName: upgrade-
+spec:
+  nodeName: e2e-qemu-worker-1
+  image: 172.20.1.1:5005/heimdallos/installer:v1.15.0-e2e.242-upgrade
+
+$ kubectl create -f upgrade-worker.yaml -o jsonpath='{.metadata.name} {.status.phase}: {.status.message}{"\n"}'
+upgrade-k82xf Accepted: node e2e-qemu-worker-1 is installing 172.20.1.1:5005/heimdallos/installer:v1.15.0-e2e.242-upgrade and will reboot into it
+```
+
+The node pulls the image before it answers, so `Accepted` means that the image is on the node and the upgrade has started. The node cordons and drains itself, installs the new version, reboots into it and uncordons itself when it is back; there is no client that has to stay connected. Watch `kubectl get nodeinfos` until the node reports the new version and `READY` is `true`, then go on with the next node:
+
+```console
+$ kubectl get nodeinfos
+NAME                      NODE                      TYPE           VERSION                   STAGE     READY
+e2e-qemu-controlplane-1   e2e-qemu-controlplane-1   controlplane   v1.15.0-e2e.242           running   true
+e2e-qemu-worker-1         e2e-qemu-worker-1         worker         v1.15.0-e2e.242-upgrade   running   true
+```
+
+A control plane node is upgraded in the same way. While it reboots, its kube-apiserver and its etcd member stop. On a control plane node, the API refuses the upgrade when etcd would lose quorum for that time, counting members that already do not answer as lost; a single-member etcd, as in the test, is not refused, and `kubectl` gets no answer until the node is back. In the test, the control plane node was back with the new version a minute and a half after it accepted the request:
+
+```console
+$ kubectl create -f upgrade-controlplane.yaml -o jsonpath='{.metadata.name} {.status.phase}: {.status.message}{"\n"}'
+upgrade-f8t5s Accepted: node e2e-qemu-controlplane-1 is installing 172.20.1.1:5005/heimdallos/installer:v1.15.0-e2e.242-upgrade and will reboot into it
+
+$ kubectl get nodeinfos
+NAME                      NODE                      TYPE           VERSION                   STAGE     READY
+e2e-qemu-controlplane-1   e2e-qemu-controlplane-1   controlplane   v1.15.0-e2e.242-upgrade   running   true
+e2e-qemu-worker-1         e2e-qemu-worker-1         worker         v1.15.0-e2e.242-upgrade   running   true
+
+$ kubectl get nodes
+NAME                      STATUS   ROLES           AGE     VERSION
+e2e-qemu-controlplane-1   Ready    control-plane   8m54s   v1.38.0-rc.1
+e2e-qemu-worker-1         Ready    <none>          8m23s   v1.38.0-rc.1
+```
+
+[Upgrade a node](/docs/how-to/manage-nodes-with-kubectl/#upgrade-a-node) in Manage nodes with kubectl describes the dry run, the quorum rule and the other fields of the `Upgrade` object.
+
+## Upgrade with talosctl
+
+The rest of this page upgrades a cluster of three control plane nodes and one worker with `talosctl`, recorded on 11 December 2026. The order of the nodes and the checks between them are the same as with `kubectl`.
+
+### Check the versions and etcd
 
 Ask every node for its version, and one control plane node for the state of etcd:
 
@@ -42,7 +111,7 @@ NODE       MEMBER             DB SIZE   IN USE            LEADER             RAF
 
 The member answers, it is not a learner, and the `ERRORS` column is empty. Pass all control plane nodes with `-n` to see every member at once, as in the next step; all of them should report the same leader and none of them an error. That is the state in which you can take one member away.
 
-## Upgrade the control plane nodes one at a time
+### Upgrade the control plane nodes one at a time
 
 Upgrade the first control plane node:
 
@@ -104,7 +173,7 @@ The upgraded node is back in etcd as a full member. Repeat the upgrade and the t
 
 `talosctl upgrade` refuses to start on a control plane node when etcd is not healthy. Do not override that with `--force` unless you have a recent [etcd snapshot](/docs/how-to/back-up-and-restore-etcd/) and you accept that the cluster may stop accepting writes.
 
-## Upgrade the workers
+### Upgrade the workers
 
 Upgrade the workers in the same way. You can pass several workers in one command; `talosctl` drains and reboots them in parallel, so pass only as many as your workloads can lose at once.
 
@@ -123,7 +192,7 @@ ops-worker-1: node uncordoned
 
 Recording: [upgrade.cast](upgrade.cast).
 
-## Check the result
+### Check the result
 
 Kubernetes reports the operating system of each node in the `OS-IMAGE` column:
 
@@ -147,7 +216,7 @@ attempts: 223, answered: 223, failed: 0
 
 ## Roll back a node
 
-If a node misbehaves on the new version, return it to the previous one with `talosctl rollback`. The previous version is still on the disk of the node, in the other of the two boot slots, so the rollback does not download anything; [Upgrades and rollback: what happens on the node](/docs/explanation/upgrades-and-rollback/) explains how this works.
+If a node misbehaves on the new version, return it to the previous one with `talosctl rollback`. The node API has no rollback yet, so this step needs `talosctl` even after an upgrade with `kubectl`. The previous version is still on the disk of the node, in the other of the two boot slots, so the rollback does not download anything; [Upgrades and rollback: what happens on the node](/docs/explanation/upgrades-and-rollback/) explains how this works.
 
 We rolled back the worker of a second cluster, which we first upgraded from v1.15.0-dev.7 to v1.15.0-dev.8. Wait until the upgraded node answers before you roll it back: `talosctl upgrade` returns as soon as the node has rebooted, and for a few more seconds the node refuses connections.
 

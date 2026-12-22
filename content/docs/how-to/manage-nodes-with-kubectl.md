@@ -1,14 +1,14 @@
 ---
 title: Manage nodes with kubectl
-description: Read node state and service logs, reboot and reset HeimdallOS nodes with kubectl, with Kubernetes RBAC deciding who may do what and the Kubernetes audit log recording it.
+description: Read node state and service logs, reboot, reset and upgrade HeimdallOS nodes with kubectl, with Kubernetes RBAC deciding who may do what and the Kubernetes audit log recording it.
 weight: 20
-verified: v1.15.0-e2e.81, 2026-12-11
+verified: v1.15.0-e2e.242, 2026-12-21
 ---
-Every HeimdallOS node serves the API group `node.heimdallos.dev`, and the cluster's kube-apiserver serves it next to its own resources through the API Aggregation Layer. You manage nodes with the `kubectl` and kubeconfig you already have: `kubectl get nodeinfos` shows every node, `kubectl get links` shows network interfaces, and creating a `Reboot` or a `Reset` object reboots or resets a node. Kubernetes RBAC decides who may read node state and who may reboot or reset a node, and the Kubernetes audit log records every request.
+Every HeimdallOS node serves the API group `node.heimdallos.dev`, and the cluster's kube-apiserver serves it next to its own resources through the API Aggregation Layer. You manage nodes with the `kubectl` and kubeconfig you already have: `kubectl get nodeinfos` shows every node, `kubectl get links` shows network interfaces, and creating a `Reboot`, a `Reset` or an `Upgrade` object reboots, resets or upgrades a node. Kubernetes RBAC decides who may read node state and who may reboot, reset or upgrade a node, and the Kubernetes audit log records every request.
 
 Before this API, node operations went through `talosctl` alone, with client certificates of their own that Kubernetes RBAC did not cover and whose use did not appear in the Kubernetes audit log. Giving someone access to node logs meant giving them a `talosconfig`, and taking it back meant rotating certificates. With the node API, granting access is a `ClusterRoleBinding` and taking it back is deleting the binding. `talosctl` keeps working as before, and the plan in [design 0001](https://github.com/HeimdallOS/heimdall/blob/main/docs/design/0001-kubectl-node-api.md) is to turn it into a thin alias that sends each command to this API and prints the `kubectl` command that does the same.
 
-Everything on this page was recorded on 11 December 2026 by the end-to-end test of HeimdallOS, on a cluster of one control plane node and one worker in QEMU, running the test build v1.15.0-e2e.81 and Kubernetes v1.38.0-rc.1, with `kubectl` v1.38.0. The node API ships in the first HeimdallOS release made after it was merged in [HeimdallOS/heimdall#48](https://github.com/HeimdallOS/heimdall/pull/48).
+Everything on this page except the upgrade was recorded on 11 December 2026 by the end-to-end test of HeimdallOS, on a cluster of one control plane node and one worker in QEMU, running the test build v1.15.0-e2e.81 and Kubernetes v1.38.0-rc.1, with `kubectl` v1.38.0. The upgrade was recorded by the same test on 21 December 2026 on test build v1.15.0-e2e.242, and that run, [50926156569](https://github.com/HeimdallOS/heimdall/actions/runs/50926156569), repeated every other step of this page as well. The node API ships in the first HeimdallOS release made after it was merged in [HeimdallOS/heimdall#48](https://github.com/HeimdallOS/heimdall/pull/48), and the `Upgrade` resource in the first release after [HeimdallOS/heimdall#196](https://github.com/HeimdallOS/heimdall/pull/196).
 
 ![kubectl reads node state and a service log, and resets are refused without confirmation, when they would destroy etcd, and for a user without the right role](kubectl-nodes.gif)
 
@@ -28,7 +28,7 @@ addressstatuses.node.heimdallos.dev
 zswapstatuses.node.heimdallos.dev
 ```
 
-The test cluster listed 182 resource types. Most of them are generated from the resources that the node keeps about itself, such as network links, addresses, routes, disks and volumes, so a new kind of node state appears in `kubectl` without a change to the API. Resources that hold secrets, such as certificates and keys, are left out. A few resources are written by hand: `nodeinfos`, `nodeservices` and `etcdmembers` for reading, and `reboots` and `resets` for actions.
+The test cluster listed 182 resource types. Most of them are generated from the resources that the node keeps about itself, such as network links, addresses, routes, disks and volumes, so a new kind of node state appears in `kubectl` without a change to the API. Resources that hold secrets, such as certificates and keys, are left out. A few resources are written by hand: `nodeinfos`, `nodeservices` and `etcdmembers` for reading, and `reboots`, `resets` and `upgrades` for actions.
 
 ## Read the state of the nodes
 
@@ -203,9 +203,102 @@ The Reset "reset-e2e-qemu-controlplane-1" is invalid: spec.allowQuorumLoss: Forb
 
 Set `spec.allowQuorumLoss: true` only when you mean to destroy the cluster, for example before you take every machine out of service.
 
+## Upgrade a node
+
+An `Upgrade` object installs another HeimdallOS version on a node from an installer image, the same image that `talosctl upgrade --image` takes. The node pulls the image and checks it, cordons and drains itself, writes the new version next to the running one and reboots into it. Once it is back, it uncordons itself. [Upgrade HeimdallOS node by node and roll back](/docs/how-to/upgrade-heimdallos/) explains in which order to upgrade the nodes of a larger cluster and what to check between them.
+
+The upgrade below was recorded on the test build v1.15.0-e2e.242 in [run 50926156569](https://github.com/HeimdallOS/heimdall/actions/runs/50926156569). The test built a second installer, v1.15.0-e2e.242-upgrade, which differs from the first one only in its version, and served it from a registry on the test machine at `172.20.1.1:5005`. On your cluster, name a published installer image instead, such as `ghcr.io/heimdallos/installer:v1.15.0-heimdall.3`.
+
+![kubectl upgrades the worker and then the control plane node, and kubectl get nodeinfos shows the new version on both, pauses shortened to three seconds](kubectl-upgrade.gif)
+
+Recording: [kubectl-upgrade.cast](kubectl-upgrade.cast).
+
+Save the request as `upgrade-worker.yaml`:
+
+```yaml
+apiVersion: node.heimdallos.dev/v1alpha1
+kind: Upgrade
+metadata:
+  generateName: upgrade-
+spec:
+  nodeName: e2e-qemu-worker-1
+  image: 172.20.1.1:5005/heimdallos/installer:v1.15.0-e2e.242-upgrade
+```
+
+A server-side dry run lets the node check the request and report the version it runs now, without pulling the image:
+
+```console
+$ kubectl create -f upgrade-worker.yaml --dry-run=server -o yaml
+apiVersion: node.heimdallos.dev/v1alpha1
+kind: Upgrade
+metadata:
+  creationTimestamp: "2026-12-21T23:57:07Z"
+  generateName: upgrade-
+  labels:
+    node.heimdallos.dev/name: e2e-qemu-worker-1
+  name: upgrade-g488k
+spec:
+  image: 172.20.1.1:5005/heimdallos/installer:v1.15.0-e2e.242-upgrade
+  nodeName: e2e-qemu-worker-1
+status:
+  fromVersion: v1.15.0-e2e.242
+  message: node e2e-qemu-worker-1 would install 172.20.1.1:5005/heimdallos/installer:v1.15.0-e2e.242-upgrade;
+    the image has not been pulled
+  phase: DryRun
+```
+
+Create it without `--dry-run` to upgrade the node:
+
+```console
+$ kubectl create -f upgrade-worker.yaml -o jsonpath='{.metadata.name} {.status.phase}: {.status.message}{"\n"}'
+upgrade-k82xf Accepted: node e2e-qemu-worker-1 is installing 172.20.1.1:5005/heimdallos/installer:v1.15.0-e2e.242-upgrade and will reboot into it
+```
+
+`Accepted` means that the node pulled and checked the image and started the upgrade. An image that the registry does not have, for example because of a typo in the tag, makes `kubectl create` fail with the error from the node, and nothing changes on the node. In the test, `upgrade-missing.yaml` named the tag `does-not-exist`:
+
+```console
+$ kubectl create -f upgrade-missing.yaml
+Error from server (BadRequest): error when creating "upgrade-missing.yaml": node e2e-qemu-worker-1 refused the upgrade to 172.20.1.1:5005/heimdallos/installer:does-not-exist: pulling the installer image "172.20.1.1:5005/heimdallos/installer:does-not-exist": 1 error(s) occurred:
+	failed to pull image "172.20.1.1:5005/heimdallos/installer:does-not-exist": failed to resolve reference "172.20.1.1:5005/heimdallos/installer:does-not-exist": 172.20.1.1:5005/heimdallos/installer:does-not-exist: not found
+```
+
+When the pull takes longer than 12 seconds, the request returns `Accepted` with a message saying that the pull is still running, and the node goes on with the upgrade; an error after that point is written to the log of the node's `nodeapi` service.
+
+Follow the upgrade with `kubectl get nodeinfos`. In the test, the worker ran the new version, was ready and could take pods again 24 seconds after it accepted the request:
+
+```console
+$ kubectl get nodeinfos
+NAME                      NODE                      TYPE           VERSION                   STAGE     READY
+e2e-qemu-controlplane-1   e2e-qemu-controlplane-1   controlplane   v1.15.0-e2e.242           running   true
+e2e-qemu-worker-1         e2e-qemu-worker-1         worker         v1.15.0-e2e.242-upgrade   running   true
+```
+
+A control plane node is upgraded with the same object, with its name in `spec.nodeName`. While it reboots, the kube-apiserver on it stops, so in a cluster with one control plane node `kubectl` gets no answer until the node is back. In the test that took a minute and a half:
+
+```console
+$ kubectl create -f upgrade-controlplane.yaml -o jsonpath='{.metadata.name} {.status.phase}: {.status.message}{"\n"}'
+upgrade-f8t5s Accepted: node e2e-qemu-controlplane-1 is installing 172.20.1.1:5005/heimdallos/installer:v1.15.0-e2e.242-upgrade and will reboot into it
+
+$ kubectl get nodeinfos
+NAME                      NODE                      TYPE           VERSION                   STAGE     READY
+e2e-qemu-controlplane-1   e2e-qemu-controlplane-1   controlplane   v1.15.0-e2e.242-upgrade   running   true
+e2e-qemu-worker-1         e2e-qemu-worker-1         worker         v1.15.0-e2e.242-upgrade   running   true
+
+$ kubectl get nodes
+NAME                      STATUS   ROLES           AGE     VERSION
+e2e-qemu-controlplane-1   Ready    control-plane   8m54s   v1.38.0-rc.1
+e2e-qemu-worker-1         Ready    <none>          8m23s   v1.38.0-rc.1
+```
+
+Both nodes run the new version, and `kubectl get nodes` shows that neither of them stayed cordoned.
+
+On a control plane node, the API refuses an upgrade that would leave etcd without quorum while the node reboots. For this check, the etcd member on the node counts as lost for the time of the reboot, and so does every member that already does not answer. With three healthy members the upgrade goes ahead, because two members keep quorum; with two members, or with three of which one does not answer, the request is refused with a message that names `spec.allowQuorumLoss`. A cluster with a single etcd member is not refused, because any upgrade of its only control plane node stops etcd for the reboot, with `talosctl` as well. Set `spec.allowQuorumLoss: true` only when you accept that the cluster stops accepting changes until the node is back.
+
+The spec takes two more options. `stage: true` writes the upgrade to the node and applies it at the next reboot instead of rebooting at once, and `rebootMode` is `default` or `powercycle`, as for `talosctl upgrade --reboot-mode`.
+
 ## Give access with Kubernetes RBAC
 
-The control plane registers three cluster roles: `node.heimdallos.dev:reader` reads every resource of the group and service logs, `node.heimdallos.dev:operator` can also reboot nodes, and `node.heimdallos.dev:admin` can also reset them. Bind them like any other cluster role. In the test, a service account got the reader role:
+The control plane registers three cluster roles: `node.heimdallos.dev:reader` reads every resource of the group and service logs, `node.heimdallos.dev:operator` can also reboot nodes, and `node.heimdallos.dev:admin` can also reset and upgrade them. Bind them like any other cluster role. In the test, a service account got the reader role:
 
 ```console
 $ kubectl create serviceaccount -n default node-reader
@@ -241,11 +334,11 @@ $ talosctl read /var/log/audit/kube/kube-apiserver.log | grep resets | tail -1
 
 ## Limits of v1alpha1
 
-The first version serves `get`, `list` and `create` and has two limits. It does not support `watch`, so `kubectl get -w` and controllers that watch these resources are refused. Reboots and resets are not stored after the node accepts them: `kubectl create` returns the object with its status, and `kubectl get reboots` and `kubectl get resets` are refused, because there is nothing to read. To follow an action, watch the node with `kubectl get nodeinfo` or `kubectl get node`.
+The first version serves `get`, `list` and `create` and has two limits. It does not support `watch`, so `kubectl get -w` and controllers that watch these resources are refused. Reboots, resets and upgrades are not stored after the node accepts them: `kubectl create` returns the object with its status, and `kubectl get reboots`, `kubectl get resets` and `kubectl get upgrades` are refused, because there is nothing to read. To follow an action, watch the node with `kubectl get nodeinfo` or `kubectl get node`.
 
 ## Undo
 
-A reboot or a reset cannot be undone through the API. To take access away, delete the binding, and the service account if you created one for the purpose:
+A reboot or a reset cannot be undone through the API. An upgrade can be undone on the node with `talosctl rollback`, described in [Roll back a node](/docs/how-to/upgrade-heimdallos/#roll-back-a-node); the API has no rollback yet. To take access away, delete the binding, and the service account if you created one for the purpose:
 
 ```bash
 kubectl delete clusterrolebinding e2e-node-reader
@@ -258,11 +351,11 @@ If `kubectl` does not know a resource type of the group, check that the API grou
 
 If a list shows some nodes and not others, the control plane could not reach the missing nodes on port 50003 at the internal IP address of their Kubernetes `Node` object. Check that the address is right and that a firewall between the nodes lets the port through.
 
-If a reset is refused with a message about `confirmNodeName` or `allowQuorumLoss`, the node applied a safety rule, and the message says which value it expects. A refusal that says `is forbidden` comes from Kubernetes RBAC: bind a role that allows the action.
+If a reset or an upgrade is refused with a message about `confirmNodeName` or `allowQuorumLoss`, the node applied a safety rule, and the message says which value it expects. A refusal that says `is forbidden` comes from Kubernetes RBAC: bind a role that allows the action.
 
 ## Frequently asked questions
 
-**Do I still need talosctl?** Not to read node state and service logs, or to reboot and reset nodes. `talosctl` and the gRPC node API keep working unchanged, so tools built on them, such as the Terraform provider and Cluster API providers, are not affected. Other tasks, such as changing the machine configuration and upgrading, are planned for later versions of the API.
+**Do I still need talosctl?** Not to read node state and service logs, or to reboot, reset and upgrade nodes. `talosctl` and the gRPC node API keep working unchanged, so tools built on them, such as the Terraform provider and Cluster API providers, are not affected. Other tasks, such as changing the machine configuration and rolling back an upgrade, are planned for later versions of the API.
 
 **Who can reset a node?** Only users whom Kubernetes RBAC allows to create `resets.node.heimdallos.dev`, for example through the `node.heimdallos.dev:admin` cluster role, and only with the node's hostname as confirmation.
 
