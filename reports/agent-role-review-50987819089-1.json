@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "agent-role-review-50987819089-1",
+  "title": "main at 81ec8eb",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "81ec8ebd04dcfb0c46c44c46d41c324d0b855edb",
+  "date": "2026-12-22T09:30:02Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/50987819089"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. This is advisory workflow evidence. A green job may have skipped the agent; read its PR comment for the review outcome.",
+  "suites": [
+    {
+      "name": "agent-role-review / review",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50987819089/job/157410919262",
+      "commit": "81ec8ebd04dcfb0c46c44c46d41c324d0b855edb",
+      "ref": "test/announce-ipv6-fixed-mac",
+      "date": "2026-12-22T06:11:33Z",
+      "notes": ""
+    },
+    {
+      "name": "agent-role-review / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50987819089/job/157410919910",
+      "commit": "81ec8ebd04dcfb0c46c44c46d41c324d0b855edb",
+      "ref": "test/announce-ipv6-fixed-mac",
+      "date": "2026-12-22T06:11:30Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
