@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-50899294026-1",
+  "title": "main at 77d3d4a",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "77d3d4a05310f0fa5543d31e358bce360739c5c9",
+  "date": "2026-12-22T01:51:01Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/50899294026"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50899294026/job/157115314424",
+      "commit": "77d3d4a05310f0fa5543d31e358bce360739c5c9",
+      "ref": "feat/w3-nodeapi-upgrade",
+      "date": "2026-12-21T21:07:52Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50899294026/job/157115317060",
+      "commit": "77d3d4a05310f0fa5543d31e358bce360739c5c9",
+      "ref": "feat/w3-nodeapi-upgrade",
+      "date": "2026-12-21T21:07:24Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50899294026/job/157115317160",
+      "commit": "77d3d4a05310f0fa5543d31e358bce360739c5c9",
+      "ref": "feat/w3-nodeapi-upgrade",
+      "date": "2026-12-21T21:07:24Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50899294026/job/157115318297",
+      "commit": "77d3d4a05310f0fa5543d31e358bce360739c5c9",
+      "ref": "feat/w3-nodeapi-upgrade",
+      "date": "2026-12-21T21:07:24Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

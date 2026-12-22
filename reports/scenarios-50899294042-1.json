@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-50899294042-1",
+  "title": "main at 77d3d4a",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "77d3d4a05310f0fa5543d31e358bce360739c5c9",
+  "date": "2026-12-22T01:50:04Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/50899294042"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50899294042/job/157115470722",
+      "commit": "77d3d4a05310f0fa5543d31e358bce360739c5c9",
+      "ref": "feat/w3-nodeapi-upgrade",
+      "date": "2026-12-21T21:07:49Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50899294042/job/157115586215",
+      "commit": "77d3d4a05310f0fa5543d31e358bce360739c5c9",
+      "ref": "feat/w3-nodeapi-upgrade",
+      "date": "2026-12-21T21:43:10Z",
+      "notes": "Skipped packages have no test files."
+    },
+    {
+      "name": "scenarios / lifecycle.reboot-under-load",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50899294042/job/157138721802",
+      "commit": "77d3d4a05310f0fa5543d31e358bce360739c5c9",
+      "ref": "feat/w3-nodeapi-upgrade",
+      "date": "2026-12-21T21:43:43Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / report",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50899294042/job/157139091148",
+      "commit": "77d3d4a05310f0fa5543d31e358bce360739c5c9",
+      "ref": "feat/w3-nodeapi-upgrade",
+      "date": "2026-12-21T21:43:59Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
