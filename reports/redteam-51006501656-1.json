@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "id": "redteam-51006501656-1",
+  "title": "main at 051418e",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "051418e4488b40cf3f671e1f3fe408b35ec87d5a",
+  "date": "2026-12-22T09:29:52Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/51006501656"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

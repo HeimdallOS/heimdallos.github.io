@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "scenarios-50987819067-1",
+  "title": "v1.15.0-heimdall.1 at 81ec8eb",
+  "version": "v1.15.0-heimdall.1",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "81ec8ebd04dcfb0c46c44c46d41c324d0b855edb",
+  "date": "2026-12-22T09:29:46Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/50987819067"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50987819067/job/157410919289",
+      "commit": "81ec8ebd04dcfb0c46c44c46d41c324d0b855edb",
+      "ref": "test/announce-ipv6-fixed-mac",
+      "date": "2026-12-22T06:11:31Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50987819067/job/157411033699",
+      "commit": "81ec8ebd04dcfb0c46c44c46d41c324d0b855edb",
+      "ref": "test/announce-ipv6-fixed-mac",
+      "date": "2026-12-22T06:19:58Z",
+      "notes": "Skipped packages have no test files."
+    },
+    {
+      "name": "scenarios / lifecycle.reboot-under-load",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50987819067/job/157415447992",
+      "commit": "81ec8ebd04dcfb0c46c44c46d41c324d0b855edb",
+      "ref": "test/announce-ipv6-fixed-mac",
+      "date": "2026-12-22T06:33:15Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / report",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50987819067/job/157422396854",
+      "commit": "81ec8ebd04dcfb0c46c44c46d41c324d0b855edb",
+      "ref": "test/announce-ipv6-fixed-mac",
+      "date": "2026-12-22T06:33:34Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [
+    {
+      "name": "lifecycle.reboot-under-load: Reboot every node in turn while the workloads run",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-50987819067-artifact-17517953103.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50987819067",
+      "notes": "Cluster: QEMU, ha-3cp-3w, 172.20.20.0/24. HeimdallOS v1.15.0-heimdall.1. Took 12m0s."
+    },
+    {
+      "name": "config.bad-patch-rollback",
+      "verdict": "not-run",
+      "recording": null,
+      "link": "https://github.com/HeimdallOS/heimdall/issues/121",
+      "notes": "Quarantined pending the linked issue; this is not a pass."
+    }
+  ],
+  "coverage": {
+    "percent": 0.19,
+    "link": null,
+    "verified_live": {
+      "percent": 0.19,
+      "covered": 6,
+      "total": 3098,
+      "notes": "inventory elements named in covers: of scenarios that passed on a live cluster"
+    }
+  }
+}

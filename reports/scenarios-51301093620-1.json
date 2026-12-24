@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-51301093620-1",
+  "title": "main at d652fdf",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "d652fdf0a2a6ea237aa8d40d1cdacd67992fd1c0",
+  "date": "2026-12-23T10:48:38Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/51301093620"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/51301093620/job/158476078250",
+      "commit": "d652fdf0a2a6ea237aa8d40d1cdacd67992fd1c0",
+      "ref": "fix/ci-chown-before-checkout",
+      "date": "2026-12-23T09:44:47Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/51301093620/job/158476284687",
+      "commit": "d652fdf0a2a6ea237aa8d40d1cdacd67992fd1c0",
+      "ref": "fix/ci-chown-before-checkout",
+      "date": "2026-12-23T09:44:47Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / matrix.id",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/51301093620/job/158476286728",
+      "commit": "d652fdf0a2a6ea237aa8d40d1cdacd67992fd1c0",
+      "ref": "fix/ci-chown-before-checkout",
+      "date": "2026-12-23T09:44:47Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/51301093620/job/158476286738",
+      "commit": "d652fdf0a2a6ea237aa8d40d1cdacd67992fd1c0",
+      "ref": "fix/ci-chown-before-checkout",
+      "date": "2026-12-23T09:44:47Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

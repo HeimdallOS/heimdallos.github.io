@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-51297688434-2",
+  "title": "main at 1cc546d",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "1cc546d2c63c8d8655b44965ddf17c7426aeb167",
+  "date": "2026-12-23T10:48:52Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/51297688434"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/51297688434/job/158465034697",
+      "commit": "1cc546d2c63c8d8655b44965ddf17c7426aeb167",
+      "ref": "fix/talos-bundle-heimdall",
+      "date": "2026-12-23T09:27:35Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/51297688434/job/158465037642",
+      "commit": "1cc546d2c63c8d8655b44965ddf17c7426aeb167",
+      "ref": "fix/talos-bundle-heimdall",
+      "date": "2026-12-23T09:27:22Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/51297688434/job/158465039331",
+      "commit": "1cc546d2c63c8d8655b44965ddf17c7426aeb167",
+      "ref": "fix/talos-bundle-heimdall",
+      "date": "2026-12-23T09:27:23Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/51297688434/job/158465039900",
+      "commit": "1cc546d2c63c8d8655b44965ddf17c7426aeb167",
+      "ref": "fix/talos-bundle-heimdall",
+      "date": "2026-12-23T09:27:23Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

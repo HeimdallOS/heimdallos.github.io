@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-50887578277-1",
+  "title": "main at aac881f",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "aac881f56ea98d6637ab7528b0dcd289361f6e37",
+  "date": "2026-12-22T01:51:13Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/50887578277"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50887578277/job/157075123282",
+      "commit": "aac881f56ea98d6637ab7528b0dcd289361f6e37",
+      "ref": "ci/w3-compat-corpus",
+      "date": "2026-12-21T20:05:39Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50887578277/job/157075126179",
+      "commit": "aac881f56ea98d6637ab7528b0dcd289361f6e37",
+      "ref": "ci/w3-compat-corpus",
+      "date": "2026-12-21T20:05:26Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50887578277/job/157075126414",
+      "commit": "aac881f56ea98d6637ab7528b0dcd289361f6e37",
+      "ref": "ci/w3-compat-corpus",
+      "date": "2026-12-21T20:05:26Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50887578277/job/157075127191",
+      "commit": "aac881f56ea98d6637ab7528b0dcd289361f6e37",
+      "ref": "ci/w3-compat-corpus",
+      "date": "2026-12-21T20:05:26Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

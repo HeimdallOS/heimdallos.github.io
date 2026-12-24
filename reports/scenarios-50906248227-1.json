@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-50906248227-1",
+  "title": "main at d6bc747",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "d6bc747609259035aa1962d933e53933495f9e2d",
+  "date": "2026-12-22T01:50:00Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/50906248227"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50906248227/job/157139265947",
+      "commit": "d6bc747609259035aa1962d933e53933495f9e2d",
+      "ref": "feat/w3-nodeapi-upgrade",
+      "date": "2026-12-21T21:44:11Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50906248227/job/157139394183",
+      "commit": "d6bc747609259035aa1962d933e53933495f9e2d",
+      "ref": "feat/w3-nodeapi-upgrade",
+      "date": "2026-12-21T21:45:00Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / report",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50906248227/job/157139916398",
+      "commit": "d6bc747609259035aa1962d933e53933495f9e2d",
+      "ref": "feat/w3-nodeapi-upgrade",
+      "date": "2026-12-21T21:45:13Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / matrix.id",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50906248227/job/157139918505",
+      "commit": "d6bc747609259035aa1962d933e53933495f9e2d",
+      "ref": "feat/w3-nodeapi-upgrade",
+      "date": "2026-12-21T21:45:00Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
