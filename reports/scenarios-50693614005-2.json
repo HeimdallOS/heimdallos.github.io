@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-50693614005-2",
+  "title": "main at ee83e3c",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "ee83e3c9e95d32e85b462e8e0df4b2619c8edb9b",
+  "date": "2026-12-21T02:35:24Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/50693614005"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / build",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50693614005/job/156427163079",
+      "commit": "ee83e3c9e95d32e85b462e8e0df4b2619c8edb9b",
+      "ref": "fix/nodeapi-out-of-pid1",
+      "date": "2026-12-20T23:19:52Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50693614005/job/156427164596",
+      "commit": "ee83e3c9e95d32e85b462e8e0df4b2619c8edb9b",
+      "ref": "fix/nodeapi-out-of-pid1",
+      "date": "2026-12-20T23:17:10Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / report",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50693614005/job/156427274784",
+      "commit": "ee83e3c9e95d32e85b462e8e0df4b2619c8edb9b",
+      "ref": "fix/nodeapi-out-of-pid1",
+      "date": "2026-12-20T23:20:07Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / matrix.id",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50693614005/job/156427275788",
+      "commit": "ee83e3c9e95d32e85b462e8e0df4b2619c8edb9b",
+      "ref": "fix/nodeapi-out-of-pid1",
+      "date": "2026-12-20T23:19:52Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

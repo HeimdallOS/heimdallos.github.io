@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-49086532152-1",
+  "title": "main at a519109",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "a5191096db123014b1aa195c57b86a5524ad6022",
+  "date": "2026-12-14T08:15:15Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49086532152"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49086532152/job/150993126076",
+      "commit": "a5191096db123014b1aa195c57b86a5524ad6022",
+      "ref": "docs/w3-dualmode",
+      "date": "2026-12-13T08:20:44Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49086532152/job/150993127139",
+      "commit": "a5191096db123014b1aa195c57b86a5524ad6022",
+      "ref": "docs/w3-dualmode",
+      "date": "2026-12-13T08:20:37Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49086532152/job/150993127193",
+      "commit": "a5191096db123014b1aa195c57b86a5524ad6022",
+      "ref": "docs/w3-dualmode",
+      "date": "2026-12-13T08:20:37Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49086532152/job/150993127676",
+      "commit": "a5191096db123014b1aa195c57b86a5524ad6022",
+      "ref": "docs/w3-dualmode",
+      "date": "2026-12-13T08:20:37Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

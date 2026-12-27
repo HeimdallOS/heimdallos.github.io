@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "scenarios-49923499891-1",
+  "title": "v1.15.0-heimdall.1 at 45bdf29",
+  "version": "v1.15.0-heimdall.1",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "45bdf29a6745bffbeba9cac22c3635d0d9f52705",
+  "date": "2026-12-17T02:45:26Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49923499891"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49923499891/job/153868517579",
+      "commit": "45bdf29a6745bffbeba9cac22c3635d0d9f52705",
+      "ref": "fix/cni-bundle-url",
+      "date": "2026-12-16T22:42:31Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49923499891/job/153868617675",
+      "commit": "45bdf29a6745bffbeba9cac22c3635d0d9f52705",
+      "ref": "fix/cni-bundle-url",
+      "date": "2026-12-16T22:58:32Z",
+      "notes": "Skipped packages have no test files."
+    },
+    {
+      "name": "scenarios / lifecycle.reboot-under-load",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49923499891/job/153878679369",
+      "commit": "45bdf29a6745bffbeba9cac22c3635d0d9f52705",
+      "ref": "fix/cni-bundle-url",
+      "date": "2026-12-16T23:18:52Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / report",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49923499891/job/153891355092",
+      "commit": "45bdf29a6745bffbeba9cac22c3635d0d9f52705",
+      "ref": "fix/cni-bundle-url",
+      "date": "2026-12-16T23:19:23Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [
+    {
+      "name": "lifecycle.reboot-under-load: Reboot every node in turn while the workloads run",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-49923499891-artifact-17059412920.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49923499891",
+      "notes": "Cluster: QEMU, ha-3cp-3w, 172.20.20.0/24. HeimdallOS v1.15.0-heimdall.1. Took 12m0s."
+    },
+    {
+      "name": "config.bad-patch-rollback",
+      "verdict": "not-run",
+      "recording": null,
+      "link": "https://github.com/HeimdallOS/heimdall/issues/121",
+      "notes": "Quarantined pending the linked issue; this is not a pass."
+    }
+  ],
+  "coverage": {
+    "percent": 0.19,
+    "link": null,
+    "verified_live": {
+      "percent": 0.19,
+      "covered": 6,
+      "total": 3092,
+      "notes": "inventory elements named in covers: of scenarios that passed on a live cluster"
+    }
+  }
+}

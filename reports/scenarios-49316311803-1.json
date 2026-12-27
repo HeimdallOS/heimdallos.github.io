@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-49316311803-1",
+  "title": "main at 40013d6",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "40013d6449e9a9169d27be3e244a2eedb506664e",
+  "date": "2026-12-15T05:37:18Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49316311803"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49316311803/job/151747162895",
+      "commit": "40013d6449e9a9169d27be3e244a2eedb506664e",
+      "ref": "ci/build-without-registry-logins",
+      "date": "2026-12-14T15:02:06Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49316311803/job/151747290263",
+      "commit": "40013d6449e9a9169d27be3e244a2eedb506664e",
+      "ref": "ci/build-without-registry-logins",
+      "date": "2026-12-14T15:02:07Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / matrix.id",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49316311803/job/151747290636",
+      "commit": "40013d6449e9a9169d27be3e244a2eedb506664e",
+      "ref": "ci/build-without-registry-logins",
+      "date": "2026-12-14T15:02:07Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49316311803/job/151747291770",
+      "commit": "40013d6449e9a9169d27be3e244a2eedb506664e",
+      "ref": "ci/build-without-registry-logins",
+      "date": "2026-12-14T15:02:07Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-50946520070-1",
+  "title": "main at 46e65e8",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "46e65e84bb3b4f0704dbcb19925045c0f78fe590",
+  "date": "2026-12-22T01:49:27Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/50946520070"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50946520070/job/157275223796",
+      "commit": "46e65e84bb3b4f0704dbcb19925045c0f78fe590",
+      "ref": "deps/discovery-service-memory-budget",
+      "date": "2026-12-22T01:38:56Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50946520070/job/157275353268",
+      "commit": "46e65e84bb3b4f0704dbcb19925045c0f78fe590",
+      "ref": "deps/discovery-service-memory-budget",
+      "date": "2026-12-22T01:38:56Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / matrix.id",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50946520070/job/157275354749",
+      "commit": "46e65e84bb3b4f0704dbcb19925045c0f78fe590",
+      "ref": "deps/discovery-service-memory-budget",
+      "date": "2026-12-22T01:38:56Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50946520070/job/157275355903",
+      "commit": "46e65e84bb3b4f0704dbcb19925045c0f78fe590",
+      "ref": "deps/discovery-service-memory-budget",
+      "date": "2026-12-22T01:38:56Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

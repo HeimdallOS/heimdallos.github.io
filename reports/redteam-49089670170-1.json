@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-49089670170-1",
+  "title": "main at fb96f31",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "fb96f31d6a9afe4cda887555b3dc74126f7164a5",
+  "date": "2026-12-14T08:14:45Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49089670170"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49089670170/job/151003092898",
+      "commit": "fb96f31d6a9afe4cda887555b3dc74126f7164a5",
+      "ref": "ci/w3-cve-gate",
+      "date": "2026-12-13T08:55:08Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49089670170/job/151003094037",
+      "commit": "fb96f31d6a9afe4cda887555b3dc74126f7164a5",
+      "ref": "ci/w3-cve-gate",
+      "date": "2026-12-13T08:54:54Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49089670170/job/151003094129",
+      "commit": "fb96f31d6a9afe4cda887555b3dc74126f7164a5",
+      "ref": "ci/w3-cve-gate",
+      "date": "2026-12-13T08:54:54Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49089670170/job/151003094673",
+      "commit": "fb96f31d6a9afe4cda887555b3dc74126f7164a5",
+      "ref": "ci/w3-cve-gate",
+      "date": "2026-12-13T08:54:54Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-49087318576-1",
+  "title": "main at b2dfc2a",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "b2dfc2a2b65d5f7a9f1e90aa344a4deaa33b5991",
+  "date": "2026-12-14T08:15:04Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49087318576"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49087318576/job/150995737285",
+      "commit": "b2dfc2a2b65d5f7a9f1e90aa344a4deaa33b5991",
+      "ref": "fix/w3-slim-upstream-licenses",
+      "date": "2026-12-13T08:29:35Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49087318576/job/150995738400",
+      "commit": "b2dfc2a2b65d5f7a9f1e90aa344a4deaa33b5991",
+      "ref": "fix/w3-slim-upstream-licenses",
+      "date": "2026-12-13T08:29:27Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49087318576/job/150995738612",
+      "commit": "b2dfc2a2b65d5f7a9f1e90aa344a4deaa33b5991",
+      "ref": "fix/w3-slim-upstream-licenses",
+      "date": "2026-12-13T08:29:27Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49087318576/job/150995738724",
+      "commit": "b2dfc2a2b65d5f7a9f1e90aa344a4deaa33b5991",
+      "ref": "fix/w3-slim-upstream-licenses",
+      "date": "2026-12-13T08:29:27Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

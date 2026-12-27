@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-51273512194-1",
+  "title": "main at 45101ed",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "45101ed4f4c412e9f8cbb6a066ebfa4a20282386",
+  "date": "2026-12-23T10:48:42Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/51273512194"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/51273512194/job/158383751143",
+      "commit": "45101ed4f4c412e9f8cbb6a066ebfa4a20282386",
+      "ref": "main",
+      "date": "2026-12-23T07:12:42Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/51273512194/job/158383858386",
+      "commit": "45101ed4f4c412e9f8cbb6a066ebfa4a20282386",
+      "ref": "main",
+      "date": "2026-12-23T07:13:04Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / report",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/51273512194/job/158384058609",
+      "commit": "45101ed4f4c412e9f8cbb6a066ebfa4a20282386",
+      "ref": "main",
+      "date": "2026-12-23T07:13:18Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / matrix.id",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/51273512194/job/158384060543",
+      "commit": "45101ed4f4c412e9f8cbb6a066ebfa4a20282386",
+      "ref": "main",
+      "date": "2026-12-23T07:13:04Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

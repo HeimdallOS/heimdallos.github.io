@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-49923499739-1",
+  "title": "main at 45bdf29",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "45bdf29a6745bffbeba9cac22c3635d0d9f52705",
+  "date": "2026-12-17T02:45:45Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49923499739"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49923499739/job/153868093298",
+      "commit": "45bdf29a6745bffbeba9cac22c3635d0d9f52705",
+      "ref": "fix/cni-bundle-url",
+      "date": "2026-12-16T22:41:49Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49923499739/job/153868095696",
+      "commit": "45bdf29a6745bffbeba9cac22c3635d0d9f52705",
+      "ref": "fix/cni-bundle-url",
+      "date": "2026-12-16T22:41:42Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49923499739/job/153868096531",
+      "commit": "45bdf29a6745bffbeba9cac22c3635d0d9f52705",
+      "ref": "fix/cni-bundle-url",
+      "date": "2026-12-16T22:41:42Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49923499739/job/153868097389",
+      "commit": "45bdf29a6745bffbeba9cac22c3635d0d9f52705",
+      "ref": "fix/cni-bundle-url",
+      "date": "2026-12-16T22:41:42Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

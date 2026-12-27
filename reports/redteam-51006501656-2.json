@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-51006501656-2",
+  "title": "main at 051418e",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "051418e4488b40cf3f671e1f3fe408b35ec87d5a",
+  "date": "2026-12-22T22:24:34Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/51006501656"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/51006501656/job/158041184310",
+      "commit": "051418e4488b40cf3f671e1f3fe408b35ec87d5a",
+      "ref": "test/dns-silent-upstream",
+      "date": "2026-12-22T21:12:49Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/51006501656/job/158041186837",
+      "commit": "051418e4488b40cf3f671e1f3fe408b35ec87d5a",
+      "ref": "test/dns-silent-upstream",
+      "date": "2026-12-22T21:12:34Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/51006501656/job/158041186982",
+      "commit": "051418e4488b40cf3f671e1f3fe408b35ec87d5a",
+      "ref": "test/dns-silent-upstream",
+      "date": "2026-12-22T21:12:34Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/51006501656/job/158041188250",
+      "commit": "051418e4488b40cf3f671e1f3fe408b35ec87d5a",
+      "ref": "test/dns-silent-upstream",
+      "date": "2026-12-22T21:12:35Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

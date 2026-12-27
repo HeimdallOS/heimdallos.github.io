@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "id": "agent-role-review-51066722704-2",
+  "title": "main at 1b02185",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "1b02185edec26e9dd8bbd1d0516942d4c860784c",
+  "date": "2026-12-23T10:49:10Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/51066722704"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. This is advisory workflow evidence. A green job may have skipped the agent; read its PR comment for the review outcome.",
+  "suites": [
+    {
+      "name": "agent-role-review / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/51066722704/job/158455847431",
+      "commit": "1b02185edec26e9dd8bbd1d0516942d4c860784c",
+      "ref": "fix/talos-bundle-heimdall",
+      "date": "2026-12-23T09:13:47Z",
+      "notes": ""
+    },
+    {
+      "name": "agent-role-review / review",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/51066722704/job/158455850223",
+      "commit": "1b02185edec26e9dd8bbd1d0516942d4c860784c",
+      "ref": "fix/talos-bundle-heimdall",
+      "date": "2026-12-23T09:13:15Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "agent-role-review / QA verdicts",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/runs/158456192765",
+      "commit": "1b02185edec26e9dd8bbd1d0516942d4c860784c",
+      "ref": "fix/talos-bundle-heimdall",
+      "date": "2026-12-23T09:13:47Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

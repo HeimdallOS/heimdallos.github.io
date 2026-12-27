@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "id": "2026-12-13-release-signatures",
+  "title": "Release signature verification",
+  "version": "v1.15.0-heimdall.1",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "e8bb4e4e47b3fde1b6d61b786f093d90bdc33d75",
+  "date": "2026-12-13T02:49:58Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/48784642096"
+  ],
+  "notes": "The release workflow completed on 11 December. Signature verification was run separately in the Rivendell dev pod on 13 December; the recording is linked below. This report does not establish SLSA Level 3 or CVE gate coverage.",
+  "suites": [
+    {
+      "name": "release / build-test-publish",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/48784642096/job/150040337055",
+      "commit": "e8bb4e4e47b3fde1b6d61b786f093d90bdc33d75",
+      "ref": "v1.15.0-heimdall.1",
+      "date": "2026-12-11T15:04:28Z",
+      "notes": ""
+    },
+    {
+      "name": "release / release",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/48784642096/job/150068242284",
+      "commit": "e8bb4e4e47b3fde1b6d61b786f093d90bdc33d75",
+      "ref": "v1.15.0-heimdall.1",
+      "date": "2026-12-11T15:05:22Z",
+      "notes": ""
+    },
+    {
+      "name": "unit tests",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "QEMU cluster tests",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "Kubernetes conformance",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "upgrade and rollback",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "govulncheck",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "osv-scanner",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    },
+    {
+      "name": "CodeQL",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": null,
+      "notes": "No job in this report ran this suite."
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "Release signatures and installer SPDX attestation",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/how-to/verify-release-artifacts/verify.cast",
+      "link": "https://heimdallos.github.io/docs/how-to/verify-release-artifacts/",
+      "notes": "Verified all release file bundles and three image signatures; wrong identity and modified images.txt rejected."
+    }
+  ],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

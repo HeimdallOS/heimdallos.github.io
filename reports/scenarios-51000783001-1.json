@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "id": "scenarios-51000783001-1",
+  "title": "v1.15.0-heimdall.1 at e8ba128",
+  "version": "v1.15.0-heimdall.1",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "e8ba128e3badeb2a979547835ebda24fadc744f6",
+  "date": "2026-12-22T09:29:43Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/51000783001"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/51000783001/job/157453146143",
+      "commit": "e8ba128e3badeb2a979547835ebda24fadc744f6",
+      "ref": "main",
+      "date": "2026-12-22T07:30:34Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/51000783001/job/157453257292",
+      "commit": "e8ba128e3badeb2a979547835ebda24fadc744f6",
+      "ref": "main",
+      "date": "2026-12-22T07:33:51Z",
+      "notes": "Skipped packages have no test files."
+    },
+    {
+      "name": "scenarios / etcd.member-loss",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/51000783001/job/157455081322",
+      "commit": "e8ba128e3badeb2a979547835ebda24fadc744f6",
+      "ref": "main",
+      "date": "2026-12-22T07:48:03Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / lifecycle.reboot-under-load",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/51000783001/job/157455081354",
+      "commit": "e8ba128e3badeb2a979547835ebda24fadc744f6",
+      "ref": "main",
+      "date": "2026-12-22T07:49:09Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / network.kubespan-nat",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/51000783001/job/157455081395",
+      "commit": "e8ba128e3badeb2a979547835ebda24fadc744f6",
+      "ref": "main",
+      "date": "2026-12-22T07:49:31Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / storage.ephemeral-full",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/51000783001/job/157455081403",
+      "commit": "e8ba128e3badeb2a979547835ebda24fadc744f6",
+      "ref": "main",
+      "date": "2026-12-22T07:49:53Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / etcd.quorum-loss",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/51000783001/job/157455081414",
+      "commit": "e8ba128e3badeb2a979547835ebda24fadc744f6",
+      "ref": "main",
+      "date": "2026-12-22T07:48:47Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / upgrade.rollback",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/51000783001/job/157455081432",
+      "commit": "e8ba128e3badeb2a979547835ebda24fadc744f6",
+      "ref": "main",
+      "date": "2026-12-22T08:04:33Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / etcd.partition",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/51000783001/job/157455081477",
+      "commit": "e8ba128e3badeb2a979547835ebda24fadc744f6",
+      "ref": "main",
+      "date": "2026-12-22T07:48:25Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / report",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/51000783001/job/157472106112",
+      "commit": "e8ba128e3badeb2a979547835ebda24fadc744f6",
+      "ref": "main",
+      "date": "2026-12-22T08:05:20Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [
+    {
+      "name": "etcd.member-loss: Lose the control plane node that leads etcd and bring it back",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-51000783001-artifact-17524280149.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/51000783001",
+      "notes": "Cluster: QEMU, ha-3cp-3w, 172.20.20.0/24. HeimdallOS v1.15.0-heimdall.1. Took 13m0s."
+    },
+    {
+      "name": "upgrade.rollback: Upgrade every node under load, then roll a control plane node and a worker back",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-51000783001-artifact-17525390295.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/51000783001",
+      "notes": "Cluster: QEMU, ha-3cp-3w, 172.20.26.0/24. HeimdallOS v1.15.0-dev.8. Took 13m0s."
+    },
+    {
+      "name": "config.bad-patch-rollback",
+      "verdict": "not-run",
+      "recording": null,
+      "link": "https://github.com/HeimdallOS/heimdall/issues/121",
+      "notes": "Quarantined pending the linked issue; this is not a pass."
+    }
+  ],
+  "coverage": {
+    "percent": 0.8,
+    "link": null,
+    "verified_live": {
+      "percent": 0.8,
+      "covered": 25,
+      "total": 3098,
+      "notes": "inventory elements named in covers: of scenarios that passed on a live cluster"
+    }
+  }
+}

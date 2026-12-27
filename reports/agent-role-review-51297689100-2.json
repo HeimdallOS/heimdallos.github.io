@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "agent-role-review-51297689100-2",
+  "title": "main at 1cc546d",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "1cc546d2c63c8d8655b44965ddf17c7426aeb167",
+  "date": "2026-12-23T10:49:07Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/51297689100"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. This is advisory workflow evidence. A green job may have skipped the agent; read its PR comment for the review outcome.",
+  "suites": [
+    {
+      "name": "agent-role-review / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/51297689100/job/158465007389",
+      "commit": "1cc546d2c63c8d8655b44965ddf17c7426aeb167",
+      "ref": "fix/talos-bundle-heimdall",
+      "date": "2026-12-23T09:27:36Z",
+      "notes": ""
+    },
+    {
+      "name": "agent-role-review / review",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/51297689100/job/158465010846",
+      "commit": "1cc546d2c63c8d8655b44965ddf17c7426aeb167",
+      "ref": "fix/talos-bundle-heimdall",
+      "date": "2026-12-23T09:27:20Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

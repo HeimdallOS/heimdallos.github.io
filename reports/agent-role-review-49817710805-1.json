@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "agent-role-review-49817710805-1",
+  "title": "main at a804fbb",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "a804fbb2770f305f9eb2938cf0e3465439cab74b",
+  "date": "2026-12-16T21:57:58Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49817710805"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. This is advisory workflow evidence. A green job may have skipped the agent; read its PR comment for the review outcome.",
+  "suites": [
+    {
+      "name": "agent-role-review / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49817710805/job/153491358921",
+      "commit": "a804fbb2770f305f9eb2938cf0e3465439cab74b",
+      "ref": "ci/w3-cve-gate",
+      "date": "2026-12-16T14:18:17Z",
+      "notes": ""
+    },
+    {
+      "name": "agent-role-review / review",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49817710805/job/153491362011",
+      "commit": "a804fbb2770f305f9eb2938cf0e3465439cab74b",
+      "ref": "ci/w3-cve-gate",
+      "date": "2026-12-16T14:17:47Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "agent-role-review-50914274158-1",
+  "title": "main at e945277",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "e94527766d8334fd0883960179fd84e28839a986",
+  "date": "2026-12-22T01:51:30Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/50914274158"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. This is advisory workflow evidence. A green job may have skipped the agent; read its PR comment for the review outcome.",
+  "suites": [
+    {
+      "name": "agent-role-review / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50914274158/job/157166569042",
+      "commit": "e94527766d8334fd0883960179fd84e28839a986",
+      "ref": "feat/w3-nodeapi-upgrade",
+      "date": "2026-12-21T22:26:42Z",
+      "notes": ""
+    },
+    {
+      "name": "agent-role-review / review",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50914274158/job/157166569490",
+      "commit": "e94527766d8334fd0883960179fd84e28839a986",
+      "ref": "feat/w3-nodeapi-upgrade",
+      "date": "2026-12-21T22:26:46Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

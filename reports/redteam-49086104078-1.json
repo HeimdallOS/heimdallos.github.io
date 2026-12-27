@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-49086104078-1",
+  "title": "main at 2215376",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "2215376e57184c392f9e72dcb4f037df3c6945f3",
+  "date": "2026-12-14T08:15:31Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49086104078"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49086104078/job/150991782599",
+      "commit": "2215376e57184c392f9e72dcb4f037df3c6945f3",
+      "ref": "fix/w3-link-down",
+      "date": "2026-12-13T08:15:59Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49086104078/job/150991784227",
+      "commit": "2215376e57184c392f9e72dcb4f037df3c6945f3",
+      "ref": "fix/w3-link-down",
+      "date": "2026-12-13T08:15:50Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49086104078/job/150991784330",
+      "commit": "2215376e57184c392f9e72dcb4f037df3c6945f3",
+      "ref": "fix/w3-link-down",
+      "date": "2026-12-13T08:15:50Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49086104078/job/150991784564",
+      "commit": "2215376e57184c392f9e72dcb4f037df3c6945f3",
+      "ref": "fix/w3-link-down",
+      "date": "2026-12-13T08:15:50Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

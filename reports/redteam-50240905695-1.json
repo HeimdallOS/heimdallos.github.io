@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "id": "redteam-50240905695-1",
+  "title": "main at 37d25a7",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "37d25a76cb35c6f5c542abb4741ed5e06f37f570",
+  "date": "2026-12-18T14:20:47Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/50240905695"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes.",
+  "suites": [
+    {
+      "name": "redteam nightly / lines",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50240905695/job/154952998864",
+      "commit": "37d25a76cb35c6f5c542abb4741ed5e06f37f570",
+      "ref": "main",
+      "date": "2026-12-18T06:33:40Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50240905695/job/154952999246",
+      "commit": "37d25a76cb35c6f5c542abb4741ed5e06f37f570",
+      "ref": "main",
+      "date": "2026-12-18T06:33:48Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / round (v1.14)",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50240905695/job/154953177380",
+      "commit": "37d25a76cb35c6f5c542abb4741ed5e06f37f570",
+      "ref": "main",
+      "date": "2026-12-18T07:14:31Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / round (v1.15)",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50240905695/job/154953177398",
+      "commit": "37d25a76cb35c6f5c542abb4741ed5e06f37f570",
+      "ref": "main",
+      "date": "2026-12-18T06:41:11Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50240905695/job/154971223246",
+      "commit": "37d25a76cb35c6f5c542abb4741ed5e06f37f570",
+      "ref": "main",
+      "date": "2026-12-18T07:14:41Z",
+      "notes": ""
+    },
+    {
+      "name": "security stand / v1.14 / deterministic attacks",
+      "status": "failed",
+      "passed": 77,
+      "failed": 1,
+      "skipped": 0,
+      "unit": "attack attempts",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50240905695",
+      "notes": "Images: imager=ghcr.io/siderolabs/imager:v1.14.8. 4 informational checks. 82 attempts with 9 ATT&CK techniques (T1046, T1078, T1190, T1528, T1552, T1552.004, T1610, T1611, T1613). Open findings by severity: 1 critical. Details of open findings are published with the release that fixes them."
+    },
+    {
+      "name": "security stand / v1.14 / attacker agent",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50240905695",
+      "notes": "The attacker agent did not run in this round."
+    },
+    {
+      "name": "security stand / v1.15 / deterministic attacks",
+      "status": "failed",
+      "passed": 76,
+      "failed": 3,
+      "skipped": 0,
+      "unit": "attack attempts",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50240905695",
+      "notes": "Images: imager=ghcr.io/heimdallos/imager:v1.15.0-heimdall.2, installer=ghcr.io/heimdallos/installer:v1.15.0-heimdall.2. 4 informational checks. 83 attempts with 9 ATT&CK techniques (T1046, T1078, T1190, T1528, T1552, T1552.004, T1610, T1611, T1613). Open findings by severity: 3 low. Details of open findings are published with the release that fixes them."
+    },
+    {
+      "name": "security stand / v1.15 / attacker agent",
+      "status": "not-run",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50240905695",
+      "notes": "The attacker agent did not run in this round."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

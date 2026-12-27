@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-49555580663-1",
+  "title": "main at 296de04",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "296de0473327a1e7878a4c7423c8a1167861e329",
+  "date": "2026-12-16T01:30:23Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/49555580663"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49555580663/job/152581110002",
+      "commit": "296de0473327a1e7878a4c7423c8a1167861e329",
+      "ref": "ci/release-clients-registry",
+      "date": "2026-12-15T13:51:16Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / matrix.id",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49555580663/job/152581298904",
+      "commit": "296de0473327a1e7878a4c7423c8a1167861e329",
+      "ref": "ci/release-clients-registry",
+      "date": "2026-12-15T13:51:16Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / build",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49555580663/job/152581299190",
+      "commit": "296de0473327a1e7878a4c7423c8a1167861e329",
+      "ref": "ci/release-clients-registry",
+      "date": "2026-12-15T13:51:16Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/49555580663/job/152581301390",
+      "commit": "296de0473327a1e7878a4c7423c8a1167861e329",
+      "ref": "ci/release-clients-registry",
+      "date": "2026-12-15T13:51:17Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

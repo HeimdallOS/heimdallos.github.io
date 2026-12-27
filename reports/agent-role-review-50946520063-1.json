@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "agent-role-review-50946520063-1",
+  "title": "main at 46e65e8",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "46e65e84bb3b4f0704dbcb19925045c0f78fe590",
+  "date": "2026-12-22T01:51:18Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/50946520063"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. This is advisory workflow evidence. A green job may have skipped the agent; read its PR comment for the review outcome.",
+  "suites": [
+    {
+      "name": "agent-role-review / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50946520063/job/157275223835",
+      "commit": "46e65e84bb3b4f0704dbcb19925045c0f78fe590",
+      "ref": "deps/discovery-service-memory-budget",
+      "date": "2026-12-22T01:38:56Z",
+      "notes": ""
+    },
+    {
+      "name": "agent-role-review / review",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/50946520063/job/157275224417",
+      "commit": "46e65e84bb3b4f0704dbcb19925045c0f78fe590",
+      "ref": "deps/discovery-service-memory-budget",
+      "date": "2026-12-22T01:38:59Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
