@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "id": "scenarios-52492404137-1",
+  "title": "main at c32fdcf",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "c32fdcfc2a8ad5509cdca0f78753e2038cb0867f",
+  "date": "2026-12-29T13:54:34Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52492404137"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52492404137/job/162393569003",
+      "commit": "c32fdcfc2a8ad5509cdca0f78753e2038cb0867f",
+      "ref": "chore/upstream-v1.15.0",
+      "date": "2026-12-29T09:35:29Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52492404137/job/162393717263",
+      "commit": "c32fdcfc2a8ad5509cdca0f78753e2038cb0867f",
+      "ref": "chore/upstream-v1.15.0",
+      "date": "2026-12-29T09:51:29Z",
+      "notes": "Skipped packages have no test files."
+    },
+    {
+      "name": "scenarios / lifecycle.reboot-under-load",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52492404137/job/162402486711",
+      "commit": "c32fdcfc2a8ad5509cdca0f78753e2038cb0867f",
+      "ref": "chore/upstream-v1.15.0",
+      "date": "2026-12-29T10:18:02Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / etcd.partition",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52492404137/job/162402486720",
+      "commit": "c32fdcfc2a8ad5509cdca0f78753e2038cb0867f",
+      "ref": "chore/upstream-v1.15.0",
+      "date": "2026-12-29T10:18:30Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / report",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52492404137/job/162417435868",
+      "commit": "c32fdcfc2a8ad5509cdca0f78753e2038cb0867f",
+      "ref": "chore/upstream-v1.15.0",
+      "date": "2026-12-29T10:18:55Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

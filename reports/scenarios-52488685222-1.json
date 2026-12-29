@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-52488685222-1",
+  "title": "main at 10a9c51",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "10a9c5170880d0716dd7ff52bfed11e1ea33ff83",
+  "date": "2026-12-29T13:54:39Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52488685222"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52488685222/job/162381051340",
+      "commit": "10a9c5170880d0716dd7ff52bfed11e1ea33ff83",
+      "ref": "deps/pkgs-v1.15.0-11",
+      "date": "2026-12-29T09:12:42Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52488685222/job/162381179868",
+      "commit": "10a9c5170880d0716dd7ff52bfed11e1ea33ff83",
+      "ref": "deps/pkgs-v1.15.0-11",
+      "date": "2026-12-29T09:12:42Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / matrix.id",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52488685222/job/162381180956",
+      "commit": "10a9c5170880d0716dd7ff52bfed11e1ea33ff83",
+      "ref": "deps/pkgs-v1.15.0-11",
+      "date": "2026-12-29T09:12:42Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52488685222/job/162381182424",
+      "commit": "10a9c5170880d0716dd7ff52bfed11e1ea33ff83",
+      "ref": "deps/pkgs-v1.15.0-11",
+      "date": "2026-12-29T09:12:42Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
