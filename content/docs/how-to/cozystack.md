@@ -12,15 +12,25 @@ The machines boot installation media made from the signed HeimdallOS release. A 
 
 Recording: [cluster.cast](cluster.cast).
 
-The output on this page comes from the end-to-end test of the catalog, [run 52804598327](https://github.com/HeimdallOS/heimdall/actions/runs/52804598327), which orders clusters in [kind](https://kind.sigs.k8s.io) v0.33.0 with KubeVirt v1.9.0. The test installs the chart from a registry on its own machine, `localhost:5000`; the commands below name the published one.
+The output on this page comes from the end-to-end test of the catalog, [run 52815968534](https://github.com/HeimdallOS/heimdall/actions/runs/52815968534), which orders clusters in [kind](https://kind.sigs.k8s.io) v0.33.0 with KubeVirt v1.9.0. The test installs the chart from a registry on its own machine, `localhost:5000`; the commands below name the published one.
 
 ## Before you start
 
-The hosts need x86-64 processors and `/dev/kvm`. Each virtual machine has 2 vCPUs, 4 GiB of memory, of which the host sets aside 2 GiB, and a disk that can grow to 20 GiB. The machines download their system from `ghcr.io` and Kubernetes from `registry.k8s.io`, so they need access to the internet.
+The hosts need x86-64 processors and `/dev/kvm`. Each virtual machine has 2 vCPUs, 4 GiB of memory, of which the host sets aside 2 GiB, and a disk of 20 GiB. The disk is a file on the host unless you choose a storage class, and the host sets aside 21 GiB for it. The machines download their system from `ghcr.io` and Kubernetes from `registry.k8s.io`, so they need access to the internet.
 
-The pods of the new cluster use the range `10.42.0.0/16` and its Services `10.43.0.0/16`. Neither may overlap with the ranges of the cluster around it. If they do, set `podSubnet` and `serviceSubnet` in the order.
+The pods of the new cluster use the range `10.42.0.0/16` and its Services `10.43.0.0/16`. Neither may overlap with the ranges of the cluster around it. If they do, set `podSubnet` and `serviceSubnet` in the order. The provisioner refuses ranges that overlap with each other or contain the address of its own Service, and names them in its log.
+
+## Decide first how you will reach the cluster
+
+The address of a cluster is part of its certificate, and a machine reads it only while it installs itself. If you want to reach the cluster from outside, order it that way from the beginning.
+
+With `external: true` the application creates a Service of type LoadBalancer, the machines start once it has an address, and the key `admin.conf` of the kubeconfig Secret holds a kubeconfig with that address. If you use a name, or an address that the Service does not know, put it into `host`. The Service opens only the Kubernetes API, on port 6443. The node API stays inside.
+
+Without `external` the cluster is reachable from pods around it, and through a connection that you open from your computer. An administrator of the surrounding cluster opens it with `kubectl port-forward`. The roles of a Cozystack tenant do not allow that command, so a tenant orders with `external: true`, or uses `virtctl`, as shown below.
 
 ## In Cozystack
+
+<!-- COORDINATOR: this section has not been run on a live Cozystack yet. Run it with the published catalog and add the output before the guide is published. -->
 
 You need Cozystack 1.7.1 or later. An administrator of the platform connects the catalog once, and after that every tenant can order clusters.
 
@@ -61,7 +71,7 @@ kubectl -n cozy-system rollout status deployment/cozystack-api
 
 ### Order a cluster
 
-In the dashboard, open **Kubernetes Distributions** in the catalog, choose **HeimdallOS**, give the cluster a name and create it. With `kubectl` you need the kubeconfig of the tenant or the role `super-admin` in it. For a tenant called `example`:
+In the dashboard, open **Kubernetes Distributions** in the catalog, choose **HeimdallOS**, give the cluster a name and create it. With `kubectl` you need the kubeconfig of the tenant or the role `super-admin` in it. This order, for a tenant called `example`, is complete, and its Kubernetes API has an address outside the platform:
 
 ```yaml
 apiVersion: apps.cozystack.io/v1alpha1
@@ -71,16 +81,33 @@ metadata:
   namespace: tenant-example
 spec:
   controlPlanes: 1
+  workers: 0
+  cores: 2
+  memory: 4Gi
+  diskSize: 20Gi
+  external: true
 ```
 
-Wait for the kubeconfig and save it. A tenant reads credentials as `tenantsecret`, because reading Secrets directly is forbidden to it:
+Leave `external` out if the pods of the tenant are the only clients.
+
+Wait for the kubeconfig, save it and use it. Cozystack shows a tenant only the Secrets that are meant for it, as the resource `tenantsecret`; the Secret with the keys of the certificate authorities is not among them.
 
 ```bash
-kubectl -n tenant-example wait tenantsecret/heimdallos-demo-admin-kubeconfig --for=create --timeout=15m
-kubectl -n tenant-example get tenantsecret heimdallos-demo-admin-kubeconfig -o jsonpath='{.data.admin\.svc}' | base64 -d >demo.conf
+kubectl -n tenant-example wait tenantsecret/heimdallos-demo-admin-kubeconfig --for=jsonpath='{.data.admin\.conf}' --timeout=15m
+kubectl -n tenant-example get tenantsecret heimdallos-demo-admin-kubeconfig -o jsonpath='{.data.admin\.conf}' | base64 -d >demo.conf
+kubectl --kubeconfig demo.conf get nodeinfos
 ```
 
-Pods in the tenant can use this file as it is. A platform administrator can also reach the cluster from a computer outside, as in [Use the cluster](#use-the-cluster) below, with `heimdallos-demo` in place of `demo` and the namespace of the tenant in place of `clusters`. The roles of a tenant do not include port forwarding, so a tenant that needs access from outside orders the cluster with [an address of its own](#give-the-cluster-an-address).
+Pods in the tenant use the key `admin.svc` instead, whose kubeconfig names the Service `heimdallos-demo`.
+
+A tenant that ordered without `external` can open a connection to a control plane machine with [`virtctl`](https://kubevirt.io/user-guide/user_workloads/virtctl_client_tool/), the command-line tool of KubeVirt. Save the key `admin.svc`, and point it at your computer:
+
+```bash
+kubectl --kubeconfig demo.conf config set-cluster demo --server https://127.0.0.1:6443
+virtctl -n tenant-example port-forward vmi/heimdallos-demo-0 6443
+```
+
+A platform administrator can also follow [Use the cluster](#use-the-cluster) below, with `heimdallos-demo` in place of `demo` in the names of objects and the namespace of the tenant in place of `clusters`.
 
 ## In any Kubernetes cluster with KubeVirt
 
@@ -103,8 +130,10 @@ Everything else happens in one namespace:
 ```bash
 helm install demo oci://ghcr.io/heimdallos/charts/heimdallos --version 0.1.0 \
   --namespace clusters --create-namespace
-kubectl -n clusters wait secret/demo-admin-kubeconfig --for=create --timeout=15m
+kubectl -n clusters wait secret/demo-admin-kubeconfig --for=jsonpath='{.data.admin\.svc}' --timeout=15m
 ```
+
+To give the cluster an address outside, add `--set external=true`, and use the key `admin.conf` of the Secret without the steps for a forwarded port below.
 
 ## Use the cluster
 
@@ -120,6 +149,8 @@ In another terminal, open the connection. The provisioner passes it on to the co
 ```bash
 kubectl -n clusters port-forward deployment/demo-provisioner 6443 50000
 ```
+
+The connection leads to one machine and ends when that machine is replaced. Start the command again then.
 
 The nodes are part of the Kubernetes API of a HeimdallOS cluster, so `kubectl` shows what runs on them:
 
@@ -143,7 +174,7 @@ deployment.apps/web created
 
 $ kubectl --kubeconfig demo.conf get pods -o wide
 NAME                   READY   STATUS    RESTARTS   AGE   IP          NODE     NOMINATED NODE   READINESS GATES
-web-79f99574d6-qjhj4   1/1     Running   0          4s    10.42.0.2   demo-0   <none>           <none>
+web-79f99574d6-n5sft   1/1     Running   0          2s    10.42.0.2   demo-0   <none>           <none>
 ```
 
 `kubectl` also prints a warning here that the pod does not meet the restricted Pod Security standard. The cluster warns about it and starts the pod.
@@ -155,7 +186,7 @@ $ kubectl -n clusters get secret demo-node-api -o jsonpath='{.data.talosconfig}'
 
 $ talosctl --talosconfig demo.talosconfig --endpoints 127.0.0.1 get members
 NODE          NAMESPACE   TYPE     ID       VERSION   HOSTNAME   MACHINE TYPE   OS                                ADDRESSES
-10.244.0.18   cluster     Member   demo-0   1         demo-0     controlplane   HeimdallOS (v1.15.0-heimdall.4)   ["10.244.0.18"]
+10.244.0.18   cluster     Member   demo-0   2         demo-0     controlplane   HeimdallOS (v1.15.0-heimdall.4)   ["10.244.0.18"]
 ```
 
 ## Choose the size
@@ -166,13 +197,19 @@ These are the settings of the order, in Cozystack under `spec` and in Helm as va
 |---|---|---|
 | `controlPlanes` | `1` | 1 control plane machine, or 3 for a cluster that survives the loss of one |
 | `workers` | `0` | Worker machines, up to 10 |
-| `cores`, `memory`, `diskSize` | `2`, `4Gi`, `20Gi` | Size of each machine; at least 2 vCPUs, 3 GiB and 10 GiB |
+| `cores`, `memory`, `diskSize` | `2`, `4Gi`, `20Gi` | Size of each machine: 2 to 64 vCPUs, `3Gi` to `999Gi` of memory and `10Gi` to `999Gi` of disk |
 | `memoryRequest` | `2Gi` | Memory that the host sets aside for each machine; empty means all of it |
 | `storageClass` | empty | A persistent disk for a single control plane machine |
 | `external`, `host` | `false`, empty | An address outside the cluster around it |
 | `podSubnet`, `serviceSubnet` | `10.42.0.0/16`, `10.43.0.0/16` | Address ranges of the new cluster |
 
-Choose the number of control plane machines, the address and the ranges when you order: they go into certificates and configurations that a machine reads only while it installs itself. Workers can be added later. With Helm, repeat the installation as an upgrade, and the new machine joins the cluster:
+Choose the number of control plane machines, the address and the ranges when you order: they go into certificates and configurations that a machine reads only while it installs itself. If the address changes later, the provisioner writes the new one into the kubeconfig and warns in its log that the certificates of the machines do not have it.
+
+An upgrade that lowers `controlPlanes` is refused, because etcd would still count the missing machines, and so is one that changes `storageClass`, because the machine would start with another disk. Nothing in the cluster changes then.
+
+A change of `cores`, `memory` or `diskSize` does not restart a machine. Its next instance gets the new size. You can [replace](#what-survives-when-a-machine-is-replaced) workers, and the machines of a control plane of three, one by one. A single control plane machine without a `storageClass` loses its data when you replace it. A persistent disk keeps the size it was made with.
+
+Workers can be added later. With Helm, repeat the installation as an upgrade, and the new machine joins the cluster:
 
 ```bash
 helm upgrade demo oci://ghcr.io/heimdallos/charts/heimdallos --version 0.1.0 \
@@ -180,10 +217,6 @@ helm upgrade demo oci://ghcr.io/heimdallos/charts/heimdallos --version 0.1.0 \
 ```
 
 If you lower the number again, the machine is deleted and its Node object stays, as `NotReady`. Remove it with `kubectl --kubeconfig demo.conf delete node demo-worker-0`.
-
-### Give the cluster an address
-
-With `external: true` the application creates a Service of type LoadBalancer, `demo-external`, and the machines start once it has an address. The key `admin.conf` of the kubeconfig Secret then holds a kubeconfig with that address. If you reach the cluster by a name, or by an address that the Service does not know, put it into `host`. The Service opens only the Kubernetes API, on port 6443. The node API stays inside.
 
 ## What survives when a machine is replaced
 
@@ -197,16 +230,38 @@ virtualmachineinstance.kubevirt.io "demo-0" deleted from clusters namespace
 
 $ kubectl --kubeconfig demo.conf get etcdmembers
 NAME     NODE     ID                 HOSTNAME   LEARNER
-demo-0   demo-1   04a5c7da8ee6557a   demo-0     false
-demo-1   demo-1   ab25e431cb05fe38   demo-1     false
-demo-2   demo-1   f34c6b660d5eb642   demo-2     false
+demo-0   demo-2   2aff5bb549131e7d   demo-0     false
+demo-1   demo-2   3094834232c7b50c   demo-1     false
+demo-2   demo-2   fb97c15bc988c0d5   demo-2     false
 ```
 
 ![kubectl deletes the virtual machine that started etcd; a minute later it is an etcd member again and the data is still there; pauses shortened to two seconds](replace.gif)
 
 Recording: [replace.cast](replace.cast).
 
-If you replace several machines yourself, wait each time until this list has three members and the column `LEARNER` says `false` for all of them. A learner is still copying the data and has no vote.
+If you replace several machines yourself, wait each time until this list has three members and the column `LEARNER` says `false` for all of them. A learner is still copying the data and has no vote. When an administrator drains hosts, a PodDisruptionBudget does this waiting: as long as one of the three machines is missing or a learner, Kubernetes refuses to evict another.
+
+If two of the three lose their disks at the same time, the third still has the data, but etcd needs two members to agree on anything. The Kubernetes API does not answer any more, and the cluster does not come back by itself. The provisioner says so in its log and does not start an empty cluster over the remaining data:
+
+```console
+$ kubectl -n clusters logs deployment/demo-provisioner | tail -n 1
+2026-12-30T19:05:10.065Z	WARN	2 of 3 control plane machines lost their data (demo-0, demo-1): etcd has no quorum, and the cluster does not come back by itself
+```
+
+The node API of the machines still answers, so you can look at what is left. Name the machine that kept its disk by its address, which `kubectl -n clusters get vmi` shows, because `talosctl` otherwise asks the addresses of the lost ones too:
+
+```console
+$ talosctl --talosconfig demo.talosconfig --endpoints 127.0.0.1 --nodes 10.244.0.20 service etcd
+NODE                  10.244.0.20
+ID                    etcd
+STATE                 Running
+HEALTH                Fail
+LAST HEALTH MESSAGE   context deadline exceeded
+```
+
+Order a new cluster and restore your data into it from a backup.
+
+After a replacement, start `kubectl port-forward` again, and save the file from `demo-node-api` again, because it lists the machines by their addresses and a new instance has another one. The kubeconfig does not change. The provisioner replaces the certificates in both Secrets two months before they end, which is ten months after it issued them; read both again then.
 
 With one control plane machine the data is lost with its disk. The provisioner notices that no machine has data any more, says so in its log and starts an empty cluster. The kubeconfig stays valid, because the keys of the cluster are kept in your namespace and not on the machine. To keep the data of a single machine, set `storageClass`: the disk is then a volume that the next instance uses again. In the test the machine came back with another address and with its data. Outside Cozystack this needs KubeVirt's [Containerized Data Importer](https://github.com/kubevirt/containerized-data-importer).
 
@@ -228,27 +283,54 @@ An administrator of Cozystack takes the application out of the catalog with `coz
 
 ## When something does not work
 
-The provisioner writes a line whenever the state of a machine changes. In Cozystack its name is `heimdallos-demo-provisioner`. This is the log of a cluster of one machine that started well, with the text of the errors cut:
+First find out how far the order got. What you can look at depends on your rights: a Cozystack tenant sees the order, the pods, the events and the console of its machines, and does not see logs of pods. Whoever administers the surrounding cluster sees everything.
+
+### What a tenant can look at
+
+The object that you created says whether the platform accepted the order. The pods and the events say whether the machines found a host:
+
+```bash
+kubectl -n tenant-example describe heimdalloses.apps.cozystack.io demo
+kubectl -n tenant-example get pods
+kubectl -n tenant-example get events --sort-by=.lastTimestamp
+```
+
+**No pod with `virt-launcher` in its name appears.** The status of the object has the reason, for example a value that the application refuses. If the status is fine, look for `FailedCreate` in the events: `exceeded quota` means that the quota of the tenant is too small.
+
+**The pod of a machine stays `Pending`.** Its events have the reason. `Insufficient devices.kubevirt.io/kvm` means that no host offers `/dev/kvm`, `Insufficient memory` or `Insufficient ephemeral-storage` that none has room.
+
+**The pod stays at `Init:0/2`,** and an event says `secret "heimdallos-demo-0-config" not found`. The machine waits for its configuration. With `external: true` this means that the Service has no address yet: `kubectl -n tenant-example get service heimdallos-demo-external` shows `<pending>`. Your platform gives no addresses to load balancers then; order again without `external`, or ask its administrator. Otherwise the provisioner did not get to work, and its log is for the administrator.
+
+**The pod runs, and the kubeconfig does not appear within fifteen minutes.** Watch the console of the machine, in the dashboard or with `virtctl`. It shows what the machine writes from now on:
+
+```bash
+virtctl -n tenant-example console heimdallos-demo-0
+```
+
+### What an administrator can look at
+
+The provisioner writes a line whenever the state of a control plane machine changes. It does not watch workers. In Cozystack its name is `heimdallos-demo-provisioner`. This is the whole log of a cluster of one machine that started well:
 
 ```console
 $ kubectl -n clusters logs deployment/demo-provisioner
-2026-12-30T17:46:36.283Z	INFO	machine changed	{"machine": "demo-0", "state": "not started"}
-2026-12-30T17:46:46.808Z	INFO	machine changed	{"machine": "demo-0", "state": "no answer", "error": ...}
-2026-12-30T17:47:08.718Z	INFO	machine changed	{"machine": "demo-0", "state": "etcd: preparing"}
-2026-12-30T17:47:13.712Z	INFO	machine changed	{"machine": "demo-0", "state": "etcd: joining"}
-2026-12-30T17:47:44.743Z	INFO	machine changed	{"machine": "demo-0", "state": "no answer", "error": ...}
-2026-12-30T17:47:48.718Z	INFO	machine changed	{"machine": "demo-0", "state": "etcd: joining"}
-2026-12-30T17:47:48.727Z	INFO	the machine accepted the request to bootstrap etcd	{"machine": "demo-0"}
-2026-12-30T17:48:03.708Z	INFO	machine changed	{"machine": "demo-0", "state": "etcd: member"}
-2026-12-30T17:48:18.730Z	INFO	the Kubernetes API is ready, its kubeconfig is published
+2026-12-30T18:49:40.185Z	INFO	machine changed	{"machine": "demo-0", "state": "not started"}
+2026-12-30T18:49:40.192Z	INFO	still starting: waiting for a control plane machine to become an etcd member
+2026-12-30T18:49:44.378Z	INFO	machine changed	{"machine": "demo-0", "state": "does not answer yet", "reason": "connection refused"}
+2026-12-30T18:50:10.027Z	INFO	machine changed	{"machine": "demo-0", "state": "etcd: preparing"}
+2026-12-30T18:50:16.278Z	INFO	machine changed	{"machine": "demo-0", "state": "does not answer yet", "reason": "connection refused"}
+2026-12-30T18:50:19.388Z	INFO	machine changed	{"machine": "demo-0", "state": "etcd: joining"}
+2026-12-30T18:50:19.400Z	INFO	the machine accepted the request to bootstrap etcd	{"machine": "demo-0"}
+2026-12-30T18:50:34.388Z	INFO	machine changed	{"machine": "demo-0", "state": "etcd: member"}
+2026-12-30T18:50:34.391Z	INFO	still starting: getting a kubeconfig from demo-0: waiting for the Kubernetes API: connection refused
+2026-12-30T18:50:44.413Z	INFO	the Kubernetes API is ready, its kubeconfig is published	{"secret": "demo-admin-kubeconfig"}
 ```
 
-**A machine stays at `not started`.** Look at it with `kubectl -n clusters get vmi,pods` and `kubectl -n clusters get events --sort-by=.lastTimestamp`. `Insufficient devices.kubevirt.io/kvm` means that no host offers `/dev/kvm`, `Insufficient memory` that none has room, and `exceeded quota` that the quota of the namespace is too small.
+**The state stays at `not started`.** The machine has no running pod. Look at the pods and the events as [above](#what-a-tenant-can-look-at).
 
-**A machine stays at `no answer`.** This is normal while it boots and while it restarts from its own disk. If it lasts longer than ten minutes, read the console of the machine:
+**The state stays at `does not answer yet`.** This is normal while a machine boots and while it restarts from its own disk. If it lasts longer than ten minutes, read what the console of this machine has shown since it started:
 
 ```bash
-kubectl -n clusters logs -l kubevirt.io=virt-launcher -c guest-console-log --tail=100
+kubectl -n clusters logs -l catalog.heimdallos.dev/machine=demo-0 -c guest-console-log --tail=100
 ```
 
 If the console shows that the system runs, the network does not carry traffic from pods to the machine. On kind, the setting [above](#in-any-kubernetes-cluster-with-kubevirt) repairs that.
@@ -259,4 +341,4 @@ If the console shows that the system runs, the network does not carry traffic fr
 
 **The cluster is empty after a restart.** It had one control plane machine without a `storageClass`; [What survives when a machine is replaced](#what-survives-when-a-machine-is-replaced) explains both ways to avoid that.
 
-If this does not help, [open an issue](https://github.com/HeimdallOS/heimdall/issues) with the log of the provisioner and the last lines of the console.
+If this does not help, [open an issue](https://github.com/HeimdallOS/heimdall/issues) with the log of the provisioner, if you can read it, and the last lines of the console.
