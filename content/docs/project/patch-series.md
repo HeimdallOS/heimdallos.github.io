@@ -15,9 +15,9 @@ The [patch audit](https://github.com/HeimdallOS/heimdall/blob/7cdfbc913/docs/pro
 
 The hypervisor removal touches 426 files and has the greatest measured overlap with upstream changes. HeimdallOS excluded it to reduce base-node scope and avoid its new, unstable test surface; optional virtualization belongs in a separately installed extension or cluster add-on. A smaller build switch could preserve dormant upstream source, but it must still reject unsupported configuration and API requests and avoid starting hypervisor services. This switch has not been implemented or boot-tested.
 
-The node API could become an extension beside apid. Today it calls machined handlers directly and reads local credentials. Moving it requires authenticated API adapters and separately provisioned credentials, with tests for authorization, rotation and operation during a Kubernetes API outage.
+The audit suggested moving the node API out of machined and next to apid. At the audited source it called machined handlers directly and read local credentials. Since v1.15.0-heimdall.5 it runs as a separate process, `nodeapi`, in its own cgroup with a memory limit, no capabilities and its own SELinux domain. It reaches the node through machined's local socket, and it reads the etcd client credentials from machined's state ([#191](https://github.com/HeimdallOS/heimdall/issues/191)). It is still part of the OS image and not a system extension.
 
-The kubelet image recipe already runs outside node code. Moving it to image-builder would reduce repository wiring, while keeping upstream Kubernetes binaries. Discovery and branding follow-ups must wait for the release owners' changes. The audit describes these moves; it does not claim they have shipped.
+The kubelet image recipe already runs outside node code. Moving it to image-builder would reduce repository wiring, while keeping upstream Kubernetes binaries. Discovery and branding follow-ups must wait for the release owners' changes. Apart from the node API process, the audit describes these moves; it does not claim they have shipped.
 
 This source audit has no release verification badge: it did not run a release on a cluster.
 
