@@ -2,7 +2,7 @@
 title: Run HeimdallOS clusters in Cozystack or KubeVirt
 description: Order a Kubernetes cluster whose nodes are virtual machines that run HeimdallOS, from the Cozystack catalog or with one Helm chart in any Kubernetes cluster that has KubeVirt.
 weight: 25
-verified: v1.15.0-heimdall.4, 2026-12-30
+verified: v1.15.0-heimdall.5, 2026-12-30
 ---
 You can have a HeimdallOS cluster without preparing a machine for it. The HeimdallOS catalog application starts virtual machines in your namespace, and they install HeimdallOS on their own disks and form a Kubernetes cluster. You get its kubeconfig in a Secret about two minutes later. In [Cozystack](https://cozystack.io), a platform for building clouds, the application is in the catalog. Any other Kubernetes cluster needs [KubeVirt](https://kubevirt.io), which runs virtual machines as pods, and installs the same application as a Helm chart.
 
@@ -12,7 +12,7 @@ The machines boot installation media made from the signed HeimdallOS release. A 
 
 Recording: [cluster.cast](cluster.cast).
 
-The output on this page comes from the end-to-end test of the catalog, [run 52815968534](https://github.com/HeimdallOS/heimdall/actions/runs/52815968534), which orders clusters in [kind](https://kind.sigs.k8s.io) v0.33.0 with KubeVirt v1.9.0. The test installs the chart from a registry on its own machine, `localhost:5000`; the commands below name the published one. The output in the section about Cozystack comes from a live installation, where a tenant ordered a cluster from the published catalog.
+The output on this page comes from the end-to-end test of the catalog, [run 52845756810](https://github.com/HeimdallOS/heimdall/actions/runs/52845756810), which orders clusters in [kind](https://kind.sigs.k8s.io) v0.33.0 with KubeVirt v1.9.0. The test installs the chart from a registry on its own machine, `localhost:5000`; the commands below name the published one. The output in the section about Cozystack comes from a live installation, where a tenant ordered a cluster from the published catalog.
 
 ## Before you start
 
@@ -47,10 +47,10 @@ sudo install cozypkg /usr/local/bin/
 Register the repository. This installs nothing yet; the `Package` after it puts the application into the catalog:
 
 ```console
-$ cozypkg tap oci://ghcr.io/heimdallos/catalog:v0.1.0 \
+$ cozypkg tap oci://ghcr.io/heimdallos/catalog:v0.1.1 \
     --certificate-identity https://github.com/HeimdallOS/heimdall/.github/workflows/heimdall-catalog-publish.yaml@refs/heads/main \
     --certificate-oidc-issuer https://token.actions.githubusercontent.com
-Tapped oci://ghcr.io/heimdallos/catalog@sha256:8c830e320c387b5e46f5872113a3486ce15323522037c28c7ea299608bb5f3c2
+Tapped oci://ghcr.io/heimdallos/catalog@sha256:eb1246888628cdde085e566c2303e7cca0479f3fb0494c6ae28e08f95be5674c
   OCIRepository/tap-heimdallos-catalog
   PackageSource/heimdallos.apps
 Tapping installs nothing. Install an app with:
@@ -137,11 +137,11 @@ In another terminal, use the cluster. The lists stay empty for some seconds, unt
 ```console
 $ kubectl --kubeconfig demo.conf get nodeinfos
 NAME                NODE                TYPE           VERSION              STAGE     READY
-heimdallos-demo-0   heimdallos-demo-0   controlplane   v1.15.0-heimdall.4   running   true
+heimdallos-demo-0   heimdallos-demo-0   controlplane   v1.15.0-heimdall.5   running   true
 
 $ kubectl --kubeconfig demo.conf get nodes
 NAME                STATUS   ROLES           AGE   VERSION
-heimdallos-demo-0   Ready    control-plane   55s   v1.38.0
+heimdallos-demo-0   Ready    control-plane   11s   v1.38.0
 ```
 
 A platform administrator can also follow [Use the cluster](#use-the-cluster) below, with `heimdallos-demo` in place of `demo` in the names of objects and the namespace of the tenant in place of `clusters`.
@@ -165,7 +165,7 @@ docker exec kind-control-plane sysctl -w net.ipv4.conf.all.proxy_arp=1
 Everything else happens in one namespace:
 
 ```bash
-helm install demo oci://ghcr.io/heimdallos/charts/heimdallos --version 0.1.0 \
+helm install demo oci://ghcr.io/heimdallos/charts/heimdallos --version 0.1.1 \
   --namespace clusters --create-namespace
 kubectl -n clusters wait secret/demo-admin-kubeconfig --for=jsonpath='{.data.admin\.svc}' --timeout=15m
 ```
@@ -194,11 +194,11 @@ The nodes are part of the Kubernetes API of a HeimdallOS cluster, so `kubectl` s
 ```console
 $ kubectl --kubeconfig demo.conf get nodeinfos
 NAME     NODE     TYPE           VERSION              STAGE     READY
-demo-0   demo-0   controlplane   v1.15.0-heimdall.4   running   true
+demo-0   demo-0   controlplane   v1.15.0-heimdall.5   running   true
 
 $ kubectl --kubeconfig demo.conf get nodes -o wide
 NAME     STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                          KERNEL-VERSION         CONTAINER-RUNTIME
-demo-0   Ready    control-plane   7s    v1.38.0   10.244.0.18   <none>        HeimdallOS (v1.15.0-heimdall.4)   7.3.10-talos (amd64)   containerd://2.3.9
+demo-0   Ready    control-plane   6s    v1.38.0   10.244.0.18   <none>        HeimdallOS (v1.15.0-heimdall.5)   7.3.10-talos (amd64)   containerd://2.3.9
 ```
 
 The first command can fail for some seconds after the kubeconfig appears, until the node has registered. [Manage nodes with kubectl](/docs/how-to/manage-nodes-with-kubectl/) shows how to read logs, reboot and upgrade nodes this way.
@@ -211,19 +211,19 @@ deployment.apps/web created
 
 $ kubectl --kubeconfig demo.conf get pods -o wide
 NAME                   READY   STATUS    RESTARTS   AGE   IP          NODE     NOMINATED NODE   READINESS GATES
-web-79f99574d6-n5sft   1/1     Running   0          2s    10.42.0.2   demo-0   <none>           <none>
+web-79f99574d6-z98ch   1/1     Running   0          3s    10.42.0.2   demo-0   <none>           <none>
 ```
 
 `kubectl` also prints a warning here that the pod does not meet the restricted Pod Security standard. The cluster warns about it and starts the pod.
 
-What the node API does not offer through `kubectl` yet, you do with `talosctl` and the second Secret, `demo-node-api`, which holds the client configuration of an administrator of the nodes. Take `talosctl` from the files of the [HeimdallOS release](https://github.com/HeimdallOS/heimdall/releases/tag/v1.15.0-heimdall.4):
+What the node API does not offer through `kubectl` yet, you do with `talosctl` and the second Secret, `demo-node-api`, which holds the client configuration of an administrator of the nodes. Take `talosctl` from the files of the [HeimdallOS release](https://github.com/HeimdallOS/heimdall/releases/tag/v1.15.0-heimdall.5):
 
 ```console
 $ kubectl -n clusters get secret demo-node-api -o jsonpath='{.data.talosconfig}' | base64 -d >demo.talosconfig
 
 $ talosctl --talosconfig demo.talosconfig --endpoints 127.0.0.1 get members
 NODE          NAMESPACE   TYPE     ID       VERSION   HOSTNAME   MACHINE TYPE   OS                                ADDRESSES
-10.244.0.18   cluster     Member   demo-0   2         demo-0     controlplane   HeimdallOS (v1.15.0-heimdall.4)   ["10.244.0.18"]
+10.244.0.18   cluster     Member   demo-0   2         demo-0     controlplane   HeimdallOS (v1.15.0-heimdall.5)   ["10.244.0.18"]
 ```
 
 ## Choose the size
@@ -249,7 +249,7 @@ A change of `cores`, `memory` or `diskSize` does not restart a machine. Its next
 Workers can be added later. With Helm, repeat the installation as an upgrade, and the new machine joins the cluster:
 
 ```bash
-helm upgrade demo oci://ghcr.io/heimdallos/charts/heimdallos --version 0.1.0 \
+helm upgrade demo oci://ghcr.io/heimdallos/charts/heimdallos --version 0.1.1 \
   --namespace clusters --reuse-values --set workers=1
 ```
 
@@ -267,9 +267,9 @@ virtualmachineinstance.kubevirt.io "demo-0" deleted from clusters namespace
 
 $ kubectl --kubeconfig demo.conf get etcdmembers
 NAME     NODE     ID                 HOSTNAME   LEARNER
-demo-0   demo-2   2aff5bb549131e7d   demo-0     false
-demo-1   demo-2   3094834232c7b50c   demo-1     false
-demo-2   demo-2   fb97c15bc988c0d5   demo-2     false
+demo-0   demo-1   796e0783eeed14fd   demo-0     false
+demo-1   demo-1   ab4fbdc944df9b37   demo-1     false
+demo-2   demo-1   ce7a7c2ca254b1c3   demo-2     false
 ```
 
 ![kubectl deletes the virtual machine that started etcd; a minute later it is an etcd member again and the data is still there; pauses shortened to two seconds](replace.gif)
@@ -282,7 +282,7 @@ If two of the three lose their disks at the same time, the third still has the d
 
 ```console
 $ kubectl -n clusters logs deployment/demo-provisioner | tail -n 1
-2026-12-30T19:05:10.065Z	WARN	2 of 3 control plane machines lost their data (demo-0, demo-1): etcd has no quorum, and the cluster does not come back by itself
+2026-12-30T21:58:06.518Z	WARN	2 of 3 control plane machines lost their data (demo-0, demo-1): etcd has no quorum, and the cluster does not come back by itself
 ```
 
 The node API of the machines still answers, so you can look at what is left. Name the machine that kept its disk by its address, which `kubectl -n clusters get vmi` shows, because `talosctl` otherwise asks the addresses of the lost ones too:
@@ -350,16 +350,18 @@ The provisioner writes a line whenever the state of a control plane machine chan
 
 ```console
 $ kubectl -n clusters logs deployment/demo-provisioner
-2026-12-30T18:49:40.185Z	INFO	machine changed	{"machine": "demo-0", "state": "not started"}
-2026-12-30T18:49:40.192Z	INFO	still starting: waiting for a control plane machine to become an etcd member
-2026-12-30T18:49:44.378Z	INFO	machine changed	{"machine": "demo-0", "state": "does not answer yet", "reason": "connection refused"}
-2026-12-30T18:50:10.027Z	INFO	machine changed	{"machine": "demo-0", "state": "etcd: preparing"}
-2026-12-30T18:50:16.278Z	INFO	machine changed	{"machine": "demo-0", "state": "does not answer yet", "reason": "connection refused"}
-2026-12-30T18:50:19.388Z	INFO	machine changed	{"machine": "demo-0", "state": "etcd: joining"}
-2026-12-30T18:50:19.400Z	INFO	the machine accepted the request to bootstrap etcd	{"machine": "demo-0"}
-2026-12-30T18:50:34.388Z	INFO	machine changed	{"machine": "demo-0", "state": "etcd: member"}
-2026-12-30T18:50:34.391Z	INFO	still starting: getting a kubeconfig from demo-0: waiting for the Kubernetes API: connection refused
-2026-12-30T18:50:44.413Z	INFO	the Kubernetes API is ready, its kubeconfig is published	{"secret": "demo-admin-kubeconfig"}
+2026-12-30T21:48:05.321Z	INFO	machine changed	{"machine": "demo-0", "state": "not started"}
+2026-12-30T21:48:05.328Z	INFO	still starting: waiting for a control plane machine to become an etcd member
+2026-12-30T21:48:09.225Z	INFO	machine changed	{"machine": "demo-0", "state": "does not answer yet", "reason": "connection refused"}
+2026-12-30T21:48:39.699Z	INFO	machine changed	{"machine": "demo-0", "state": "etcd: joining"}
+2026-12-30T21:48:40.712Z	INFO	still starting: bootstrapping etcd on demo-0: waiting until it can bootstrap etcd: bootstrap is not available yet
+2026-12-30T21:49:14.524Z	INFO	machine changed	{"machine": "demo-0", "state": "does not answer yet", "reason": "connection refused"}
+2026-12-30T21:49:14.527Z	INFO	still starting: waiting for a control plane machine to become an etcd member
+2026-12-30T21:49:19.235Z	INFO	machine changed	{"machine": "demo-0", "state": "etcd: joining"}
+2026-12-30T21:49:19.243Z	INFO	the machine accepted the request to bootstrap etcd	{"machine": "demo-0"}
+2026-12-30T21:49:34.235Z	INFO	machine changed	{"machine": "demo-0", "state": "etcd: member"}
+2026-12-30T21:49:34.238Z	INFO	still starting: getting a kubeconfig from demo-0: waiting for the Kubernetes API: connection refused
+2026-12-30T21:49:44.272Z	INFO	the Kubernetes API is ready, its kubeconfig is published	{"secret": "demo-admin-kubeconfig"}
 ```
 
 **The state stays at `not started`.** The machine has no running pod. Look at the pods and the events as [above](#what-a-tenant-can-look-at).
