@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "agent-role-review-52801801023-1",
+  "title": "main at 7f77c2d",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "7f77c2d8698fa063661f9851986af8b36b4e4183",
+  "date": "2026-12-30T17:58:55Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52801801023"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. This is advisory workflow evidence. A green job may have skipped the agent; read its PR comment for the review outcome.",
+  "suites": [
+    {
+      "name": "agent-role-review / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52801801023/job/163440878643",
+      "commit": "7f77c2d8698fa063661f9851986af8b36b4e4183",
+      "ref": "fix/dns-handler-panic",
+      "date": "2026-12-30T17:24:00Z",
+      "notes": ""
+    },
+    {
+      "name": "agent-role-review / review",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52801801023/job/163440879203",
+      "commit": "7f77c2d8698fa063661f9851986af8b36b4e4183",
+      "ref": "fix/dns-handler-panic",
+      "date": "2026-12-30T17:24:00Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

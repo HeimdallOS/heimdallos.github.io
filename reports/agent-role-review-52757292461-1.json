@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "agent-role-review-52757292461-1",
+  "title": "main at 3c84b24",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "3c84b24c557338901061c65180c3f05b00df9010",
+  "date": "2026-12-30T17:59:11Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52757292461"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. This is advisory workflow evidence. A green job may have skipped the agent; read its PR comment for the review outcome.",
+  "suites": [
+    {
+      "name": "agent-role-review / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52757292461/job/163288848121",
+      "commit": "3c84b24c557338901061c65180c3f05b00df9010",
+      "ref": "fix/vex-kernel-7.3.10",
+      "date": "2026-12-30T13:13:17Z",
+      "notes": ""
+    },
+    {
+      "name": "agent-role-review / review",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52757292461/job/163288848215",
+      "commit": "3c84b24c557338901061c65180c3f05b00df9010",
+      "ref": "fix/vex-kernel-7.3.10",
+      "date": "2026-12-30T13:13:37Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

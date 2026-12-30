@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-52735512762-1",
+  "title": "main at 8ce46db",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "8ce46db11bc4b6a0fb874d20029b2bb8dd5378ec",
+  "date": "2026-12-30T17:58:15Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52735512762"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52735512762/job/163215489483",
+      "commit": "8ce46db11bc4b6a0fb874d20029b2bb8dd5378ec",
+      "ref": "test/discovery-reboot-race",
+      "date": "2026-12-30T10:57:24Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52735512762/job/163215605274",
+      "commit": "8ce46db11bc4b6a0fb874d20029b2bb8dd5378ec",
+      "ref": "test/discovery-reboot-race",
+      "date": "2026-12-30T10:57:25Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / matrix.id",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52735512762/job/163215610854",
+      "commit": "8ce46db11bc4b6a0fb874d20029b2bb8dd5378ec",
+      "ref": "test/discovery-reboot-race",
+      "date": "2026-12-30T10:57:26Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52735512762/job/163215613255",
+      "commit": "8ce46db11bc4b6a0fb874d20029b2bb8dd5378ec",
+      "ref": "test/discovery-reboot-race",
+      "date": "2026-12-30T10:57:26Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
