@@ -12,7 +12,7 @@ The machines boot installation media made from the signed HeimdallOS release. A 
 
 Recording: [cluster.cast](cluster.cast).
 
-The output on this page comes from the end-to-end test of the catalog, [run 52815968534](https://github.com/HeimdallOS/heimdall/actions/runs/52815968534), which orders clusters in [kind](https://kind.sigs.k8s.io) v0.33.0 with KubeVirt v1.9.0. The test installs the chart from a registry on its own machine, `localhost:5000`; the commands below name the published one.
+The output on this page comes from the end-to-end test of the catalog, [run 52815968534](https://github.com/HeimdallOS/heimdall/actions/runs/52815968534), which orders clusters in [kind](https://kind.sigs.k8s.io) v0.33.0 with KubeVirt v1.9.0. The test installs the chart from a registry on its own machine, `localhost:5000`; the commands below name the published one. The output in the section about Cozystack comes from a live installation, where a tenant ordered a cluster from the published catalog.
 
 ## Before you start
 
@@ -30,8 +30,6 @@ Without `external` the cluster is reachable from pods around it, and through a c
 
 ## In Cozystack
 
-<!-- COORDINATOR: this section has not been run on a live Cozystack yet. Run it with the published catalog and add the output before the guide is published. -->
-
 You need Cozystack 1.7.1 or later. An administrator of the platform connects the catalog once, and after that every tenant can order clusters.
 
 ### Connect the catalog
@@ -46,10 +44,23 @@ tar -xzf cozypkg-linux-amd64.tar.gz cozypkg
 sudo install cozypkg /usr/local/bin/
 ```
 
-Register the repository, and create a `Package` that puts its application into the catalog:
+Register the repository. This installs nothing yet; the `Package` after it puts the application into the catalog:
+
+```console
+$ cozypkg tap oci://ghcr.io/heimdallos/catalog:v0.1.0 \
+    --certificate-identity https://github.com/HeimdallOS/heimdall/.github/workflows/heimdall-catalog-publish.yaml@refs/heads/main \
+    --certificate-oidc-issuer https://token.actions.githubusercontent.com
+Tapped oci://ghcr.io/heimdallos/catalog@sha256:8c830e320c387b5e46f5872113a3486ce15323522037c28c7ea299608bb5f3c2
+  OCIRepository/tap-heimdallos-catalog
+  PackageSource/heimdallos.apps
+Tapping installs nothing. Install an app with:
+  cozypkg add heimdallos.apps
+A privileged install component is not installed until you confirm it with 'cozypkg add --allow-privileged'.
+```
+
+With the two `--certificate` options the platform checks that the catalog was signed by the publishing workflow of HeimdallOS. Create the `Package`:
 
 ```bash
-cozypkg tap oci://ghcr.io/heimdallos/catalog:v0.1.0
 kubectl apply -f - <<'END'
 apiVersion: cozystack.io/v1alpha1
 kind: Package
@@ -69,9 +80,17 @@ until kubectl api-resources --api-group=apps.cozystack.io 2>/dev/null | grep hei
 kubectl -n cozy-system rollout status deployment/cozystack-api
 ```
 
+The package is ready when its status says so:
+
+```console
+$ kubectl get package heimdallos.apps
+NAME              VARIANT   READY   STATUS
+heimdallos.apps   default   True    reconciliation succeeded, generated 1 helmrelease(s)
+```
+
 ### Order a cluster
 
-In the dashboard, open **Kubernetes Distributions** in the catalog, choose **HeimdallOS**, give the cluster a name and create it. With `kubectl` you need the kubeconfig of the tenant or the role `super-admin` in it. This order, for a tenant called `example`, is complete, and its Kubernetes API has an address outside the platform:
+In the dashboard, open **Kubernetes Distributions** in the catalog, choose **HeimdallOS**, give the cluster a name and create it. With `kubectl` you need the kubeconfig of the tenant or the role `super-admin` in it. This order is for a tenant called `example`:
 
 ```yaml
 apiVersion: apps.cozystack.io/v1alpha1
@@ -85,26 +104,44 @@ spec:
   cores: 2
   memory: 4Gi
   diskSize: 20Gi
-  external: true
 ```
 
-Leave `external` out if the pods of the tenant are the only clients.
+To give its Kubernetes API an address outside the platform, add `external: true`. This works only if the platform has a free address for the Service. The live test above had none, so there we tried the order without `external`.
 
-Wait for the kubeconfig, save it and use it. Cozystack shows a tenant only the Secrets that are meant for it, as the resource `tenantsecret`; the Secret with the keys of the certificate authorities is not among them.
+Wait for the kubeconfig. In the live test it was there about two minutes after the order. Cozystack shows a tenant only the Secrets that are meant for it, as the resource `tenantsecret`; the Secret with the keys of the certificate authorities is not among them. The first command waits until the Secret exists, the second until the cluster is ready:
+
+```console
+$ kubectl -n tenant-example wait tenantsecret/heimdallos-demo-admin-kubeconfig --for=create --timeout=2m
+tenantsecret.core.cozystack.io/heimdallos-demo-admin-kubeconfig condition met
+
+$ kubectl -n tenant-example wait tenantsecret/heimdallos-demo-admin-kubeconfig --for=jsonpath='{.data.admin\.svc}' --timeout=15m
+tenantsecret.core.cozystack.io/heimdallos-demo-admin-kubeconfig condition met
+```
+
+The Secret has a kubeconfig for each way to the cluster. `admin.svc` names the Service `heimdallos-demo` and is for pods in the tenant. An order with `external: true` also gets `admin.conf`, which has the outside address and works from your computer without further steps:
 
 ```bash
-kubectl -n tenant-example wait tenantsecret/heimdallos-demo-admin-kubeconfig --for=jsonpath='{.data.admin\.conf}' --timeout=15m
 kubectl -n tenant-example get tenantsecret heimdallos-demo-admin-kubeconfig -o jsonpath='{.data.admin\.conf}' | base64 -d >demo.conf
-kubectl --kubeconfig demo.conf get nodeinfos
 ```
 
-Pods in the tenant use the key `admin.svc` instead, whose kubeconfig names the Service `heimdallos-demo`.
-
-A tenant that ordered without `external` can open a connection to a control plane machine with [`virtctl`](https://kubevirt.io/user-guide/user_workloads/virtctl_client_tool/), the command-line tool of KubeVirt. Save the key `admin.svc`, and point it at your computer:
+Without `external`, open a connection to the control plane machine with [`virtctl`](https://kubevirt.io/user-guide/user_workloads/virtctl_client_tool/), the command-line tool of KubeVirt. Save `admin.svc`, point it at your computer, and start `virtctl`:
 
 ```bash
-kubectl --kubeconfig demo.conf config set-cluster demo --server https://127.0.0.1:6443
+kubectl -n tenant-example get tenantsecret heimdallos-demo-admin-kubeconfig -o jsonpath='{.data.admin\.svc}' | base64 -d >demo.conf
+kubectl --kubeconfig demo.conf config set-cluster heimdallos-demo --server https://127.0.0.1:6443
 virtctl -n tenant-example port-forward vmi/heimdallos-demo-0 6443
+```
+
+In another terminal, use the cluster. The lists stay empty for some seconds, until the node has registered:
+
+```console
+$ kubectl --kubeconfig demo.conf get nodeinfos
+NAME                NODE                TYPE           VERSION              STAGE     READY
+heimdallos-demo-0   heimdallos-demo-0   controlplane   v1.15.0-heimdall.4   running   true
+
+$ kubectl --kubeconfig demo.conf get nodes
+NAME                STATUS   ROLES           AGE   VERSION
+heimdallos-demo-0   Ready    control-plane   55s   v1.38.0
 ```
 
 A platform administrator can also follow [Use the cluster](#use-the-cluster) below, with `heimdallos-demo` in place of `demo` in the names of objects and the namespace of the tenant in place of `clusters`.
@@ -295,7 +332,7 @@ kubectl -n tenant-example get pods
 kubectl -n tenant-example get events --sort-by=.lastTimestamp
 ```
 
-**No pod with `virt-launcher` in its name appears.** The status of the object has the reason, for example a value that the application refuses. If the status is fine, look for `FailedCreate` in the events: `exceeded quota` means that the quota of the tenant is too small.
+**No pod with `virt-launcher` in its name appears.** The status of the object has the reason, for example a value that the application refuses, as in `'5Gi' does not match pattern`. If the status is fine, look for `FailedCreate` in the events: `exceeded quota` means that the quota of the tenant is too small.
 
 **The pod of a machine stays `Pending`.** Its events have the reason. `Insufficient devices.kubevirt.io/kvm` means that no host offers `/dev/kvm`, `Insufficient memory` or `Insufficient ephemeral-storage` that none has room.
 
