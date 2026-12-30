@@ -10,7 +10,7 @@ HeimdallOS identifies itself by its own name in node and installer messages, log
 
 ## Talos plus a patch series
 
-The release model is an upstream Talos release tag plus the HeimdallOS patch series. The current development line still uses the untagged upstream fork point `60990b12`; the [upstream-sync report](/docs/project/upstream-sync/) records that transition explicitly. The kernel and `siderolabs/pkgs` package base stay upstream. The default kubelet image remains `ghcr.io/siderolabs/kubelet`. The optional HeimdallOS kubelet build remains available, but this change does not select it for users.
+The release model is an upstream Talos release tag plus the HeimdallOS patch series. Starting with [v1.15.0-heimdall.4](https://github.com/HeimdallOS/heimdall/releases/tag/v1.15.0-heimdall.4), the series is merged onto the stable Talos v1.15.0 tag; the releases before it were built on the untagged upstream commit `60990b12`, as the [upstream-sync report](/docs/project/upstream-sync/) records. The kernel and `siderolabs/pkgs` package base stay upstream. The default kubelet image remains `ghcr.io/siderolabs/kubelet`. The optional HeimdallOS kubelet build remains available, but this change does not select it for users.
 
 HeimdallOS focuses on open replacements for Sidero's closed services, a small patch series of fixes, and checks with public reports. The in-cluster discovery service replaces the hosted discovery service because its server is under the Business Source License; the replacement is Apache-2.0 software. Image-builder provides an open image-building service. HeimdallOS keeps its own build, signing and release pipeline.
 
@@ -64,7 +64,7 @@ HeimdallOS keeps the Talos API and the machine configuration format compatible, 
 
 The Go module path, proto packages, gRPC metadata keys and other wire identifiers remain unchanged. They are compatibility contracts, not product branding.
 
-The command name remains `talosctl`. HeimdallOS is developing a thin Apache-2.0 alias over the kubectl node API so supported operations use Kubernetes permissions and audit logs through one node interface, instead of maintaining a separate client implementation. It will ship in v1.15.0-heimdall.2 if its create, configure, upgrade, reset and logs flows are ready by 14 December 2026 at 12:00 UTC; otherwise this release ships the old client once more. The release notes will identify the implementation that shipped and its supported commands.
+The command name remains `talosctl`. HeimdallOS is developing a thin Apache-2.0 alias over the kubectl node API so supported operations use Kubernetes permissions and audit logs through one node interface, instead of maintaining a separate client implementation. The alias was not ready for v1.15.0-heimdall.2, so the releases up to v1.15.0-heimdall.4 ship the HeimdallOS build of the full client, with the confirmation and quorum checks of `reset` and `wipe`. The node API itself already serves node state, logs, reboot, reset and upgrade, as [Manage nodes with kubectl](/docs/how-to/manage-nodes-with-kubectl/) shows; the alias is tracked in [issue #15](https://github.com/HeimdallOS/heimdall/issues/15).
 
 ## Frequently asked questions
 
