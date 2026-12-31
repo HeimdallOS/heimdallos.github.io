@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "agent-role-review-52976690014-1",
+  "title": "main at eb3aab3",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "eb3aab3d9e1c4e83d41228c41e8b428260a3b975",
+  "date": "2026-12-31T15:44:53Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52976690014"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. This is advisory workflow evidence. A green job may have skipped the agent; read its PR comment for the review outcome.",
+  "suites": [
+    {
+      "name": "agent-role-review / review",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52976690014/job/164025578027",
+      "commit": "eb3aab3d9e1c4e83d41228c41e8b428260a3b975",
+      "ref": "issue-166",
+      "date": "2026-12-31T13:53:51Z",
+      "notes": ""
+    },
+    {
+      "name": "agent-role-review / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52976690014/job/164025578298",
+      "commit": "eb3aab3d9e1c4e83d41228c41e8b428260a3b975",
+      "ref": "issue-166",
+      "date": "2026-12-31T13:53:38Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "scenarios-52951887094-1",
+  "title": "v1.15.0-heimdall.1 at 73af6a2",
+  "version": "v1.15.0-heimdall.1",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "73af6a27ac8341dac2583869ff2a10786d29a49c",
+  "date": "2026-12-31T15:42:39Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52951887094"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52951887094/job/163943306970",
+      "commit": "73af6a27ac8341dac2583869ff2a10786d29a49c",
+      "ref": "fix/nodeapi-cert-clock-step",
+      "date": "2026-12-31T10:56:03Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52951887094/job/163943433969",
+      "commit": "73af6a27ac8341dac2583869ff2a10786d29a49c",
+      "ref": "fix/nodeapi-cert-clock-step",
+      "date": "2026-12-31T12:05:21Z",
+      "notes": "Skipped packages have no test files."
+    },
+    {
+      "name": "scenarios / lifecycle.reboot-under-load",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52951887094/job/163974931422",
+      "commit": "73af6a27ac8341dac2583869ff2a10786d29a49c",
+      "ref": "fix/nodeapi-cert-clock-step",
+      "date": "2026-12-31T12:20:14Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / report",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52951887094/job/163981870180",
+      "commit": "73af6a27ac8341dac2583869ff2a10786d29a49c",
+      "ref": "fix/nodeapi-cert-clock-step",
+      "date": "2026-12-31T12:20:29Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [
+    {
+      "name": "lifecycle.reboot-under-load: Reboot every node in turn while the workloads run",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-52951887094-artifact-18329561611.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52951887094",
+      "notes": "Cluster: QEMU, ha-3cp-3w, 172.20.20.0/24. HeimdallOS v1.15.0-heimdall.1. Took 13m0s."
+    },
+    {
+      "name": "config.bad-patch-rollback",
+      "verdict": "not-run",
+      "recording": null,
+      "link": "https://github.com/HeimdallOS/heimdall/issues/121",
+      "notes": "Quarantined pending the linked issue; this is not a pass."
+    }
+  ],
+  "coverage": {
+    "percent": 0.19,
+    "link": null,
+    "verified_live": {
+      "percent": 0.19,
+      "covered": 6,
+      "total": 3100,
+      "notes": "inventory elements named in covers: of scenarios that passed on a live cluster"
+    }
+  }
+}

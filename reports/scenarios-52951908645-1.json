@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-52951908645-1",
+  "title": "main at 7543bd9",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "7543bd94c955eb63bbee78e8040e28d7279b2017",
+  "date": "2026-12-31T15:42:28Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52951908645"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52951908645/job/163943379526",
+      "commit": "7543bd94c955eb63bbee78e8040e28d7279b2017",
+      "ref": "fix/meta-deleted-tag",
+      "date": "2026-12-31T10:56:48Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52951908645/job/163943771596",
+      "commit": "7543bd94c955eb63bbee78e8040e28d7279b2017",
+      "ref": "fix/meta-deleted-tag",
+      "date": "2026-12-31T10:56:48Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / matrix.id",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52951908645/job/163943773159",
+      "commit": "7543bd94c955eb63bbee78e8040e28d7279b2017",
+      "ref": "fix/meta-deleted-tag",
+      "date": "2026-12-31T10:56:48Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52951908645/job/163943773774",
+      "commit": "7543bd94c955eb63bbee78e8040e28d7279b2017",
+      "ref": "fix/meta-deleted-tag",
+      "date": "2026-12-31T10:56:48Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

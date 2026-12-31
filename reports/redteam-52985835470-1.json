@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-52985835470-1",
+  "title": "main at 66b1292",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "66b1292e78051dac88aab78fa044383185e61794",
+  "date": "2026-12-31T15:43:23Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52985835470"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52985835470/job/164056005838",
+      "commit": "66b1292e78051dac88aab78fa044383185e61794",
+      "ref": "issue-150",
+      "date": "2026-12-31T14:56:04Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52985835470/job/164056008098",
+      "commit": "66b1292e78051dac88aab78fa044383185e61794",
+      "ref": "issue-150",
+      "date": "2026-12-31T14:55:53Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52985835470/job/164056008196",
+      "commit": "66b1292e78051dac88aab78fa044383185e61794",
+      "ref": "issue-150",
+      "date": "2026-12-31T14:55:53Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52985835470/job/164056009009",
+      "commit": "66b1292e78051dac88aab78fa044383185e61794",
+      "ref": "issue-150",
+      "date": "2026-12-31T14:55:53Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

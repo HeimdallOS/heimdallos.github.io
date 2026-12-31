@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-52989777409-1",
+  "title": "main at b39ad3b",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "b39ad3bf5e8ac4cfa480a68b2729cf5f63d2326f",
+  "date": "2026-12-31T15:43:03Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52989777409"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52989777409/job/164069160303",
+      "commit": "b39ad3bf5e8ac4cfa480a68b2729cf5f63d2326f",
+      "ref": "fix/upgrade-k8s-prune",
+      "date": "2026-12-31T15:22:31Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52989777409/job/164069162430",
+      "commit": "b39ad3bf5e8ac4cfa480a68b2729cf5f63d2326f",
+      "ref": "fix/upgrade-k8s-prune",
+      "date": "2026-12-31T15:22:09Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52989777409/job/164069163222",
+      "commit": "b39ad3bf5e8ac4cfa480a68b2729cf5f63d2326f",
+      "ref": "fix/upgrade-k8s-prune",
+      "date": "2026-12-31T15:22:09Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52989777409/job/164069163245",
+      "commit": "b39ad3bf5e8ac4cfa480a68b2729cf5f63d2326f",
+      "ref": "fix/upgrade-k8s-prune",
+      "date": "2026-12-31T15:22:09Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

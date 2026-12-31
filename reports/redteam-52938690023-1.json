@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-52938690023-1",
+  "title": "main at 5fd7ecb",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "5fd7ecb36aa9029f729846890eeb44214c558c8b",
+  "date": "2026-12-31T15:44:13Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52938690023"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52938690023/job/163899154858",
+      "commit": "5fd7ecb36aa9029f729846890eeb44214c558c8b",
+      "ref": "fix/rotate-ca-leftover-cas",
+      "date": "2026-12-31T09:24:51Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52938690023/job/163899157226",
+      "commit": "5fd7ecb36aa9029f729846890eeb44214c558c8b",
+      "ref": "fix/rotate-ca-leftover-cas",
+      "date": "2026-12-31T09:20:53Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52938690023/job/163899157567",
+      "commit": "5fd7ecb36aa9029f729846890eeb44214c558c8b",
+      "ref": "fix/rotate-ca-leftover-cas",
+      "date": "2026-12-31T09:20:53Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52938690023/job/163899159152",
+      "commit": "5fd7ecb36aa9029f729846890eeb44214c558c8b",
+      "ref": "fix/rotate-ca-leftover-cas",
+      "date": "2026-12-31T09:20:53Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
