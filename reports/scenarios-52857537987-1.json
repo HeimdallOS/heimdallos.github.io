@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "scenarios-52857537987-1",
+  "title": "v1.15.0-heimdall.1 at 584f63a",
+  "version": "v1.15.0-heimdall.1",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "584f63a4cbec918f358ecd8b5a0e1ace49957b52",
+  "date": "2026-12-31T07:13:23Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52857537987"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52857537987/job/163630534208",
+      "commit": "584f63a4cbec918f358ecd8b5a0e1ace49957b52",
+      "ref": "verification/lifecycle-models",
+      "date": "2026-12-30T23:00:36Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52857537987/job/163631977040",
+      "commit": "584f63a4cbec918f358ecd8b5a0e1ace49957b52",
+      "ref": "verification/lifecycle-models",
+      "date": "2026-12-30T23:31:24Z",
+      "notes": "Skipped packages have no test files."
+    },
+    {
+      "name": "scenarios / lifecycle.reboot-under-load",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52857537987/job/163647529772",
+      "commit": "584f63a4cbec918f358ecd8b5a0e1ace49957b52",
+      "ref": "verification/lifecycle-models",
+      "date": "2026-12-31T00:21:50Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / report",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52857537987/job/163671765672",
+      "commit": "584f63a4cbec918f358ecd8b5a0e1ace49957b52",
+      "ref": "verification/lifecycle-models",
+      "date": "2026-12-31T00:22:09Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [
+    {
+      "name": "lifecycle.reboot-under-load: Reboot every node in turn while the workloads run",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-52857537987-artifact-18290301256.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52857537987",
+      "notes": "Cluster: QEMU, ha-3cp-3w, 172.20.20.0/24. HeimdallOS v1.15.0-heimdall.1. Took 23m0s."
+    },
+    {
+      "name": "config.bad-patch-rollback",
+      "verdict": "not-run",
+      "recording": null,
+      "link": "https://github.com/HeimdallOS/heimdall/issues/121",
+      "notes": "Quarantined pending the linked issue; this is not a pass."
+    }
+  ],
+  "coverage": {
+    "percent": 0.19,
+    "link": null,
+    "verified_live": {
+      "percent": 0.19,
+      "covered": 6,
+      "total": 3100,
+      "notes": "inventory elements named in covers: of scenarios that passed on a live cluster"
+    }
+  }
+}
