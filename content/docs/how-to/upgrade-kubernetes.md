@@ -9,6 +9,8 @@ The Kubernetes version is independent of the HeimdallOS version. Upgrading one d
 
 This page was recorded on 11 December 2026 on a cluster of three control plane nodes and one worker, running HeimdallOS v1.15.0-dev.8 and Kubernetes v1.37.1, which we upgraded to v1.37.4. A small web service ran during the upgrade, and a script on the host asked it for a page once a second.
 
+[Objects without a manifest](#objects-without-a-manifest) was recorded on 31 December 2026 on another cluster, with one control plane node (`172.20.1.2`) and one worker. It needs [HeimdallOS/heimdall#261](https://github.com/HeimdallOS/heimdall/pull/261) and ran with the test build `v1.15.0-e2e.366` of that pull request ([run](https://github.com/HeimdallOS/heimdall/actions/runs/53040987162)).
+
 ## Before you start
 
 You need `talosctl` and a `talosconfig` with the `os:admin` role, and the target version must be one that your HeimdallOS version supports; the command checks this for every node before it changes anything. Read the Kubernetes release notes of the target version, in particular the list of removed APIs when you move to a new minor version.
@@ -132,6 +134,90 @@ $ ~/day2/probe-summary.sh
 attempts: 464, answered: 464, failed: 0
 ```
 
+## Objects without a manifest
+
+The last step of an upgrade applies the manifests of the node you name with `-n`. These are the bootstrap manifests and the ones you added with [KubeInlineManifestConfig](/docs/reference/configuration/kubernetes/kubeinlinemanifestconfig/) or [KubeExternalManifestConfig](/docs/reference/configuration/kubernetes/kubeexternalmanifestconfig/). The same step deletes an object that an earlier upgrade or the bootstrap created and that is in no manifest any more.
+
+So you delete such an object by removing its manifest from the configuration of every control plane node and running `upgrade-k8s` again. The version can stay the same:
+
+```console
+$ cat dashboards-off.yaml
+apiVersion: v1alpha1
+kind: KubeExternalManifestConfig
+name: dashboards
+$patch: delete
+$ talosctl -n 172.20.1.2 patch machineconfig --patch @dashboards-off.yaml
+patched MachineConfigs.config.talos.dev/v1alpha1 at the node 172.20.1.2
+Applied configuration without a reboot
+$ talosctl -n 172.20.1.2 upgrade-k8s --to 1.38.0 | grep -vE 'skipped|unchanged'
+...
+updating manifests
+ < deleted ConfigMap/default/dashboards
+...
+$ kubectl get configmap dashboards
+Error from server (NotFound): configmaps "dashboards" not found
+```
+
+![Removing a manifest from the configuration and deleting its object with upgrade-k8s](removed-manifest.gif)
+
+Recording: [removed-manifest.cast](removed-manifest.cast).
+
+### When a manifest was not downloaded
+
+The node downloads a manifest from a URL again after every boot. If the server does not answer, the node has no manifest, although you did not remove it. `talosctl` notices this and stops before it changes anything:
+
+```console
+$ cat dashboards.yaml
+apiVersion: v1alpha1
+kind: KubeExternalManifestConfig
+name: dashboards
+url: http://172.20.1.1:8099/dashboards.yaml
+$ talosctl -n 172.20.1.2 upgrade-k8s --to 1.38.0
+automatically detected the lowest Kubernetes version 1.38.0
+discovered controlplane nodes ["172.20.1.2"]
+discovered worker nodes ["172.20.1.3"]
+> "172.20.1.2": Talos version 1.15.0-e2e.366 is compatible with Kubernetes version 1.38.0
+> "172.20.1.3": Talos version 1.15.0-e2e.366 is compatible with Kubernetes version 1.38.0
+node "172.20.1.2": the sync deletes the objects which are not in a manifest of this node, and it does not have all manifests:
+  "dashboards" is not there
+see "talosctl logs controller-runtime" for the reason, then make the URL work or remove the manifest from the machine configuration, or delete nothing with --manifests-no-prune
+```
+
+The log of the node has the reason. Here nothing listens on that port:
+
+```console
+$ talosctl -n 172.20.1.2 logs controller-runtime | grep 'error downloading' | tail -n 1
+172.20.1.2: 2026-12-31T22:57:03.585Z ERROR controller failed {"component": "controller-runtime", "controller": "k8s.ExtraManifestController", "error": "1 error occurred:\n\t* error downloading \"http://172.20.1.1:8099/dashboards.yaml\": Get \"http://172.20.1.1:8099/dashboards.yaml\": dial tcp 172.20.1.1:8099: connect: connection refused\n\n"}
+```
+
+There are three ways to go on:
+
+- Make the URL work. The node keeps trying, so wait until the errors in the log stop and run the command again.
+- Remove the manifest from the configuration, as shown above, if you do not need its objects any more.
+- Add `--manifests-no-prune`. This run then deletes nothing, not even the objects of a manifest you removed on purpose.
+
+A dry run does not stop. It prints the same text as a warning, and the plan at the end shows what would be lost:
+
+```console
+$ talosctl -n 172.20.1.2 upgrade-k8s --to 1.38.0 --dry-run | grep -v unchanged
+...
+WARNING: without --dry-run the sync stops here: node "172.20.1.2": the sync deletes the objects which are not in a manifest of this node, and it does not have all manifests:
+  "dashboards" is not there
+...
+updating manifests (dry run)
+ < Pruned ConfigMap/default/dashboards
+...
+$ kubectl get configmap dashboards
+NAME         DATA   AGE
+dashboards   1      2m10s
+```
+
+A `talosctl` without this check deletes the object in the real run and says so only in its output.
+
+![upgrade-k8s stops because a manifest was not downloaded, and the dry run shows what it would delete](missing-manifest.gif)
+
+Recording: [missing-manifest.cast](missing-manifest.cast).
+
 ## Undo the upgrade
 
 Run `talosctl upgrade-k8s` again with the old version as the target, for example `--to 1.37.1`. Within one minor version this works the same way as an upgrade. Going back to an older minor version is not supported by Kubernetes once the API servers have written objects in a newer format, so restore from an [etcd snapshot](/docs/how-to/back-up-and-restore-etcd/) taken before the upgrade if you have to undo a minor upgrade.
@@ -143,6 +229,9 @@ The command stops at `waiting, config version mismatch`
 
 The command reports that the version is not compatible
 : The HeimdallOS version on that node does not support the target Kubernetes version. Upgrade HeimdallOS first, then run `upgrade-k8s` again.
+
+The command says that the node `does not have all manifests`
+: The node could not download a manifest from a URL. See [When a manifest was not downloaded](#when-a-manifest-was-not-downloaded).
 
 The upgrade stopped in the middle
 : It is safe to run the same command again. It does not patch a node whose component already runs the target image, so it continues with the components and nodes that are left. We did not interrupt an upgrade in our run.
