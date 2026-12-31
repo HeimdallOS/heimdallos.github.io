@@ -86,6 +86,8 @@ sections:
     - title: Rotate certificates
       path: how-to/rotate-certificates.md
       in_progress: docs/day-2-operations
+    - title: Verify nodes from a pod
+      path: how-to/publish-machine-ca.md
     - title: System extensions
       path: how-to/system-extensions.md
     - title: The HeimdallOS kernel candidate
@@ -120,6 +122,8 @@ sections:
       path: how-to/network-diagnostics.md
     - title: Manage nodes with kubectl
       path: how-to/manage-nodes-with-kubectl.md
+    - title: Serve node metrics to Prometheus
+      path: how-to/node-metrics.md
     - title: Logs and monitoring
       path: how-to/logs-and-monitoring.md
     - title: Troubleshooting
