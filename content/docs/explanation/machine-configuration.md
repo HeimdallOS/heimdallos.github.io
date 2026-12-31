@@ -69,7 +69,7 @@ There are three ways to change a node's configuration, and they all end in the s
 
 `talosctl edit machineconfig` opens the current configuration in an editor and sends what you save.
 
-`talosctl patch` and `apply-config --config-patch` accept two kinds of patches. A strategic merge patch is a set of documents in the same format as the configuration. The patcher matches each patch document to a document in the configuration by `apiVersion`, `kind` and `name`. If a match exists, the patch is merged into the document: a field with a single value, such as a port or a flag, is replaced, a map is merged key by key, and a list is appended to, so a patch that lists one new host name adds it to the names already there. A few list fields are replaced as a whole instead, for example the pod and service subnets in [KubeNetworkConfig](/docs/reference/configuration/kubernetes/kubenetworkconfig/) and the search domains in [ResolverConfig](/docs/reference/configuration/network/resolverconfig/), because appending to them would produce a configuration that makes no sense. If there is no match, the patch document is added as a new document. To remove a document, write its header and the line `$patch: delete`:
+`talosctl patch` and `apply-config --config-patch` accept two kinds of patches. A strategic merge patch is a set of documents in the same format as the configuration. The patcher matches each patch document to a document in the configuration by `apiVersion`, `kind` and `name`. If a match exists, the patch is merged into the document: a field with a single value, such as a port or a flag, is replaced, a map is merged key by key, and a list is appended to, so a patch that lists one new host name adds it to the names already there. A few list fields are replaced as a whole instead, for example the pod and service subnets in [KubeNetworkConfig](/docs/reference/configuration/kubernetes/kubenetworkconfig/) and the search domains in [ResolverConfig](/docs/reference/configuration/network/resolverconfig/), because appending to them would produce a configuration that makes no sense. A patch can also ask for this itself: with `$patch: replace` as the first item it [replaces the list](/docs/how-to/patch-and-apply/#replace-or-clear-a-list). If there is no match, the patch document is added as a new document. To remove a document, write its header and the line `$patch: delete`:
 
 ```yaml
 apiVersion: v1alpha1
@@ -78,7 +78,7 @@ name: 10.5.0.1
 $patch: delete
 ```
 
-A JSON patch (RFC 6902) is a list of operations such as `add`, `replace` and `remove` with a path. It only works on the `v1alpha1` document, so it is useful for its fields, such as `machine.certSANs`, and not for the other documents.
+A JSON patch (RFC 6902) is a list of operations such as `add`, `replace` and `remove` with a path. It changes one document, which it [selects by kind and name](/docs/how-to/patch-and-apply/#change-one-document-with-a-json-patch). Without a target it works only on a configuration that consists of the `v1alpha1` document alone.
 
 ## What the node does with a change
 
