@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-53000189954-1",
+  "title": "main at 078f18e",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "078f18e82c6d5c04d900a1f786d20b15660f9c16",
+  "date": "2026-12-31T22:11:03Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53000189954"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53000189954/job/164104157077",
+      "commit": "078f18e82c6d5c04d900a1f786d20b15660f9c16",
+      "ref": "fix/control-plane-one-by-one",
+      "date": "2026-12-31T16:32:11Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53000189954/job/164104159595",
+      "commit": "078f18e82c6d5c04d900a1f786d20b15660f9c16",
+      "ref": "fix/control-plane-one-by-one",
+      "date": "2026-12-31T16:31:59Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53000189954/job/164104160233",
+      "commit": "078f18e82c6d5c04d900a1f786d20b15660f9c16",
+      "ref": "fix/control-plane-one-by-one",
+      "date": "2026-12-31T16:32:00Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53000189954/job/164104160930",
+      "commit": "078f18e82c6d5c04d900a1f786d20b15660f9c16",
+      "ref": "fix/control-plane-one-by-one",
+      "date": "2026-12-31T16:32:00Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

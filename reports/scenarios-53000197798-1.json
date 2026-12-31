@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "scenarios-53000197798-1",
+  "title": "v1.15.0-heimdall.4 at fb604ac",
+  "version": "v1.15.0-heimdall.4",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "fb604acac65eb36859bd96da515fecec71d8860e",
+  "date": "2026-12-31T22:09:44Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53000197798"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53000197798/job/164104190656",
+      "commit": "fb604acac65eb36859bd96da515fecec71d8860e",
+      "ref": "trial/control-plane-at-once-before",
+      "date": "2026-12-31T16:32:18Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53000197798/job/164104316682",
+      "commit": "fb604acac65eb36859bd96da515fecec71d8860e",
+      "ref": "trial/control-plane-at-once-before",
+      "date": "2026-12-31T18:26:03Z",
+      "notes": "Skipped packages have no test files."
+    },
+    {
+      "name": "scenarios / upgrade.control-plane-at-once",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53000197798/job/164159715040",
+      "commit": "fb604acac65eb36859bd96da515fecec71d8860e",
+      "ref": "trial/control-plane-at-once-before",
+      "date": "2026-12-31T21:34:23Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / report",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53000197798/job/164243217823",
+      "commit": "fb604acac65eb36859bd96da515fecec71d8860e",
+      "ref": "trial/control-plane-at-once-before",
+      "date": "2026-12-31T21:34:40Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [
+    {
+      "name": "upgrade.control-plane-at-once: Upgrade and reboot all control plane nodes with one command each",
+      "verdict": "fail",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-53000197798-artifact-18360518743.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53000197798",
+      "notes": "Cluster: QEMU, ha-3cp-1w, 172.20.20.0/24. HeimdallOS v1.15.0-heimdall.4. Took 18m0s. invariant api.available >= 99% does not hold: 61.59% of 578 requests succeeded outside expected outages; longest failure 168s; first error: cp-1: an error on the server (\"[+]ping ok\\n[+]log ok\\n[+]etcd ok\\n[+]etcd-readiness ok\\n[+]informer-sync ok\\n[+]poststarthook/start-apiserver-admission-initializer ok\\n[+]poststarthook/generic-apiserver-start-informers ok\\n[+]poststarthook/priority-and-fairness-config-consumer ok\\n[+]poststarthook/priority-and-fairness-filter ok\\n[+]poststarthook/storage-object-count-tracker-hook ok\\n[+]poststarthook/start-apiextensions-informers ok\\n[+]poststarthook/start-apiextensions-controllers ok\\n[+]poststarthook/crd-informer-synced ok\\n[+]poststarthook/start-system-namespaces-controller ok\\n[+]poststarthook/peer-endpoint-reconciler-controller ok\\n[+]poststarthook/start-cluster-authentication-info-controller ok\\n[+]poststarthook/start-kube-apiserver-identity-lease-controller ok\\n[+]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok\\n[+]poststarthook/storage-readiness ok\\n[+]poststarthook/start-legacy-token-tracking-controller ok\\n[+]poststarthook/start-service-ip-repair-controllers ok\\n[+]poststarthook/rbac/bootstrap-roles ok\\n[+]poststarthook/scheduling/bootstrap-system-priority-classes ok\\n[+]poststarthook/priority-and-fairness-config-producer ok\\n[+]poststarthook/bootstrap-controller ok\\n[+]poststarthook/start-kubernetes-service-cidr-controller ok\\n[+]poststarthook/aggregator-reload-proxy-client-cert ok\\n[+]poststarthook/start-kube-aggregator-informers ok\\n[+]poststarthook/apiservice-status-local-available-controller ok\\n[+]poststarthook/apiservice-status-remote-available-controller ok\\n[+]poststarthook/apiservice-registration-controller ok\\n[+]poststarthook/apiservice-discovery-controller ok\\n[+]poststarthook/kube-apiserver-autoregistration ok\\n[+]autoregister-completion ok\\n[+]poststarthook/apiservice-openapi-controller ok\\n[+]poststarthook/apiservice-openapiv3-controller ok\\n[-]shutdown failed: reason withheld\\nreadyz check failed\") has prevented the request from succeeding invariant etcd.writes-max-gap <= 30s does not hold: the longest time without an acknowledged write, outside expected outages, was 2m45.8s"
+    },
+    {
+      "name": "config.bad-patch-rollback",
+      "verdict": "not-run",
+      "recording": null,
+      "link": "https://github.com/HeimdallOS/heimdall/issues/121",
+      "notes": "Quarantined pending the linked issue; this is not a pass."
+    }
+  ],
+  "coverage": {
+    "percent": 0,
+    "link": null,
+    "verified_live": {
+      "percent": 0,
+      "covered": 0,
+      "total": 3100,
+      "notes": "inventory elements named in covers: of scenarios that passed on a live cluster"
+    }
+  }
+}

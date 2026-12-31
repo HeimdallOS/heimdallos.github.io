@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-53040862179-1",
+  "title": "main at 02cfb71",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "02cfb713de4c1b654caa66528b2e6ff7078222e7",
+  "date": "2026-12-31T22:10:09Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53040862179"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53040862179/job/164239680487",
+      "commit": "02cfb713de4c1b654caa66528b2e6ff7078222e7",
+      "ref": "fix/manifest-inventory",
+      "date": "2026-12-31T21:26:07Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53040862179/job/164239682512",
+      "commit": "02cfb713de4c1b654caa66528b2e6ff7078222e7",
+      "ref": "fix/manifest-inventory",
+      "date": "2026-12-31T21:25:51Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53040862179/job/164239682522",
+      "commit": "02cfb713de4c1b654caa66528b2e6ff7078222e7",
+      "ref": "fix/manifest-inventory",
+      "date": "2026-12-31T21:25:51Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53040862179/job/164239684372",
+      "commit": "02cfb713de4c1b654caa66528b2e6ff7078222e7",
+      "ref": "fix/manifest-inventory",
+      "date": "2026-12-31T21:25:51Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "agent-role-review-53021717842-1",
+  "title": "main at da7cb33",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "da7cb3335b63164ff7d612bc3c9ac6af70a6f8bb",
+  "date": "2026-12-31T22:12:06Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53021717842"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. This is advisory workflow evidence. A green job may have skipped the agent; read its PR comment for the review outcome.",
+  "suites": [
+    {
+      "name": "agent-role-review / review",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53021717842/job/164176300290",
+      "commit": "da7cb3335b63164ff7d612bc3c9ac6af70a6f8bb",
+      "ref": "fix/flaky-unit-tests",
+      "date": "2026-12-31T19:01:53Z",
+      "notes": ""
+    },
+    {
+      "name": "agent-role-review / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53021717842/job/164176300703",
+      "commit": "da7cb3335b63164ff7d612bc3c9ac6af70a6f8bb",
+      "ref": "fix/flaky-unit-tests",
+      "date": "2026-12-31T19:01:47Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-53015201917-1",
+  "title": "main at a136e4c",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "a136e4ca10a4309e30726df85c836fe84ad90cdc",
+  "date": "2026-12-31T22:10:58Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53015201917"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53015201917/job/164154555457",
+      "commit": "a136e4ca10a4309e30726df85c836fe84ad90cdc",
+      "ref": "feat/machine-ca-trust-bundle",
+      "date": "2026-12-31T18:15:29Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53015201917/job/164154558269",
+      "commit": "a136e4ca10a4309e30726df85c836fe84ad90cdc",
+      "ref": "feat/machine-ca-trust-bundle",
+      "date": "2026-12-31T18:15:17Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53015201917/job/164154558795",
+      "commit": "a136e4ca10a4309e30726df85c836fe84ad90cdc",
+      "ref": "feat/machine-ca-trust-bundle",
+      "date": "2026-12-31T18:15:17Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53015201917/job/164154559287",
+      "commit": "a136e4ca10a4309e30726df85c836fe84ad90cdc",
+      "ref": "feat/machine-ca-trust-bundle",
+      "date": "2026-12-31T18:15:17Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
