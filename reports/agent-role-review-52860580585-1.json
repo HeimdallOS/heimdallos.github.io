@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "agent-role-review-52860580585-1",
+  "title": "main at 4730753",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "47307530e63fd870a7ba3b3c7ad5a4a9442dd955",
+  "date": "2026-12-31T00:00:31Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52860580585"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. This is advisory workflow evidence. A green job may have skipped the agent; read its PR comment for the review outcome.",
+  "suites": [
+    {
+      "name": "agent-role-review / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52860580585/job/163640773709",
+      "commit": "47307530e63fd870a7ba3b3c7ad5a4a9442dd955",
+      "ref": "feat/machine-ca-trust-bundle",
+      "date": "2026-12-30T23:18:06Z",
+      "notes": ""
+    },
+    {
+      "name": "agent-role-review / review",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52860580585/job/163640774508",
+      "commit": "47307530e63fd870a7ba3b3c7ad5a4a9442dd955",
+      "ref": "feat/machine-ca-trust-bundle",
+      "date": "2026-12-30T23:18:07Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

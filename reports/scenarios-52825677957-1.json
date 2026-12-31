@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-52825677957-1",
+  "title": "main at 7ec2a42",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "7ec2a421b5c644dccc364f51e0ea8b76c9bd5dfb",
+  "date": "2026-12-30T23:59:08Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52825677957"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52825677957/job/163522314244",
+      "commit": "7ec2a421b5c644dccc364f51e0ea8b76c9bd5dfb",
+      "ref": "feat/cozystack-catalog",
+      "date": "2026-12-30T19:40:50Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52825677957/job/163522425431",
+      "commit": "7ec2a421b5c644dccc364f51e0ea8b76c9bd5dfb",
+      "ref": "feat/cozystack-catalog",
+      "date": "2026-12-30T19:40:50Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / matrix.id",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52825677957/job/163522426385",
+      "commit": "7ec2a421b5c644dccc364f51e0ea8b76c9bd5dfb",
+      "ref": "feat/cozystack-catalog",
+      "date": "2026-12-30T19:40:51Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52825677957/job/163522426787",
+      "commit": "7ec2a421b5c644dccc364f51e0ea8b76c9bd5dfb",
+      "ref": "feat/cozystack-catalog",
+      "date": "2026-12-30T19:40:51Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

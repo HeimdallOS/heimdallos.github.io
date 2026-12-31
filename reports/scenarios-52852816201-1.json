@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-52852816201-1",
+  "title": "main at 3a7b291",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "3a7b2916239b222729e6e551633d213d1254d5cc",
+  "date": "2026-12-30T23:58:36Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52852816201"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52852816201/job/163614468109",
+      "commit": "3a7b2916239b222729e6e551633d213d1254d5cc",
+      "ref": "fix/rotate-ca-talosconfig",
+      "date": "2026-12-30T22:26:34Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52852816201/job/163614588256",
+      "commit": "3a7b2916239b222729e6e551633d213d1254d5cc",
+      "ref": "fix/rotate-ca-talosconfig",
+      "date": "2026-12-30T22:26:35Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / matrix.id",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52852816201/job/163614589116",
+      "commit": "3a7b2916239b222729e6e551633d213d1254d5cc",
+      "ref": "fix/rotate-ca-talosconfig",
+      "date": "2026-12-30T22:26:35Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52852816201/job/163614590981",
+      "commit": "3a7b2916239b222729e6e551633d213d1254d5cc",
+      "ref": "fix/rotate-ca-talosconfig",
+      "date": "2026-12-30T22:26:35Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
