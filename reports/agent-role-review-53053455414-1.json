@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "agent-role-review-53053455414-1",
+  "title": "main at 7f7d5d9",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "7f7d5d98d9c155d0592a77d0778ebf3a05a781d2",
+  "date": "2027-01-01T03:12:00Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53053455414"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. This is advisory workflow evidence. A green job may have skipped the agent; read its PR comment for the review outcome.",
+  "suites": [
+    {
+      "name": "agent-role-review / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53053455414/job/164281093943",
+      "commit": "7f7d5d98d9c155d0592a77d0778ebf3a05a781d2",
+      "ref": "fix/upgrade-k8s-prune",
+      "date": "2026-12-31T23:10:59Z",
+      "notes": ""
+    },
+    {
+      "name": "agent-role-review / review",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53053455414/job/164281094287",
+      "commit": "7f7d5d98d9c155d0592a77d0778ebf3a05a781d2",
+      "ref": "fix/upgrade-k8s-prune",
+      "date": "2026-12-31T23:10:44Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

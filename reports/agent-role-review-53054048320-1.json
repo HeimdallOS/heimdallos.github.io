@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "agent-role-review-53054048320-1",
+  "title": "main at 38c46fd",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "38c46fdd7b8dee8b1ba50156b331b8fea742b9f6",
+  "date": "2027-01-01T03:11:48Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53054048320"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. This is advisory workflow evidence. A green job may have skipped the agent; read its PR comment for the review outcome.",
+  "suites": [
+    {
+      "name": "agent-role-review / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53054048320/job/164283029708",
+      "commit": "38c46fdd7b8dee8b1ba50156b331b8fea742b9f6",
+      "ref": "feat/nodeapi-reboot-quorum",
+      "date": "2026-12-31T23:17:49Z",
+      "notes": ""
+    },
+    {
+      "name": "agent-role-review / review",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53054048320/job/164283029955",
+      "commit": "38c46fdd7b8dee8b1ba50156b331b8fea742b9f6",
+      "ref": "feat/nodeapi-reboot-quorum",
+      "date": "2026-12-31T23:20:17Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

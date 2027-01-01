@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-53053471925-1",
+  "title": "main at c9231fc",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "c9231fc2569742cef6e001ad083e780d66fb2fe2",
+  "date": "2027-01-01T03:10:09Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53053471925"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53053471925/job/164281149211",
+      "commit": "c9231fc2569742cef6e001ad083e780d66fb2fe2",
+      "ref": "fix/catalog-e2e-wait-for-api",
+      "date": "2026-12-31T23:16:06Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53053471925/job/164283206411",
+      "commit": "c9231fc2569742cef6e001ad083e780d66fb2fe2",
+      "ref": "fix/catalog-e2e-wait-for-api",
+      "date": "2026-12-31T23:16:06Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / matrix.id",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53053471925/job/164283206703",
+      "commit": "c9231fc2569742cef6e001ad083e780d66fb2fe2",
+      "ref": "fix/catalog-e2e-wait-for-api",
+      "date": "2026-12-31T23:16:06Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53053471925/job/164283207309",
+      "commit": "c9231fc2569742cef6e001ad083e780d66fb2fe2",
+      "ref": "fix/catalog-e2e-wait-for-api",
+      "date": "2026-12-31T23:16:07Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

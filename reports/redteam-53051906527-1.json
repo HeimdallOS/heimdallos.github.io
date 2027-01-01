@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-53051906527-1",
+  "title": "main at af781dd",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "af781dd614d5337c378a3dc21df428d3eec27626",
+  "date": "2027-01-01T03:11:24Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53051906527"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53051906527/job/164276093808",
+      "commit": "af781dd614d5337c378a3dc21df428d3eec27626",
+      "ref": "feat/nodeapi-reboot-quorum",
+      "date": "2026-12-31T22:57:28Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53051906527/job/164276095358",
+      "commit": "af781dd614d5337c378a3dc21df428d3eec27626",
+      "ref": "feat/nodeapi-reboot-quorum",
+      "date": "2026-12-31T22:57:19Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53051906527/job/164276095499",
+      "commit": "af781dd614d5337c378a3dc21df428d3eec27626",
+      "ref": "feat/nodeapi-reboot-quorum",
+      "date": "2026-12-31T22:57:19Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53051906527/job/164276095989",
+      "commit": "af781dd614d5337c378a3dc21df428d3eec27626",
+      "ref": "feat/nodeapi-reboot-quorum",
+      "date": "2026-12-31T22:57:19Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
