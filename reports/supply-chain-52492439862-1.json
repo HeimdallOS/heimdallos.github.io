@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "id": "supply-chain-52492439862-1",
+  "title": "release \u2014 attempt 1",
+  "version": "chore/upstream-v1.15.0",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "c32fdcfc2a8ad5509cdca0f78753e2038cb0867f",
+  "date": "2026-12-29T13:59:13Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52492439862"
+  ],
+  "notes": "Results belong to this workflow attempt. The version group is its source ref; a failed preparation is not a completed scan or release.",
+  "suites": [
+    {
+      "name": "release / build-test-publish",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52492439862/job/162393708865",
+      "commit": "c32fdcfc2a8ad5509cdca0f78753e2038cb0867f",
+      "ref": "chore/upstream-v1.15.0",
+      "date": "2026-12-29T10:14:40Z",
+      "notes": ""
+    },
+    {
+      "name": "release / release",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52492439862/job/162415307462",
+      "commit": "c32fdcfc2a8ad5509cdca0f78753e2038cb0867f",
+      "ref": "chore/upstream-v1.15.0",
+      "date": "2026-12-29T10:14:41Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "heimdall-amd64.grype.json",
+      "status": "passed",
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "fixable HIGH/CRITICAL findings",
+      "link": "/reports/evidence/supply-chain-52492439862-1/release-security-evidence.zip",
+      "notes": "After applicable VEX; other severities remain in the raw evidence."
+    },
+    {
+      "name": "heimdall-amd64.trivy.json",
+      "status": "passed",
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "fixable HIGH/CRITICAL findings",
+      "link": "/reports/evidence/supply-chain-52492439862-1/release-security-evidence.zip",
+      "notes": "After applicable VEX; other severities remain in the raw evidence."
+    },
+    {
+      "name": "imager-linux-amd64-529049c15a56e44c4b651a004a92f98c855d7feaebac6430d796989ff7e1f4e1.grype.json",
+      "status": "passed",
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "fixable HIGH/CRITICAL findings",
+      "link": "/reports/evidence/supply-chain-52492439862-1/release-security-evidence.zip",
+      "notes": "After applicable VEX; other severities remain in the raw evidence."
+    },
+    {
+      "name": "imager-linux-amd64-529049c15a56e44c4b651a004a92f98c855d7feaebac6430d796989ff7e1f4e1.trivy.json",
+      "status": "passed",
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "fixable HIGH/CRITICAL findings",
+      "link": "/reports/evidence/supply-chain-52492439862-1/release-security-evidence.zip",
+      "notes": "After applicable VEX; other severities remain in the raw evidence."
+    },
+    {
+      "name": "installer-base-linux-amd64-12e4a9c90c9410280d1b8162a0e8ea18b1af905f8628d47cd3b27156beaa813c.grype.json",
+      "status": "passed",
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "fixable HIGH/CRITICAL findings",
+      "link": "/reports/evidence/supply-chain-52492439862-1/release-security-evidence.zip",
+      "notes": "After applicable VEX; other severities remain in the raw evidence."
+    },
+    {
+      "name": "installer-base-linux-amd64-12e4a9c90c9410280d1b8162a0e8ea18b1af905f8628d47cd3b27156beaa813c.trivy.json",
+      "status": "passed",
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "fixable HIGH/CRITICAL findings",
+      "link": "/reports/evidence/supply-chain-52492439862-1/release-security-evidence.zip",
+      "notes": "After applicable VEX; other severities remain in the raw evidence."
+    },
+    {
+      "name": "installer-linux-amd64-90607558db88d9bafacc83878c79d65e20fc27ee06158fe2156fb6dbed141c91.grype.json",
+      "status": "passed",
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "fixable HIGH/CRITICAL findings",
+      "link": "/reports/evidence/supply-chain-52492439862-1/release-security-evidence.zip",
+      "notes": "After applicable VEX; other severities remain in the raw evidence."
+    },
+    {
+      "name": "installer-linux-amd64-90607558db88d9bafacc83878c79d65e20fc27ee06158fe2156fb6dbed141c91.trivy.json",
+      "status": "passed",
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "fixable HIGH/CRITICAL findings",
+      "link": "/reports/evidence/supply-chain-52492439862-1/release-security-evidence.zip",
+      "notes": "After applicable VEX; other severities remain in the raw evidence."
+    }
+  ],
+  "evidence": [
+    {
+      "name": "release-security-evidence",
+      "link": "/reports/evidence/supply-chain-52492439862-1/release-security-evidence.zip"
+    }
+  ],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

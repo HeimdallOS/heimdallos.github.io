@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "supply-chain-52488752460-1",
+  "title": "release \u2014 attempt 1",
+  "version": "deps/pkgs-v1.15.0-11",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "10a9c5170880d0716dd7ff52bfed11e1ea33ff83",
+  "date": "2026-12-29T13:59:17Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52488752460"
+  ],
+  "notes": "Results belong to this workflow attempt. The version group is its source ref; a failed preparation is not a completed scan or release. No current-attempt scanner/comparison artifact was available; no scanner or reproducibility verdict is inferred.",
+  "suites": [
+    {
+      "name": "release / build-test-publish",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52488752460/job/162381286421",
+      "commit": "10a9c5170880d0716dd7ff52bfed11e1ea33ff83",
+      "ref": "deps/pkgs-v1.15.0-11",
+      "date": "2026-12-29T09:25:36Z",
+      "notes": ""
+    },
+    {
+      "name": "release / release",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52488752460/job/162388257338",
+      "commit": "10a9c5170880d0716dd7ff52bfed11e1ea33ff83",
+      "ref": "deps/pkgs-v1.15.0-11",
+      "date": "2026-12-29T09:25:36Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
