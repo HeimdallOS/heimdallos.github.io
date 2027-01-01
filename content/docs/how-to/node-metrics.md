@@ -16,6 +16,23 @@ You need `talosctl` with an `os:admin` `talosconfig`, and `kubectl`. Port 9100 m
 
 Find out two subnets: the pod subnet of the cluster, which is `10.244.0.0/16` by default, and the subnet of the nodes.
 
+If the nodes use the ingress firewall of HeimdallOS, that is, a [NetworkDefaultActionConfig](/docs/reference/configuration/network/networkdefaultactionconfig/) with `ingress: block`, the firewall drops connections to port 9100 before they reach `metricsd`. HeimdallOS does not open the port by itself, so add a [NetworkRuleConfig](/docs/reference/configuration/network/networkruleconfig/) for the same subnets together with the document below:
+
+```yaml
+apiVersion: v1alpha1
+kind: NetworkRuleConfig
+name: ingress-node-metrics
+portSelector:
+  ports:
+    - 9100
+  protocol: tcp
+ingress:
+  - subnet: 10.244.0.0/16
+  - subnet: 172.20.1.0/24
+```
+
+Our cluster had no ingress firewall, so the recordings on this page do not include this rule.
+
 ## Turn the metrics on
 
 Write the document to a file. `[::]:9100` listens on all IPv4 and IPv6 addresses of the node:
@@ -103,6 +120,17 @@ scrape_configs:
         replacement: ${1}:9100
 ```
 
+The relabeling rule appends `:9100` to the address, which works for an IPv4 address. An IPv6 address needs square brackets, because `fd00::5:9100` is not a valid address with a port. If your nodes have IPv6 InternalIP addresses, add a second rule after the first one. It matches only addresses with a colon and puts them in brackets, so `fd00::5` becomes `[fd00::5]:9100`:
+
+```yaml
+      - source_labels: [__meta_kubernetes_node_address_InternalIP]
+        regex: (.*:.*)
+        target_label: __address__
+        replacement: '[${1}]:9100'
+```
+
+Our nodes had IPv4 addresses, so the recording uses the first rule alone. We checked both rules with the relabeling code of Prometheus v0.317.0: they turn `172.20.1.5` into `172.20.1.5:9100` and `fd00:10:5::5` into `[fd00:10:5::5]:9100`.
+
 The whole file also holds the service account, the cluster role and a small Deployment for a test. We created the namespace `monitoring`, applied the file and asked Prometheus for the state of its targets a minute later:
 
 ```console
@@ -168,5 +196,11 @@ Recording: [metrics-off.cast](metrics-off.cast).
 
 The node rejects the document because of the port
 : `metricsd` runs without privileges, so it cannot use ports below 1024.
+
+The node rejects the document with `listenAddresses: 0.0.0.0:9100 and [::]:9100 overlap, [::]:9100 alone serves all IPv4 and IPv6 addresses`
+: `[::]` and `0.0.0.0` both stand for every IPv4 and IPv6 address of the node, so the server cannot listen on another address with the same port next to one of them. Keep only `[::]:9100`, or list specific addresses without `[::]` and `0.0.0.0`. The message names the two addresses from your document.
+
+Connections time out instead of being reset
+: The ingress firewall of the node drops them. Add the `NetworkRuleConfig` from [Before you start](#before-you-start).
 
 The metrics of the kubelet, etcd and the Kubernetes control plane are separate endpoints. [Monitor a cluster with Prometheus](/docs/how-to/monitor-with-prometheus/) shows how to open them.

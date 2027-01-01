@@ -178,6 +178,8 @@ Error from server (NotFound): clustertrustbundles.certificates.k8s.io "heimdall-
 
 A new pod that mounts one of them does not start any more, so remove the volume from your workloads first.
 
+On Kubernetes 1.33 to 1.36 the bundle can outlive the document. Removing the document also takes away the settings with which HeimdallOS switched the ClusterTrustBundle feature on, and when kube-apiserver restarts without it before a node has deleted the bundle, the bundle stays in etcd, where `kubectl` cannot see it. The control plane nodes keep checking once a minute and delete the bundle as soon as kube-apiserver serves ClusterTrustBundle again, for example after an upgrade to Kubernetes 1.37. Until then the bundle is not used by anything. We recorded this page on Kubernetes v1.38.0, so the recording does not show this case.
+
 Recording: [machine-ca-off.cast](machine-ca-off.cast).
 
 ## Troubleshooting

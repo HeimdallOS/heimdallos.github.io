@@ -103,7 +103,7 @@ The output shows the fingerprints of the CAs and no private keys. HeimdallOS ver
 
 Your own `talosctl` gets a new configuration from this command. Other clients that verify the nodes, for example a monitoring system or a pod with [the published machine CA](/docs/how-to/publish-machine-ca/), have to learn the new CA before the nodes switch to it. The command helps with this in two ways:
 
-- It writes the certificate of the new CA to `talos-ca.crt`, next to the new `talosconfig`, before it changes anything.
+- It writes the certificate of the new CA to `talos-ca.crt`, next to the new `talosconfig`, before it changes anything. To write it somewhere else, for example into the directory from which your monitoring system reads its CA, give the path with `--new-ca-output`. The command creates missing directories.
 - With `--wait-before-switch` it waits between the first and the second step. During that time the nodes accept both CAs and still show certificates of the old one.
 
 In our tests it took up to 70 seconds until a pod saw the changed ConfigMap, so five minutes leave enough room for pods. Choose the time by your slowest client.
