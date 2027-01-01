@@ -28,7 +28,7 @@ addressstatuses.node.heimdallos.dev
 zswapstatuses.node.heimdallos.dev
 ```
 
-The test cluster listed 182 resource types. Most of them are generated from the resources that the node keeps about itself, such as network links, addresses, routes, disks and volumes, so a new kind of node state appears in `kubectl` without a change to the API. Resources that hold secrets, such as certificates and keys, are left out. A few resources are written by hand: `nodeinfos`, `nodeservices` and `etcdmembers` for reading, and `reboots`, `resets` and `upgrades` for actions.
+The test cluster listed 182 resource types. Most of them are generated from the resources that the node keeps about itself, such as network links, addresses, routes, disks and volumes, so a new kind of node state appears in `kubectl` without a change to the API. Resources that hold secrets, such as certificates and keys, are left out. A few resources are written by hand: `nodeinfos`, `nodeservices` and `etcdmembers` for reading, and `reboots`, `resets`, `upgrades` and `kubernetesupgrades` for actions.
 
 ## Read the state of the nodes
 
@@ -298,7 +298,7 @@ The spec takes two more options. `stage: true` writes the upgrade to the node an
 
 ## Give access with Kubernetes RBAC
 
-The control plane registers three cluster roles: `node.heimdallos.dev:reader` reads every resource of the group and service logs, `node.heimdallos.dev:operator` can also reboot nodes, and `node.heimdallos.dev:admin` can also reset and upgrade them. Bind them like any other cluster role. In the test, a service account got the reader role:
+The control plane registers three cluster roles: `node.heimdallos.dev:reader` reads every resource of the group and service logs, `node.heimdallos.dev:operator` can also reboot nodes, and `node.heimdallos.dev:admin` can also reset and upgrade them and [upgrade Kubernetes](/docs/how-to/upgrade-kubernetes/). Bind them like any other cluster role. In the test, a service account got the reader role:
 
 ```console
 $ kubectl create serviceaccount -n default node-reader

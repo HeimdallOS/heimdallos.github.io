@@ -108,7 +108,7 @@ $ talosctl services --talosconfig /dev/null
 talosctl alias: service --talosconfig: Use KUBECONFIG and --context with credentials for the node API instead.
 ```
 
-The commands it translates are `get`, `services` and `service`, `etcd members`, `logs`, `reboot`, `reset`, `upgrade`, `config contexts` and `config context`. Every other `talosctl` command, such as `bootstrap`, `apply-config`, `rollback` or `cluster create`, needs the full `talosctl`. So do the flags that the node API has no field for, such as `--preserve` on `upgrade`.
+The commands it translates are `get`, `services` and `service`, `etcd members`, `logs`, `reboot`, `reset`, `upgrade`, [`upgrade-k8s`](/docs/how-to/upgrade-kubernetes/#upgrade-with-talosctl), `config contexts` and `config context`. Every other `talosctl` command, such as `bootstrap`, `apply-config`, `rollback` or `cluster create`, needs the full `talosctl`. So do the flags that the node API has no field for, such as `--preserve` on `upgrade`.
 
 ## Undo
 
