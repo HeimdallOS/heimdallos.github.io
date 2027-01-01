@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-53115405451-1",
+  "title": "main at f0ecbb4",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "f0ecbb4b4f52154ef83fc8e3d931e87f6e1866a4",
+  "date": "2027-01-01T11:47:46Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53115405451"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53115405451/job/164478425085",
+      "commit": "f0ecbb4b4f52154ef83fc8e3d931e87f6e1866a4",
+      "ref": "feat/etcd-backup-status",
+      "date": "2027-01-01T08:50:26Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53115405451/job/164478426289",
+      "commit": "f0ecbb4b4f52154ef83fc8e3d931e87f6e1866a4",
+      "ref": "feat/etcd-backup-status",
+      "date": "2027-01-01T08:50:11Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53115405451/job/164478426387",
+      "commit": "f0ecbb4b4f52154ef83fc8e3d931e87f6e1866a4",
+      "ref": "feat/etcd-backup-status",
+      "date": "2027-01-01T08:50:11Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53115405451/job/164478427323",
+      "commit": "f0ecbb4b4f52154ef83fc8e3d931e87f6e1866a4",
+      "ref": "feat/etcd-backup-status",
+      "date": "2027-01-01T08:50:11Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
