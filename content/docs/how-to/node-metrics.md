@@ -198,7 +198,7 @@ The node rejects the document because of the port
 : `metricsd` runs without privileges, so it cannot use ports below 1024.
 
 The node rejects the document with `listenAddresses: 0.0.0.0:9100 and [::]:9100 overlap, [::]:9100 alone serves all IPv4 and IPv6 addresses`
-: `[::]` and `0.0.0.0` both stand for every IPv4 and IPv6 address of the node, so the server cannot listen on another address with the same port next to one of them. Keep only `[::]:9100`, or list specific addresses without `[::]` and `0.0.0.0`. The message names the two addresses from your document.
+: On HeimdallOS, `[::]:9100` already accepts connections on every IPv4 and IPv6 address of the node, so a second address with the same port next to it, such as `0.0.0.0:9100`, would listen on that port twice. Keep only `[::]:9100`, or list specific addresses without `[::]` and `0.0.0.0`. The message names the two addresses from your document.
 
 Connections time out instead of being reset
 : The ingress firewall of the node drops them. Add the `NetworkRuleConfig` from [Before you start](#before-you-start).
