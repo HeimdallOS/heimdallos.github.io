@@ -7,6 +7,8 @@ kube-prometheus-stack is the common way to monitor a Kubernetes cluster: one Hel
 
 We recorded this on 11 December 2026 on a cluster of three control plane nodes (10.5.0.2 to 10.5.0.4) and one worker (10.5.0.5) running HeimdallOS v1.15.0-dev.7 and Kubernetes v1.37.1, with Helm v4.3.3.
 
+HeimdallOS nodes can also serve their operating system metrics themselves, without node-exporter. [Serve node metrics to Prometheus](/docs/how-to/node-metrics/) describes that.
+
 ## Before you start
 
 You need `talosctl` with an `os:admin` `talosconfig`, `kubectl` and `helm`. The metrics ports opened below are plain HTTP for etcd and kube-proxy and HTTPS with authentication for the controller manager and the scheduler. They are reachable on the node addresses, so make sure your network does not expose the control plane nodes to untrusted clients.

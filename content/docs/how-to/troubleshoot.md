@@ -106,7 +106,7 @@ $ talosctl -n 10.5.0.5 logs kubelet --tail 5
 
 The service restarts the kubelet every few seconds and shows the last line of its log in the event, which here already names the cause. `talosctl logs` prints the full log of any service, and `talosctl logs -k` the logs of Kubernetes containers that run on the node outside of the kubelet's control.
 
-To remove the flag, patch the same document with `$patch: delete` on the key. A JSON patch (`[{"op": "remove", ...}]`) does not work here: `talosctl` refuses JSON patches for machine configurations that consist of several documents.
+To remove the flag, patch the same document with `$patch: delete` on the key. A bare JSON patch (`[{"op": "remove", ...}]`) does not work here: a configuration has several documents, and a JSON patch has to [name the one it changes](/docs/how-to/patch-and-apply/#change-one-document-with-a-json-patch).
 
 ```console
 $ cat kubelet-fix.yaml
@@ -236,7 +236,7 @@ Recording: [troubleshoot.cast](troubleshoot.cast).
 : The patch set `.machine.kubelet` in the old `v1alpha1` document, while the configuration already has a `KubeletConfig` document. Patch the document instead, as shown above. The same applies to `.machine.network.nameservers` (use a `ResolverConfig` document) and to the settings of etcd and the Kubernetes components.
 
 `JSON6902 patches are not supported for multi-document machine configuration`
-: Use a strategic merge patch with `$patch: delete` to remove a key.
+: Use a strategic merge patch with `$patch: delete` to remove a key, or [name the document](/docs/how-to/patch-and-apply/#change-one-document-with-a-json-patch) in the JSON patch.
 
 `WithTailDuration can't be specified at the same time with WithTailEvents or WithTailID`
 : `talosctl events` accepts either `--tail` or `--duration`, not both.
