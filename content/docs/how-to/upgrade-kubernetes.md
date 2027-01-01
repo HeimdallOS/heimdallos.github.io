@@ -2,6 +2,7 @@
 title: Upgrade Kubernetes
 description: Move a HeimdallOS cluster to a newer Kubernetes version with talosctl upgrade-k8s, after checking the plan with a dry run.
 weight: 110
+verified: v1.15.0-e2e.366, 2026-12-31
 ---
 Upgrade Kubernetes when a patch release fixes a bug or a vulnerability, or when you need a newer minor version. On HeimdallOS, Kubernetes is not a package on the node. Its components run from container images named in the machine configuration, so an upgrade changes those names on every node and waits until each component restarts with the new image. `talosctl upgrade-k8s` does this for the whole cluster in a safe order: the API servers first, one node at a time, then the controller managers, the schedulers, kube-proxy, the kubelets, and finally the manifests that the cluster was bootstrapped with.
 
@@ -136,9 +137,9 @@ attempts: 464, answered: 464, failed: 0
 
 ## Objects without a manifest
 
-The last step of an upgrade applies the manifests of the node you name with `-n`. These are the bootstrap manifests and the ones you added with [KubeInlineManifestConfig](/docs/reference/configuration/kubernetes/kubeinlinemanifestconfig/) or [KubeExternalManifestConfig](/docs/reference/configuration/kubernetes/kubeexternalmanifestconfig/). The same step deletes an object that an earlier upgrade or the bootstrap created and that is in no manifest any more.
+The last step of an upgrade applies the manifests of one control plane node. This is not the node you name with `-n`, but the first control plane node in the node list of Kubernetes, which the command prints at the start in the line `discovered controlplane nodes`. The manifests are the bootstrap manifests and the ones you added with [KubeInlineManifestConfig](/docs/reference/configuration/kubernetes/kubeinlinemanifestconfig/) or [KubeExternalManifestConfig](/docs/reference/configuration/kubernetes/kubeexternalmanifestconfig/). The same step deletes an object that an earlier upgrade or the bootstrap created and that is in no manifest any more.
 
-So you delete such an object by removing its manifest from the configuration of every control plane node and running `upgrade-k8s` again. The version can stay the same:
+So you delete such an object by removing its manifest from the configuration of every control plane node, because any of them can be the first one in the list, and running `upgrade-k8s` again. The version can stay the same:
 
 ```console
 $ cat dashboards-off.yaml
@@ -164,7 +165,7 @@ Recording: [removed-manifest.cast](removed-manifest.cast).
 
 ### When a manifest was not downloaded
 
-The node downloads a manifest from a URL again after every boot. If the server does not answer, the node has no manifest, although you did not remove it. `talosctl` notices this and stops before it changes anything:
+The node downloads a manifest from a URL again after every boot. If the server does not answer, the node has no manifest, although you did not remove it. `talosctl` notices this and stops before it changes anything. The error names the node whose manifests it checked:
 
 ```console
 $ cat dashboards.yaml
@@ -212,8 +213,6 @@ NAME         DATA   AGE
 dashboards   1      2m10s
 ```
 
-A `talosctl` without this check deletes the object in the real run and says so only in its output.
-
 ![upgrade-k8s stops because a manifest was not downloaded, and the dry run shows what it would delete](missing-manifest.gif)
 
 Recording: [missing-manifest.cast](missing-manifest.cast).
@@ -231,7 +230,7 @@ The command reports that the version is not compatible
 : The HeimdallOS version on that node does not support the target Kubernetes version. Upgrade HeimdallOS first, then run `upgrade-k8s` again.
 
 The command says that the node `does not have all manifests`
-: The node could not download a manifest from a URL. See [When a manifest was not downloaded](#when-a-manifest-was-not-downloaded).
+: The error names the node whose manifests the command checked, and each following line names what that node lacks. There are three reasons. If the line says `"<name>" is not there`, the node could not download that manifest from its URL; see [When a manifest was not downloaded](#when-a-manifest-was-not-downloaded). If the line says `the default manifests, such as CoreDNS, are not there`, the node has restarted and has not rendered its default manifests yet; wait a minute and run the command again. If the line says `two manifests have the name "<name>", and the node keeps only one of them`, the node runs a release older than [HeimdallOS/heimdall#261](https://github.com/HeimdallOS/heimdall/pull/261), which stores two manifests with the same name as one. Rename one of them, or upgrade HeimdallOS on that node first: from #261 on, the node adds a number to the later name, for example `cni (2)`, and applies both manifests.
 
 The upgrade stopped in the middle
 : It is safe to run the same command again. It does not patch a node whose component already runs the target image, so it continues with the components and nodes that are left. We did not interrupt an upgrade in our run.
