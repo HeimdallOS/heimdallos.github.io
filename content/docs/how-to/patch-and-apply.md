@@ -276,6 +276,8 @@ $ talosctl -n 172.20.1.3 patch machineconfig --patch @labels-wrong.yaml
 processing list replacements at line 1: $patch: replace at line 4 has no effect: use {$patch: replace} as the first item of a list, or $patch: delete in the item to delete
 ```
 
+The marker has two more limits, and `talosctl` reports both as errors. First, it cannot replace a list inside an item of an ordinary list, because a patch only adds such items and there is no old list inside them to replace. An example is `allowedIPs` of a peer in a [WireguardConfig](/docs/reference/configuration/network/wireguardconfig/). Put the marker at the start of the outer list, `peers`, and write out every peer. The lists inside network interfaces, their VLANs and admission plugins are an exception: a patch item there changes the item with the same name, VLAN ID or plugin name, so a list inside it can be replaced. Second, the marker cannot be in a list that has a YAML anchor, lies inside a node with an anchor, or comes from a merge key. An alias can repeat such a list in other places, and the patcher knows only the place where the list is written out. Write the list out in each place that needs it instead of using an anchor.
+
 ![Replacing a list, clearing a list, and the error for a marker in a map](replace-list.gif)
 
 Recording: [replace-list.cast](replace-list.cast).
@@ -379,6 +381,10 @@ The same form undoes every change on this page: a delete patch for the `StaticHo
 **`no document matches JSON Patch target`.** The configuration has no document of this kind and name. List the kinds as in [Look at the current configuration](#look-at-the-current-configuration). A JSON patch cannot create a document, but a strategic merge patch can.
 
 **`put {$patch: replace} alone at the start of the list`.** The marker comes after another item, or its item has other keys too. Move it to the top of the list, into an item of its own.
+
+**`a list inside an item of "<list>" cannot be replaced: put {$patch: replace} at the start of "<list>"`.** The marker is in a list inside an item of an ordinary list. Replace the outer list that the message names, with every item you want to keep.
+
+**`{$patch: replace} at line <n> is in a YAML anchor or merge key: write the list out in every place that needs it`.** The list with the marker has an anchor (`&name`), is inside a node with an anchor, or comes from a merge key (`<<:`). Remove the anchor and write the list out in each place.
 
 **`invalid argument "reboot" for "-m, --mode" flag`.** The `reboot` mode was removed. Stage the change with `--mode staged` and run `talosctl reboot`.
 
