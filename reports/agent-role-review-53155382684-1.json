@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "agent-role-review-53155382684-1",
+  "title": "main at 1573d36",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "1573d36d4930e7f327ed1ac3a53f413825324c66",
+  "date": "2027-01-01T20:25:55Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53155382684"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. This is advisory workflow evidence. A green job may have skipped the agent; read its PR comment for the review outcome.",
+  "suites": [
+    {
+      "name": "agent-role-review / review",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53155382684/job/164603727550",
+      "commit": "1573d36d4930e7f327ed1ac3a53f413825324c66",
+      "ref": "feat/restart-hung-service",
+      "date": "2027-01-01T14:59:43Z",
+      "notes": ""
+    },
+    {
+      "name": "agent-role-review / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53155382684/job/164603727900",
+      "commit": "1573d36d4930e7f327ed1ac3a53f413825324c66",
+      "ref": "feat/restart-hung-service",
+      "date": "2027-01-01T14:59:55Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

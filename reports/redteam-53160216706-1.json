@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-53160216706-1",
+  "title": "main at 67c13a5",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "67c13a5c3a789b987f24496593a6720e97fa2afb",
+  "date": "2027-01-01T20:25:15Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53160216706"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53160216706/job/164618861814",
+      "commit": "67c13a5c3a789b987f24496593a6720e97fa2afb",
+      "ref": "fix/registryd-out-of-pid1",
+      "date": "2027-01-01T15:40:24Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53160216706/job/164618864140",
+      "commit": "67c13a5c3a789b987f24496593a6720e97fa2afb",
+      "ref": "fix/registryd-out-of-pid1",
+      "date": "2027-01-01T15:40:15Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53160216706/job/164618864341",
+      "commit": "67c13a5c3a789b987f24496593a6720e97fa2afb",
+      "ref": "fix/registryd-out-of-pid1",
+      "date": "2027-01-01T15:40:15Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53160216706/job/164618864729",
+      "commit": "67c13a5c3a789b987f24496593a6720e97fa2afb",
+      "ref": "fix/registryd-out-of-pid1",
+      "date": "2027-01-01T15:40:16Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
