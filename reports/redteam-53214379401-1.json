@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-53214379401-1",
+  "title": "main at 6652042",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "665204214a558594353a15b5a0f5e500cff7cf26",
+  "date": "2027-01-02T01:35:51Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53214379401"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53214379401/job/164790315242",
+      "commit": "665204214a558594353a15b5a0f5e500cff7cf26",
+      "ref": "docs/ai-policy-models",
+      "date": "2027-01-01T23:11:18Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53214379401/job/164790316813",
+      "commit": "665204214a558594353a15b5a0f5e500cff7cf26",
+      "ref": "docs/ai-policy-models",
+      "date": "2027-01-01T23:11:10Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53214379401/job/164790317227",
+      "commit": "665204214a558594353a15b5a0f5e500cff7cf26",
+      "ref": "docs/ai-policy-models",
+      "date": "2027-01-01T23:11:11Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53214379401/job/164790317933",
+      "commit": "665204214a558594353a15b5a0f5e500cff7cf26",
+      "ref": "docs/ai-policy-models",
+      "date": "2027-01-01T23:11:11Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

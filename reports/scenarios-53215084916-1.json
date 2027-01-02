@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "scenarios-53215084916-1",
+  "title": "v1.15.0-heimdall.1 at 7fd85f7",
+  "version": "v1.15.0-heimdall.1",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "7fd85f7183502b83aef2f1439c7a19e5924c8494",
+  "date": "2027-01-02T01:34:39Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53215084916"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53215084916/job/164792560183",
+      "commit": "7fd85f7183502b83aef2f1439c7a19e5924c8494",
+      "ref": "fix/registryd-out-of-pid1",
+      "date": "2027-01-01T23:17:35Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53215084916/job/164792647021",
+      "commit": "7fd85f7183502b83aef2f1439c7a19e5924c8494",
+      "ref": "fix/registryd-out-of-pid1",
+      "date": "2027-01-01T23:39:30Z",
+      "notes": "Skipped packages have no test files."
+    },
+    {
+      "name": "scenarios / lifecycle.reboot-under-load",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53215084916/job/164800482361",
+      "commit": "7fd85f7183502b83aef2f1439c7a19e5924c8494",
+      "ref": "fix/registryd-out-of-pid1",
+      "date": "2027-01-02T00:13:39Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / report",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53215084916/job/164812564305",
+      "commit": "7fd85f7183502b83aef2f1439c7a19e5924c8494",
+      "ref": "fix/registryd-out-of-pid1",
+      "date": "2027-01-02T00:13:57Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [
+    {
+      "name": "lifecycle.reboot-under-load: Reboot every node in turn while the workloads run",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-53215084916-artifact-18433784680.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53215084916",
+      "notes": "Cluster: QEMU, ha-3cp-3w, 172.20.20.0/24. HeimdallOS v1.15.0-heimdall.1. Took 14m0s."
+    },
+    {
+      "name": "config.bad-patch-rollback",
+      "verdict": "not-run",
+      "recording": null,
+      "link": "https://github.com/HeimdallOS/heimdall/issues/121",
+      "notes": "Quarantined pending the linked issue; this is not a pass."
+    }
+  ],
+  "coverage": {
+    "percent": 0.19,
+    "link": null,
+    "verified_live": {
+      "percent": 0.19,
+      "covered": 6,
+      "total": 3112,
+      "notes": "inventory elements named in covers: of scenarios that passed on a live cluster"
+    }
+  }
+}

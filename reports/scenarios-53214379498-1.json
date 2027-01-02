@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-53214379498-1",
+  "title": "main at 6652042",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "665204214a558594353a15b5a0f5e500cff7cf26",
+  "date": "2027-01-02T01:34:56Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53214379498"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53214379498/job/164790315103",
+      "commit": "665204214a558594353a15b5a0f5e500cff7cf26",
+      "ref": "docs/ai-policy-models",
+      "date": "2027-01-01T23:11:19Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / matrix.id",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53214379498/job/164790372362",
+      "commit": "665204214a558594353a15b5a0f5e500cff7cf26",
+      "ref": "docs/ai-policy-models",
+      "date": "2027-01-01T23:11:19Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53214379498/job/164790372406",
+      "commit": "665204214a558594353a15b5a0f5e500cff7cf26",
+      "ref": "docs/ai-policy-models",
+      "date": "2027-01-01T23:11:19Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / build",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53214379498/job/164790372786",
+      "commit": "665204214a558594353a15b5a0f5e500cff7cf26",
+      "ref": "docs/ai-policy-models",
+      "date": "2027-01-01T23:11:19Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
