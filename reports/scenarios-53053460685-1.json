@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "scenarios-53053460685-1",
+  "title": "v1.15.0-heimdall.1 at f28bf37",
+  "version": "v1.15.0-heimdall.1",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "f28bf37e3ba37e68d7e0a376a05144e3ddeaea0b",
+  "date": "2027-01-01T03:10:20Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53053460685"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53053460685/job/164281112224",
+      "commit": "f28bf37e3ba37e68d7e0a376a05144e3ddeaea0b",
+      "ref": "fix/flaky-unit-tests",
+      "date": "2026-12-31T23:14:11Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53053460685/job/164282492196",
+      "commit": "f28bf37e3ba37e68d7e0a376a05144e3ddeaea0b",
+      "ref": "fix/flaky-unit-tests",
+      "date": "2027-01-01T01:17:54Z",
+      "notes": "Skipped packages have no test files."
+    },
+    {
+      "name": "scenarios / lifecycle.reboot-under-load",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53053460685/job/164328798923",
+      "commit": "f28bf37e3ba37e68d7e0a376a05144e3ddeaea0b",
+      "ref": "fix/flaky-unit-tests",
+      "date": "2027-01-01T02:01:21Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / report",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53053460685/job/164344406122",
+      "commit": "f28bf37e3ba37e68d7e0a376a05144e3ddeaea0b",
+      "ref": "fix/flaky-unit-tests",
+      "date": "2027-01-01T02:01:43Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [
+    {
+      "name": "lifecycle.reboot-under-load: Reboot every node in turn while the workloads run",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-53053460685-artifact-18373499274.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53053460685",
+      "notes": "Cluster: QEMU, ha-3cp-3w, 172.20.20.0/24. HeimdallOS v1.15.0-heimdall.1. Took 23m0s."
+    },
+    {
+      "name": "config.bad-patch-rollback",
+      "verdict": "not-run",
+      "recording": null,
+      "link": "https://github.com/HeimdallOS/heimdall/issues/121",
+      "notes": "Quarantined pending the linked issue; this is not a pass."
+    }
+  ],
+  "coverage": {
+    "percent": 0.19,
+    "link": null,
+    "verified_live": {
+      "percent": 0.19,
+      "covered": 6,
+      "total": 3112,
+      "notes": "inventory elements named in covers: of scenarios that passed on a live cluster"
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-52868766550-1",
+  "title": "main at 9d6abe1",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "9d6abe10a9b160d83613501b89b0be029b2d71cb",
+  "date": "2026-12-31T07:12:58Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52868766550"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52868766550/job/163668592817",
+      "commit": "9d6abe10a9b160d83613501b89b0be029b2d71cb",
+      "ref": "fix/rotate-ca-kubelet-timeout",
+      "date": "2026-12-31T00:15:19Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52868766550/job/163668700005",
+      "commit": "9d6abe10a9b160d83613501b89b0be029b2d71cb",
+      "ref": "fix/rotate-ca-kubelet-timeout",
+      "date": "2026-12-31T00:15:20Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / matrix.id",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52868766550/job/163668702064",
+      "commit": "9d6abe10a9b160d83613501b89b0be029b2d71cb",
+      "ref": "fix/rotate-ca-kubelet-timeout",
+      "date": "2026-12-31T00:15:20Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52868766550/job/163668702460",
+      "commit": "9d6abe10a9b160d83613501b89b0be029b2d71cb",
+      "ref": "fix/rotate-ca-kubelet-timeout",
+      "date": "2026-12-31T00:15:20Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-53121137584-1",
+  "title": "main at 5c52a5f",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "5c52a5f41369deebc0809ed86b188fc88131eef5",
+  "date": "2027-01-01T11:47:21Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53121137584"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53121137584/job/164496446823",
+      "commit": "5c52a5f41369deebc0809ed86b188fc88131eef5",
+      "ref": "fix/flaky-unit-tests",
+      "date": "2027-01-01T09:45:38Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53121137584/job/164496448396",
+      "commit": "5c52a5f41369deebc0809ed86b188fc88131eef5",
+      "ref": "fix/flaky-unit-tests",
+      "date": "2027-01-01T09:45:13Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53121137584/job/164496448639",
+      "commit": "5c52a5f41369deebc0809ed86b188fc88131eef5",
+      "ref": "fix/flaky-unit-tests",
+      "date": "2027-01-01T09:45:13Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53121137584/job/164496449300",
+      "commit": "5c52a5f41369deebc0809ed86b188fc88131eef5",
+      "ref": "fix/flaky-unit-tests",
+      "date": "2027-01-01T09:45:13Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

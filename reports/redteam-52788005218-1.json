@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-52788005218-1",
+  "title": "main at 9542cee",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "9542cee8e2d0d2eb1e349d16f4c3f589c458cd7a",
+  "date": "2026-12-30T17:58:30Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52788005218"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52788005218/job/163393615796",
+      "commit": "9542cee8e2d0d2eb1e349d16f4c3f589c458cd7a",
+      "ref": "fix/diagnostics-out-of-pid1",
+      "date": "2026-12-30T16:07:54Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52788005218/job/163393619156",
+      "commit": "9542cee8e2d0d2eb1e349d16f4c3f589c458cd7a",
+      "ref": "fix/diagnostics-out-of-pid1",
+      "date": "2026-12-30T16:07:42Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52788005218/job/163393620540",
+      "commit": "9542cee8e2d0d2eb1e349d16f4c3f589c458cd7a",
+      "ref": "fix/diagnostics-out-of-pid1",
+      "date": "2026-12-30T16:07:42Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52788005218/job/163393620836",
+      "commit": "9542cee8e2d0d2eb1e349d16f4c3f589c458cd7a",
+      "ref": "fix/diagnostics-out-of-pid1",
+      "date": "2026-12-30T16:07:42Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

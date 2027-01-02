@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-52953526331-1",
+  "title": "main at cc98cef",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "cc98cef9ad03d77daa77d4b3a0adcaef4011fb40",
+  "date": "2026-12-31T15:43:52Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52953526331"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52953526331/job/163948714064",
+      "commit": "cc98cef9ad03d77daa77d4b3a0adcaef4011fb40",
+      "ref": "fix/etcd-removed-member",
+      "date": "2026-12-31T11:08:17Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52953526331/job/163948716091",
+      "commit": "cc98cef9ad03d77daa77d4b3a0adcaef4011fb40",
+      "ref": "fix/etcd-removed-member",
+      "date": "2026-12-31T11:07:31Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52953526331/job/163948716707",
+      "commit": "cc98cef9ad03d77daa77d4b3a0adcaef4011fb40",
+      "ref": "fix/etcd-removed-member",
+      "date": "2026-12-31T11:07:31Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52953526331/job/163948717899",
+      "commit": "cc98cef9ad03d77daa77d4b3a0adcaef4011fb40",
+      "ref": "fix/etcd-removed-member",
+      "date": "2026-12-31T11:07:31Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

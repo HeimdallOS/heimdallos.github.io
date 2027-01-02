@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-53115277770-1",
+  "title": "main at 88c47b1",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "88c47b1d1230ea9e084ee539b979957ea4e47c61",
+  "date": "2027-01-01T11:47:53Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53115277770"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53115277770/job/164478024044",
+      "commit": "88c47b1d1230ea9e084ee539b979957ea4e47c61",
+      "ref": "feat/os-metrics-tls",
+      "date": "2027-01-01T08:49:08Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53115277770/job/164478025343",
+      "commit": "88c47b1d1230ea9e084ee539b979957ea4e47c61",
+      "ref": "feat/os-metrics-tls",
+      "date": "2027-01-01T08:48:56Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53115277770/job/164478025961",
+      "commit": "88c47b1d1230ea9e084ee539b979957ea4e47c61",
+      "ref": "feat/os-metrics-tls",
+      "date": "2027-01-01T08:48:56Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53115277770/job/164478026053",
+      "commit": "88c47b1d1230ea9e084ee539b979957ea4e47c61",
+      "ref": "feat/os-metrics-tls",
+      "date": "2027-01-01T08:48:56Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

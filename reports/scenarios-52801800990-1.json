@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-52801800990-1",
+  "title": "main at 7f77c2d",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "7f77c2d8698fa063661f9851986af8b36b4e4183",
+  "date": "2026-12-30T17:57:47Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52801800990"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52801800990/job/163440878676",
+      "commit": "7f77c2d8698fa063661f9851986af8b36b4e4183",
+      "ref": "fix/dns-handler-panic",
+      "date": "2026-12-30T17:24:02Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52801800990/job/163441037339",
+      "commit": "7f77c2d8698fa063661f9851986af8b36b4e4183",
+      "ref": "fix/dns-handler-panic",
+      "date": "2026-12-30T17:24:02Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / matrix.id",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52801800990/job/163441037939",
+      "commit": "7f77c2d8698fa063661f9851986af8b36b4e4183",
+      "ref": "fix/dns-handler-panic",
+      "date": "2026-12-30T17:24:02Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52801800990/job/163441038832",
+      "commit": "7f77c2d8698fa063661f9851986af8b36b4e4183",
+      "ref": "fix/dns-handler-panic",
+      "date": "2026-12-30T17:24:02Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

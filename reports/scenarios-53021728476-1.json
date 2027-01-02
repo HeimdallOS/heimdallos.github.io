@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-53021728476-1",
+  "title": "main at 72b311e",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "72b311e42cf6467057a3c73b475e24bbdb0fe666",
+  "date": "2026-12-31T22:08:51Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53021728476"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53021728476/job/164176333864",
+      "commit": "72b311e42cf6467057a3c73b475e24bbdb0fe666",
+      "ref": "fix/pcap-duration",
+      "date": "2026-12-31T19:02:07Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53021728476/job/164176530135",
+      "commit": "72b311e42cf6467057a3c73b475e24bbdb0fe666",
+      "ref": "fix/pcap-duration",
+      "date": "2026-12-31T19:02:07Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / matrix.id",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53021728476/job/164176530994",
+      "commit": "72b311e42cf6467057a3c73b475e24bbdb0fe666",
+      "ref": "fix/pcap-duration",
+      "date": "2026-12-31T19:02:07Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53021728476/job/164176531513",
+      "commit": "72b311e42cf6467057a3c73b475e24bbdb0fe666",
+      "ref": "fix/pcap-duration",
+      "date": "2026-12-31T19:02:07Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

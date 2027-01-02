@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-53155382967-1",
+  "title": "main at 2b1074b",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "2b1074b73d31e46c12c202f72a7dabffd22eca83",
+  "date": "2027-01-01T20:25:19Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53155382967"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53155382967/job/164603729449",
+      "commit": "2b1074b73d31e46c12c202f72a7dabffd22eca83",
+      "ref": "fix/health-check-answers",
+      "date": "2027-01-01T14:59:47Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53155382967/job/164603730768",
+      "commit": "2b1074b73d31e46c12c202f72a7dabffd22eca83",
+      "ref": "fix/health-check-answers",
+      "date": "2027-01-01T14:59:33Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53155382967/job/164603731851",
+      "commit": "2b1074b73d31e46c12c202f72a7dabffd22eca83",
+      "ref": "fix/health-check-answers",
+      "date": "2027-01-01T14:59:33Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53155382967/job/164603732049",
+      "commit": "2b1074b73d31e46c12c202f72a7dabffd22eca83",
+      "ref": "fix/health-check-answers",
+      "date": "2027-01-01T14:59:33Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

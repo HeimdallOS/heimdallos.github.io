@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "id": "scenarios-53115405285-1",
+  "title": "v1.15.0-heimdall.1 at f0ecbb4",
+  "version": "v1.15.0-heimdall.1",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "f0ecbb4b4f52154ef83fc8e3d931e87f6e1866a4",
+  "date": "2027-01-01T11:46:56Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53115405285"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53115405285/job/164478424154",
+      "commit": "f0ecbb4b4f52154ef83fc8e3d931e87f6e1866a4",
+      "ref": "feat/etcd-backup-status",
+      "date": "2027-01-01T08:50:22Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53115405285/job/164478483979",
+      "commit": "f0ecbb4b4f52154ef83fc8e3d931e87f6e1866a4",
+      "ref": "feat/etcd-backup-status",
+      "date": "2027-01-01T09:10:13Z",
+      "notes": "Skipped packages have no test files."
+    },
+    {
+      "name": "scenarios / lifecycle.reboot-under-load",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53115405285/job/164484848549",
+      "commit": "f0ecbb4b4f52154ef83fc8e3d931e87f6e1866a4",
+      "ref": "feat/etcd-backup-status",
+      "date": "2027-01-01T10:32:31Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / etcd.partition",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53115405285/job/164484848592",
+      "commit": "f0ecbb4b4f52154ef83fc8e3d931e87f6e1866a4",
+      "ref": "feat/etcd-backup-status",
+      "date": "2027-01-01T10:17:07Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / report",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53115405285/job/164512005719",
+      "commit": "f0ecbb4b4f52154ef83fc8e3d931e87f6e1866a4",
+      "ref": "feat/etcd-backup-status",
+      "date": "2027-01-01T10:32:46Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [
+    {
+      "name": "etcd.partition: Cut the etcd leader off from the other control plane nodes and heal the partition",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-53115405285-artifact-18394718626.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53115405285",
+      "notes": "Cluster: QEMU, ha-3cp-3w, 172.20.20.0/24. HeimdallOS v1.15.0-heimdall.1. Took 13m0s."
+    },
+    {
+      "name": "lifecycle.reboot-under-load: Reboot every node in turn while the workloads run",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-53115405285-artifact-18396550722.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53115405285",
+      "notes": "Cluster: QEMU, ha-3cp-3w, 172.20.21.0/24. HeimdallOS v1.15.0-heimdall.1. Took 14m0s."
+    },
+    {
+      "name": "config.bad-patch-rollback",
+      "verdict": "not-run",
+      "recording": null,
+      "link": "https://github.com/HeimdallOS/heimdall/issues/121",
+      "notes": "Quarantined pending the linked issue; this is not a pass."
+    }
+  ],
+  "coverage": {
+    "percent": 0.64,
+    "link": null,
+    "verified_live": {
+      "percent": 0.64,
+      "covered": 20,
+      "total": 3125,
+      "notes": "inventory elements named in covers: of scenarios that passed on a live cluster"
+    }
+  }
+}

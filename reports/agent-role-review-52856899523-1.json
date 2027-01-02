@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "agent-role-review-52856899523-1",
+  "title": "main at 3a7b291",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "3a7b2916239b222729e6e551633d213d1254d5cc",
+  "date": "2026-12-31T00:00:45Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52856899523"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. This is advisory workflow evidence. A green job may have skipped the agent; read its PR comment for the review outcome.",
+  "suites": [
+    {
+      "name": "agent-role-review / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52856899523/job/163628371902",
+      "commit": "3a7b2916239b222729e6e551633d213d1254d5cc",
+      "ref": "fix/rotate-ca-talosconfig",
+      "date": "2026-12-30T22:54:53Z",
+      "notes": ""
+    },
+    {
+      "name": "agent-role-review / review",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52856899523/job/163628372330",
+      "commit": "3a7b2916239b222729e6e551633d213d1254d5cc",
+      "ref": "fix/rotate-ca-talosconfig",
+      "date": "2026-12-30T23:01:13Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-53053940017-1",
+  "title": "main at a2155fd",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "a2155fd42a1f0d8000f5212b33402e29f5653592",
+  "date": "2027-01-01T03:11:02Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53053940017"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53053940017/job/164282690967",
+      "commit": "a2155fd42a1f0d8000f5212b33402e29f5653592",
+      "ref": "fix/nodeapi-rights",
+      "date": "2026-12-31T23:19:48Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53053940017/job/164282692410",
+      "commit": "a2155fd42a1f0d8000f5212b33402e29f5653592",
+      "ref": "fix/nodeapi-rights",
+      "date": "2026-12-31T23:14:44Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53053940017/job/164282693016",
+      "commit": "a2155fd42a1f0d8000f5212b33402e29f5653592",
+      "ref": "fix/nodeapi-rights",
+      "date": "2026-12-31T23:14:44Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53053940017/job/164282694031",
+      "commit": "a2155fd42a1f0d8000f5212b33402e29f5653592",
+      "ref": "fix/nodeapi-rights",
+      "date": "2026-12-31T23:14:44Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

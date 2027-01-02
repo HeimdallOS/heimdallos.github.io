@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "scenarios-53207287337-1",
+  "title": "v1.15.0-heimdall.1 at 67ab0dc",
+  "version": "v1.15.0-heimdall.1",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "67ab0dc5ab1a5736d7fc8300eedf1dbb84cba9b7",
+  "date": "2027-01-02T01:35:15Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53207287337"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53207287337/job/164767801559",
+      "commit": "67ab0dc5ab1a5736d7fc8300eedf1dbb84cba9b7",
+      "ref": "fix/nodeapi-openapi",
+      "date": "2027-01-01T22:10:34Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53207287337/job/164767846821",
+      "commit": "67ab0dc5ab1a5736d7fc8300eedf1dbb84cba9b7",
+      "ref": "fix/nodeapi-openapi",
+      "date": "2027-01-01T22:13:58Z",
+      "notes": "Skipped packages have no test files."
+    },
+    {
+      "name": "scenarios / lifecycle.reboot-under-load",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53207287337/job/164769175187",
+      "commit": "67ab0dc5ab1a5736d7fc8300eedf1dbb84cba9b7",
+      "ref": "fix/nodeapi-openapi",
+      "date": "2027-01-01T22:28:58Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / report",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53207287337/job/164774780530",
+      "commit": "67ab0dc5ab1a5736d7fc8300eedf1dbb84cba9b7",
+      "ref": "fix/nodeapi-openapi",
+      "date": "2027-01-01T22:29:12Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [
+    {
+      "name": "lifecycle.reboot-under-load: Reboot every node in turn while the workloads run",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-53207287337-artifact-18429686191.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53207287337",
+      "notes": "Cluster: QEMU, ha-3cp-3w, 172.20.20.0/24. HeimdallOS v1.15.0-heimdall.1. Took 13m0s."
+    },
+    {
+      "name": "config.bad-patch-rollback",
+      "verdict": "not-run",
+      "recording": null,
+      "link": "https://github.com/HeimdallOS/heimdall/issues/121",
+      "notes": "Quarantined pending the linked issue; this is not a pass."
+    }
+  ],
+  "coverage": {
+    "percent": 0.19,
+    "link": null,
+    "verified_live": {
+      "percent": 0.19,
+      "covered": 6,
+      "total": 3112,
+      "notes": "inventory elements named in covers: of scenarios that passed on a live cluster"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "agent-role-review-53044837861-1",
+  "title": "main at 478c354",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "478c3549ea91318a1f10e642569ba52191eed1da",
+  "date": "2026-12-31T22:11:16Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53044837861"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. This is advisory workflow evidence. A green job may have skipped the agent; read its PR comment for the review outcome.",
+  "suites": [
+    {
+      "name": "agent-role-review / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53044837861/job/164252840298",
+      "commit": "478c3549ea91318a1f10e642569ba52191eed1da",
+      "ref": "fix/etcd-quorum-check",
+      "date": "2026-12-31T21:58:29Z",
+      "notes": ""
+    },
+    {
+      "name": "agent-role-review / review",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53044837861/job/164252840586",
+      "commit": "478c3549ea91318a1f10e642569ba52191eed1da",
+      "ref": "fix/etcd-quorum-check",
+      "date": "2026-12-31T21:58:30Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

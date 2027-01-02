@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-52784347037-1",
+  "title": "main at 86ec0e3",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "86ec0e3bd008a22d0ed42a0bb0560b91f22f4eb7",
+  "date": "2026-12-30T17:57:59Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52784347037"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52784347037/job/163381081931",
+      "commit": "86ec0e3bd008a22d0ed42a0bb0560b91f22f4eb7",
+      "ref": "fix/dashboard-own-user",
+      "date": "2026-12-30T15:47:41Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52784347037/job/163381239825",
+      "commit": "86ec0e3bd008a22d0ed42a0bb0560b91f22f4eb7",
+      "ref": "fix/dashboard-own-user",
+      "date": "2026-12-30T15:54:46Z",
+      "notes": "Skipped packages have no test files."
+    },
+    {
+      "name": "scenarios / lifecycle.reboot-under-load",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52784347037/job/163385589703",
+      "commit": "86ec0e3bd008a22d0ed42a0bb0560b91f22f4eb7",
+      "ref": "fix/dashboard-own-user",
+      "date": "2026-12-30T15:55:21Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / report",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52784347037/job/163385936962",
+      "commit": "86ec0e3bd008a22d0ed42a0bb0560b91f22f4eb7",
+      "ref": "fix/dashboard-own-user",
+      "date": "2026-12-30T15:55:42Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

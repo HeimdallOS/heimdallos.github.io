@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "agent-role-review-53039054762-1",
+  "title": "main at 609cb68",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "609cb687882f9591d9cefb6e77fe62bd294d27cd",
+  "date": "2026-12-31T22:11:37Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53039054762"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. This is advisory workflow evidence. A green job may have skipped the agent; read its PR comment for the review outcome.",
+  "suites": [
+    {
+      "name": "agent-role-review / review",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53039054762/job/164233728237",
+      "commit": "609cb687882f9591d9cefb6e77fe62bd294d27cd",
+      "ref": "feat/kubernetes-upgrade",
+      "date": "2026-12-31T21:12:27Z",
+      "notes": ""
+    },
+    {
+      "name": "agent-role-review / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53039054762/job/164233728529",
+      "commit": "609cb687882f9591d9cefb6e77fe62bd294d27cd",
+      "ref": "feat/kubernetes-upgrade",
+      "date": "2026-12-31T21:12:08Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

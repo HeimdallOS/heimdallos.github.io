@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "scenarios-52951898756-1",
+  "title": "v1.15.0-heimdall.1 at fd04649",
+  "version": "v1.15.0-heimdall.1",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "fd04649598912652e304480d281c55adecf09772",
+  "date": "2026-12-31T15:42:34Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52951898756"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52951898756/job/163943346576",
+      "commit": "fd04649598912652e304480d281c55adecf09772",
+      "ref": "fix/time-epoch-first-sync",
+      "date": "2026-12-31T10:56:21Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52951898756/job/163943568662",
+      "commit": "fd04649598912652e304480d281c55adecf09772",
+      "ref": "fix/time-epoch-first-sync",
+      "date": "2026-12-31T11:46:47Z",
+      "notes": "Skipped packages have no test files."
+    },
+    {
+      "name": "scenarios / lifecycle.reboot-under-load",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52951898756/job/163966665456",
+      "commit": "fd04649598912652e304480d281c55adecf09772",
+      "ref": "fix/time-epoch-first-sync",
+      "date": "2026-12-31T14:25:43Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / report",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52951898756/job/164041293186",
+      "commit": "fd04649598912652e304480d281c55adecf09772",
+      "ref": "fix/time-epoch-first-sync",
+      "date": "2026-12-31T14:26:01Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [
+    {
+      "name": "lifecycle.reboot-under-load: Reboot every node in turn while the workloads run",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-52951898756-artifact-18336871126.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52951898756",
+      "notes": "Cluster: QEMU, ha-3cp-3w, 172.20.20.0/24. HeimdallOS v1.15.0-heimdall.1. Took 13m0s."
+    },
+    {
+      "name": "config.bad-patch-rollback",
+      "verdict": "not-run",
+      "recording": null,
+      "link": "https://github.com/HeimdallOS/heimdall/issues/121",
+      "notes": "Quarantined pending the linked issue; this is not a pass."
+    }
+  ],
+  "coverage": {
+    "percent": 0.19,
+    "link": null,
+    "verified_live": {
+      "percent": 0.19,
+      "covered": 6,
+      "total": 3100,
+      "notes": "inventory elements named in covers: of scenarios that passed on a live cluster"
+    }
+  }
+}

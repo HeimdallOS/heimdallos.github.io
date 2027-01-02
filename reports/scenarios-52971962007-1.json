@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-52971962007-1",
+  "title": "main at 86aa4e6",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "86aa4e66534d0e727b770299ae4b614a4ff4daa3",
+  "date": "2026-12-31T15:41:55Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52971962007"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52971962007/job/164009893661",
+      "commit": "86aa4e66534d0e727b770299ae4b614a4ff4daa3",
+      "ref": "issue-150",
+      "date": "2026-12-31T13:20:21Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52971962007/job/164009961564",
+      "commit": "86aa4e66534d0e727b770299ae4b614a4ff4daa3",
+      "ref": "issue-150",
+      "date": "2026-12-31T14:00:10Z",
+      "notes": "Skipped packages have no test files."
+    },
+    {
+      "name": "scenarios / lifecycle.reboot-under-load",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52971962007/job/164028764175",
+      "commit": "86aa4e66534d0e727b770299ae4b614a4ff4daa3",
+      "ref": "issue-150",
+      "date": "2026-12-31T14:35:35Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / report",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52971962007/job/164046122925",
+      "commit": "86aa4e66534d0e727b770299ae4b614a4ff4daa3",
+      "ref": "issue-150",
+      "date": "2026-12-31T14:35:59Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "agent-role-review-52953526322-1",
+  "title": "main at cc98cef",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "cc98cef9ad03d77daa77d4b3a0adcaef4011fb40",
+  "date": "2026-12-31T15:45:03Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52953526322"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. This is advisory workflow evidence. A green job may have skipped the agent; read its PR comment for the review outcome.",
+  "suites": [
+    {
+      "name": "agent-role-review / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52953526322/job/163948713003",
+      "commit": "cc98cef9ad03d77daa77d4b3a0adcaef4011fb40",
+      "ref": "fix/etcd-removed-member",
+      "date": "2026-12-31T11:08:15Z",
+      "notes": ""
+    },
+    {
+      "name": "agent-role-review / review",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52953526322/job/163948713497",
+      "commit": "cc98cef9ad03d77daa77d4b3a0adcaef4011fb40",
+      "ref": "fix/etcd-removed-member",
+      "date": "2026-12-31T11:08:16Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

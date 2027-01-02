@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-52499410874-1",
+  "title": "main at f946ba7",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "f946ba76b9022e074606e1c6e585bdfd1f547a04",
+  "date": "2026-12-29T13:55:08Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52499410874"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52499410874/job/162417173400",
+      "commit": "f946ba76b9022e074606e1c6e585bdfd1f547a04",
+      "ref": "chore/upstream-v1.15.0",
+      "date": "2026-12-29T10:18:14Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52499410874/job/162417175410",
+      "commit": "f946ba76b9022e074606e1c6e585bdfd1f547a04",
+      "ref": "chore/upstream-v1.15.0",
+      "date": "2026-12-29T10:18:02Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52499410874/job/162417176786",
+      "commit": "f946ba76b9022e074606e1c6e585bdfd1f547a04",
+      "ref": "chore/upstream-v1.15.0",
+      "date": "2026-12-29T10:18:02Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52499410874/job/162417179449",
+      "commit": "f946ba76b9022e074606e1c6e585bdfd1f547a04",
+      "ref": "chore/upstream-v1.15.0",
+      "date": "2026-12-29T10:18:02Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "agent-role-review-52867363232-1",
+  "title": "main at d8b6718",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "d8b6718f229816fcbfe4ea685bc72864ebf04834",
+  "date": "2026-12-31T07:14:02Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52867363232"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. This is advisory workflow evidence. A green job may have skipped the agent; read its PR comment for the review outcome.",
+  "suites": [
+    {
+      "name": "agent-role-review / review",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52867363232/job/163663886486",
+      "commit": "d8b6718f229816fcbfe4ea685bc72864ebf04834",
+      "ref": "fix/sandboxd-signal-test",
+      "date": "2026-12-31T00:05:26Z",
+      "notes": ""
+    },
+    {
+      "name": "agent-role-review / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52867363232/job/163663886940",
+      "commit": "d8b6718f229816fcbfe4ea685bc72864ebf04834",
+      "ref": "fix/sandboxd-signal-test",
+      "date": "2026-12-31T00:05:25Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

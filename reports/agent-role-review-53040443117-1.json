@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "agent-role-review-53040443117-1",
+  "title": "main at 72b311e",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "72b311e42cf6467057a3c73b475e24bbdb0fe666",
+  "date": "2026-12-31T22:11:27Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53040443117"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. This is advisory workflow evidence. A green job may have skipped the agent; read its PR comment for the review outcome.",
+  "suites": [
+    {
+      "name": "agent-role-review / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53040443117/job/164238309875",
+      "commit": "72b311e42cf6467057a3c73b475e24bbdb0fe666",
+      "ref": "fix/pcap-duration",
+      "date": "2026-12-31T21:22:48Z",
+      "notes": ""
+    },
+    {
+      "name": "agent-role-review / review",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53040443117/job/164238310053",
+      "commit": "72b311e42cf6467057a3c73b475e24bbdb0fe666",
+      "ref": "fix/pcap-duration",
+      "date": "2026-12-31T21:23:10Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

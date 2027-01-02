@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "agent-role-review-53313337346-2",
+  "title": "main at e913533",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "e9135335fbbccd3fc9d4f72be185f6b9e6f7f06f",
+  "date": "2027-01-02T15:46:41Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53313337346"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. This is advisory workflow evidence. A green job may have skipped the agent; read its PR comment for the review outcome.",
+  "suites": [
+    {
+      "name": "agent-role-review / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53313337346/job/165112999429",
+      "commit": "e9135335fbbccd3fc9d4f72be185f6b9e6f7f06f",
+      "ref": "feat/etcd-alarm-forfeit",
+      "date": "2027-01-02T15:13:23Z",
+      "notes": ""
+    },
+    {
+      "name": "agent-role-review / review",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53313337346/job/165113001333",
+      "commit": "e9135335fbbccd3fc9d4f72be185f6b9e6f7f06f",
+      "ref": "feat/etcd-alarm-forfeit",
+      "date": "2027-01-02T15:13:15Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

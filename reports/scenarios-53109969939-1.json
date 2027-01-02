@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-53109969939-1",
+  "title": "main at 03c223f",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "03c223f86d06af3a45ce240020834716c0159b60",
+  "date": "2027-01-01T11:47:08Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53109969939"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53109969939/job/164461504523",
+      "commit": "03c223f86d06af3a45ce240020834716c0159b60",
+      "ref": "ci/weekly-full-node-run",
+      "date": "2027-01-01T07:58:11Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53109969939/job/164461540070",
+      "commit": "03c223f86d06af3a45ce240020834716c0159b60",
+      "ref": "ci/weekly-full-node-run",
+      "date": "2027-01-01T08:19:07Z",
+      "notes": "Skipped packages have no test files."
+    },
+    {
+      "name": "scenarios / lifecycle.reboot-under-load",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53109969939/job/164468379808",
+      "commit": "03c223f86d06af3a45ce240020834716c0159b60",
+      "ref": "ci/weekly-full-node-run",
+      "date": "2027-01-01T08:37:53Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / report",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53109969939/job/164474541025",
+      "commit": "03c223f86d06af3a45ce240020834716c0159b60",
+      "ref": "ci/weekly-full-node-run",
+      "date": "2027-01-01T08:38:10Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

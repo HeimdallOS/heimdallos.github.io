@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-52989600143-1",
+  "title": "main at ccfa7b2",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "ccfa7b27384911c711daa54c2bff2f9d9687520c",
+  "date": "2026-12-31T15:41:16Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52989600143"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52989600143/job/164068566596",
+      "commit": "ccfa7b27384911c711daa54c2bff2f9d9687520c",
+      "ref": "feat/etcd-backup-status",
+      "date": "2026-12-31T15:21:09Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52989600143/job/164068654600",
+      "commit": "ccfa7b27384911c711daa54c2bff2f9d9687520c",
+      "ref": "feat/etcd-backup-status",
+      "date": "2026-12-31T15:22:22Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / report",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52989600143/job/164069273099",
+      "commit": "ccfa7b27384911c711daa54c2bff2f9d9687520c",
+      "ref": "feat/etcd-backup-status",
+      "date": "2026-12-31T15:22:37Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / matrix.id",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52989600143/job/164069276413",
+      "commit": "ccfa7b27384911c711daa54c2bff2f9d9687520c",
+      "ref": "feat/etcd-backup-status",
+      "date": "2026-12-31T15:22:22Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-52788005224-1",
+  "title": "main at 9542cee",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "9542cee8e2d0d2eb1e349d16f4c3f589c458cd7a",
+  "date": "2026-12-30T17:57:53Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52788005224"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52788005224/job/163393862887",
+      "commit": "9542cee8e2d0d2eb1e349d16f4c3f589c458cd7a",
+      "ref": "fix/diagnostics-out-of-pid1",
+      "date": "2026-12-30T16:08:19Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52788005224/job/163394003670",
+      "commit": "9542cee8e2d0d2eb1e349d16f4c3f589c458cd7a",
+      "ref": "fix/diagnostics-out-of-pid1",
+      "date": "2026-12-30T16:33:26Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / report",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52788005224/job/163409840068",
+      "commit": "9542cee8e2d0d2eb1e349d16f4c3f589c458cd7a",
+      "ref": "fix/diagnostics-out-of-pid1",
+      "date": "2026-12-30T16:33:40Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / matrix.id",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52788005224/job/163409841809",
+      "commit": "9542cee8e2d0d2eb1e349d16f4c3f589c458cd7a",
+      "ref": "fix/diagnostics-out-of-pid1",
+      "date": "2026-12-30T16:33:26Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

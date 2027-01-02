@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-53018190668-1",
+  "title": "main at a34695e",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "a34695ed94b4996e3f549c6a26d2d19fc9d4ede5",
+  "date": "2026-12-31T22:10:45Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53018190668"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53018190668/job/164164505774",
+      "commit": "a34695ed94b4996e3f549c6a26d2d19fc9d4ede5",
+      "ref": "feat/kubernetes-upgrade",
+      "date": "2026-12-31T18:36:20Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53018190668/job/164164507674",
+      "commit": "a34695ed94b4996e3f549c6a26d2d19fc9d4ede5",
+      "ref": "feat/kubernetes-upgrade",
+      "date": "2026-12-31T18:36:11Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53018190668/job/164164509529",
+      "commit": "a34695ed94b4996e3f549c6a26d2d19fc9d4ede5",
+      "ref": "feat/kubernetes-upgrade",
+      "date": "2026-12-31T18:36:12Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53018190668/job/164164509792",
+      "commit": "a34695ed94b4996e3f549c6a26d2d19fc9d4ede5",
+      "ref": "feat/kubernetes-upgrade",
+      "date": "2026-12-31T18:36:12Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

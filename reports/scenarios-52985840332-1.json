@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "id": "scenarios-52985840332-1",
+  "title": "main at c1e8674",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "c1e86749db5819f66c1fa01f07f86156f262792e",
+  "date": "2026-12-31T15:41:26Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52985840332"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52985840332/job/164056233370",
+      "commit": "c1e86749db5819f66c1fa01f07f86156f262792e",
+      "ref": "issue-166",
+      "date": "2026-12-31T14:56:28Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52985840332/job/164056289484",
+      "commit": "c1e86749db5819f66c1fa01f07f86156f262792e",
+      "ref": "issue-166",
+      "date": "2026-12-31T15:17:28Z",
+      "notes": "Skipped packages have no test files."
+    },
+    {
+      "name": "scenarios / etcd.partition",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52985840332/job/164066788583",
+      "commit": "c1e86749db5819f66c1fa01f07f86156f262792e",
+      "ref": "issue-166",
+      "date": "2026-12-31T15:22:03Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / lifecycle.reboot-under-load",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52985840332/job/164066788738",
+      "commit": "c1e86749db5819f66c1fa01f07f86156f262792e",
+      "ref": "issue-166",
+      "date": "2026-12-31T15:22:03Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / report",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52985840332/job/164069107721",
+      "commit": "c1e86749db5819f66c1fa01f07f86156f262792e",
+      "ref": "issue-166",
+      "date": "2026-12-31T15:22:21Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

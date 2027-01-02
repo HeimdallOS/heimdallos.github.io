@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-52735512777-1",
+  "title": "main at 8ce46db",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "8ce46db11bc4b6a0fb874d20029b2bb8dd5378ec",
+  "date": "2026-12-30T17:58:46Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52735512777"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52735512777/job/163215490199",
+      "commit": "8ce46db11bc4b6a0fb874d20029b2bb8dd5378ec",
+      "ref": "test/discovery-reboot-race",
+      "date": "2026-12-30T10:57:23Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52735512777/job/163215492805",
+      "commit": "8ce46db11bc4b6a0fb874d20029b2bb8dd5378ec",
+      "ref": "test/discovery-reboot-race",
+      "date": "2026-12-30T10:57:13Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52735512777/job/163215492842",
+      "commit": "8ce46db11bc4b6a0fb874d20029b2bb8dd5378ec",
+      "ref": "test/discovery-reboot-race",
+      "date": "2026-12-30T10:57:13Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52735512777/job/163215495717",
+      "commit": "8ce46db11bc4b6a0fb874d20029b2bb8dd5378ec",
+      "ref": "test/discovery-reboot-race",
+      "date": "2026-12-30T10:57:13Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

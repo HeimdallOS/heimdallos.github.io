@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-52897264551-1",
+  "title": "main at c86412d",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "c86412d50a9afeba176441c5c2d41146b3939ad8",
+  "date": "2026-12-31T07:13:45Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52897264551"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52897264551/job/163763291783",
+      "commit": "c86412d50a9afeba176441c5c2d41146b3939ad8",
+      "ref": "feat/talosctl-alias",
+      "date": "2026-12-31T03:54:50Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52897264551/job/163763293253",
+      "commit": "c86412d50a9afeba176441c5c2d41146b3939ad8",
+      "ref": "feat/talosctl-alias",
+      "date": "2026-12-31T03:54:37Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52897264551/job/163763294420",
+      "commit": "c86412d50a9afeba176441c5c2d41146b3939ad8",
+      "ref": "feat/talosctl-alias",
+      "date": "2026-12-31T03:54:37Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52897264551/job/163763295006",
+      "commit": "c86412d50a9afeba176441c5c2d41146b3939ad8",
+      "ref": "feat/talosctl-alias",
+      "date": "2026-12-31T03:54:37Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

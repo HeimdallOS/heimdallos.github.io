@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-52986170599-1",
+  "title": "main at f2786dd",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "f2786dd4c7f659c5740f8f224f139afc0cf530b3",
+  "date": "2026-12-31T15:41:21Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52986170599"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52986170599/job/164057149439",
+      "commit": "f2786dd4c7f659c5740f8f224f139afc0cf530b3",
+      "ref": "fix/upgrade-k8s-prune",
+      "date": "2026-12-31T14:59:16Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52986170599/job/164057627242",
+      "commit": "f2786dd4c7f659c5740f8f224f139afc0cf530b3",
+      "ref": "fix/upgrade-k8s-prune",
+      "date": "2026-12-31T15:22:09Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / report",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52986170599/job/164069162405",
+      "commit": "f2786dd4c7f659c5740f8f224f139afc0cf530b3",
+      "ref": "fix/upgrade-k8s-prune",
+      "date": "2026-12-31T15:22:35Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / matrix.id",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52986170599/job/164069164242",
+      "commit": "f2786dd4c7f659c5740f8f224f139afc0cf530b3",
+      "ref": "fix/upgrade-k8s-prune",
+      "date": "2026-12-31T15:22:09Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

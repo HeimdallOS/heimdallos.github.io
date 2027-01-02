@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "id": "scenarios-52979254145-1",
+  "title": "v1.15.0-heimdall.1 at 1016986",
+  "version": "v1.15.0-heimdall.1",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "1016986870909b5c0229353238194fc15b204f6a",
+  "date": "2026-12-31T15:41:45Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52979254145"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52979254145/job/164034222850",
+      "commit": "1016986870909b5c0229353238194fc15b204f6a",
+      "ref": "issue-154",
+      "date": "2026-12-31T14:11:28Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52979254145/job/164034303949",
+      "commit": "1016986870909b5c0229353238194fc15b204f6a",
+      "ref": "issue-154",
+      "date": "2026-12-31T14:39:48Z",
+      "notes": "Skipped packages have no test files."
+    },
+    {
+      "name": "scenarios / lifecycle.reboot-under-load",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52979254145/job/164048166616",
+      "commit": "1016986870909b5c0229353238194fc15b204f6a",
+      "ref": "issue-154",
+      "date": "2026-12-31T15:05:04Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / config.targeted-patches",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52979254145/job/164048166650",
+      "commit": "1016986870909b5c0229353238194fc15b204f6a",
+      "ref": "issue-154",
+      "date": "2026-12-31T14:59:46Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / report",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52979254145/job/164060516981",
+      "commit": "1016986870909b5c0229353238194fc15b204f6a",
+      "ref": "issue-154",
+      "date": "2026-12-31T15:07:39Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [
+    {
+      "name": "config.targeted-patches: Replace the addresses of one link and leave the other link unchanged",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-52979254145-artifact-18338257568.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52979254145",
+      "notes": "Cluster: QEMU, single, 172.20.20.0/24. HeimdallOS v1.15.0-heimdall.1. Took 6m0s."
+    },
+    {
+      "name": "config.bad-patch-rollback",
+      "verdict": "not-run",
+      "recording": null,
+      "link": "https://github.com/HeimdallOS/heimdall/issues/121",
+      "notes": "Quarantined pending the linked issue; this is not a pass."
+    }
+  ],
+  "coverage": {
+    "percent": 0.16,
+    "link": null,
+    "verified_live": {
+      "percent": 0.16,
+      "covered": 5,
+      "total": 3100,
+      "notes": "inventory elements named in covers: of scenarios that passed on a live cluster"
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-53021669464-1",
+  "title": "main at b42ef5d",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "b42ef5d7f2c54634ea9f6ca3c358be24fce0bc25",
+  "date": "2026-12-31T22:09:01Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53021669464"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53021669464/job/164176139831",
+      "commit": "b42ef5d7f2c54634ea9f6ca3c358be24fce0bc25",
+      "ref": "fix/inventory-counts",
+      "date": "2026-12-31T19:01:27Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53021669464/job/164176217597",
+      "commit": "b42ef5d7f2c54634ea9f6ca3c358be24fce0bc25",
+      "ref": "fix/inventory-counts",
+      "date": "2026-12-31T19:01:28Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / matrix.id",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53021669464/job/164176218397",
+      "commit": "b42ef5d7f2c54634ea9f6ca3c358be24fce0bc25",
+      "ref": "fix/inventory-counts",
+      "date": "2026-12-31T19:01:28Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53021669464/job/164176219034",
+      "commit": "b42ef5d7f2c54634ea9f6ca3c358be24fce0bc25",
+      "ref": "fix/inventory-counts",
+      "date": "2026-12-31T19:01:28Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

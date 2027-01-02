@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "id": "scenarios-53215082767-1",
+  "title": "v1.15.0-heimdall.1 at 2b79664",
+  "version": "v1.15.0-heimdall.1",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "2b796646dcebc81910d40a1433af310b75c6a27c",
+  "date": "2027-01-02T01:34:46Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53215082767"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53215082767/job/164792889356",
+      "commit": "2b796646dcebc81910d40a1433af310b75c6a27c",
+      "ref": "issue-166",
+      "date": "2027-01-01T23:18:22Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53215082767/job/164792932354",
+      "commit": "2b796646dcebc81910d40a1433af310b75c6a27c",
+      "ref": "issue-166",
+      "date": "2027-01-01T23:35:58Z",
+      "notes": "Skipped packages have no test files."
+    },
+    {
+      "name": "scenarios / etcd.partition",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53215082767/job/164799259329",
+      "commit": "2b796646dcebc81910d40a1433af310b75c6a27c",
+      "ref": "issue-166",
+      "date": "2027-01-01T23:52:52Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / lifecycle.reboot-under-load",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53215082767/job/164799259410",
+      "commit": "2b796646dcebc81910d40a1433af310b75c6a27c",
+      "ref": "issue-166",
+      "date": "2027-01-02T00:26:09Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / report",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53215082767/job/164817051902",
+      "commit": "2b796646dcebc81910d40a1433af310b75c6a27c",
+      "ref": "issue-166",
+      "date": "2027-01-02T00:26:23Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [
+    {
+      "name": "etcd.partition: Cut the etcd leader off from the other control plane nodes and heal the partition",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-53215082767-artifact-18431859175.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53215082767",
+      "notes": "Cluster: QEMU, ha-3cp-3w, 172.20.20.0/24. HeimdallOS v1.15.0-heimdall.1. Took 14m0s."
+    },
+    {
+      "name": "lifecycle.reboot-under-load: Reboot every node in turn while the workloads run",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-53215082767-artifact-18434457603.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53215082767",
+      "notes": "Cluster: QEMU, ha-3cp-3w, 172.20.21.0/24. HeimdallOS v1.15.0-heimdall.1. Took 14m0s."
+    },
+    {
+      "name": "config.bad-patch-rollback",
+      "verdict": "not-run",
+      "recording": null,
+      "link": "https://github.com/HeimdallOS/heimdall/issues/121",
+      "notes": "Quarantined pending the linked issue; this is not a pass."
+    }
+  ],
+  "coverage": {
+    "percent": 0.64,
+    "link": null,
+    "verified_live": {
+      "percent": 0.64,
+      "covered": 20,
+      "total": 3125,
+      "notes": "inventory elements named in covers: of scenarios that passed on a live cluster"
+    }
+  }
+}

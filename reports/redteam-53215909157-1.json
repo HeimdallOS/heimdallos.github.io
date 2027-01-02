@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-53215909157-1",
+  "title": "main at 5045bf7",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "5045bf7db6a0adfe335a32ab03d0a0c8e09b0e34",
+  "date": "2027-01-02T01:35:38Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53215909157"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53215909157/job/164795164986",
+      "commit": "5045bf7db6a0adfe335a32ab03d0a0c8e09b0e34",
+      "ref": "docs/selinux-shared-volumes",
+      "date": "2027-01-01T23:25:46Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53215909157/job/164795166625",
+      "commit": "5045bf7db6a0adfe335a32ab03d0a0c8e09b0e34",
+      "ref": "docs/selinux-shared-volumes",
+      "date": "2027-01-01T23:24:33Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53215909157/job/164795166718",
+      "commit": "5045bf7db6a0adfe335a32ab03d0a0c8e09b0e34",
+      "ref": "docs/selinux-shared-volumes",
+      "date": "2027-01-01T23:24:33Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53215909157/job/164795167703",
+      "commit": "5045bf7db6a0adfe335a32ab03d0a0c8e09b0e34",
+      "ref": "docs/selinux-shared-volumes",
+      "date": "2027-01-01T23:24:33Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

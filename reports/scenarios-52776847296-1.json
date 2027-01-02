@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "scenarios-52776847296-1",
+  "title": "v1.15.0-heimdall.1 at 36c000b",
+  "version": "v1.15.0-heimdall.1",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "36c000b950a89ba013f707265633c6210d7200b0",
+  "date": "2026-12-30T17:58:08Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52776847296"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52776847296/job/163355418696",
+      "commit": "36c000b950a89ba013f707265633c6210d7200b0",
+      "ref": "fix/vex-openssl-unreachable",
+      "date": "2026-12-30T15:06:24Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52776847296/job/163355546968",
+      "commit": "36c000b950a89ba013f707265633c6210d7200b0",
+      "ref": "fix/vex-openssl-unreachable",
+      "date": "2026-12-30T15:10:31Z",
+      "notes": "Skipped packages have no test files."
+    },
+    {
+      "name": "scenarios / lifecycle.reboot-under-load",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52776847296/job/163358085598",
+      "commit": "36c000b950a89ba013f707265633c6210d7200b0",
+      "ref": "fix/vex-openssl-unreachable",
+      "date": "2026-12-30T15:36:18Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / report",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52776847296/job/163374195052",
+      "commit": "36c000b950a89ba013f707265633c6210d7200b0",
+      "ref": "fix/vex-openssl-unreachable",
+      "date": "2026-12-30T15:36:46Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [
+    {
+      "name": "lifecycle.reboot-under-load: Reboot every node in turn while the workloads run",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-52776847296-artifact-18254236002.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52776847296",
+      "notes": "Cluster: QEMU, ha-3cp-3w, 172.20.20.0/24. HeimdallOS v1.15.0-heimdall.1. Took 12m0s."
+    },
+    {
+      "name": "config.bad-patch-rollback",
+      "verdict": "not-run",
+      "recording": null,
+      "link": "https://github.com/HeimdallOS/heimdall/issues/121",
+      "notes": "Quarantined pending the linked issue; this is not a pass."
+    }
+  ],
+  "coverage": {
+    "percent": 0.19,
+    "link": null,
+    "verified_live": {
+      "percent": 0.19,
+      "covered": 6,
+      "total": 3100,
+      "notes": "inventory elements named in covers: of scenarios that passed on a live cluster"
+    }
+  }
+}

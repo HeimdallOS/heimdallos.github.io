@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-53015207659-1",
+  "title": "main at ab72deb",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "ab72deb18eaf00014de4602675d38784d1e35dbc",
+  "date": "2026-12-31T22:10:54Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53015207659"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53015207659/job/164154574633",
+      "commit": "ab72deb18eaf00014de4602675d38784d1e35dbc",
+      "ref": "fix/rotate-ca-kubelet-timeout",
+      "date": "2026-12-31T18:15:51Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53015207659/job/164154577776",
+      "commit": "ab72deb18eaf00014de4602675d38784d1e35dbc",
+      "ref": "fix/rotate-ca-kubelet-timeout",
+      "date": "2026-12-31T18:15:19Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53015207659/job/164154577816",
+      "commit": "ab72deb18eaf00014de4602675d38784d1e35dbc",
+      "ref": "fix/rotate-ca-kubelet-timeout",
+      "date": "2026-12-31T18:15:20Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53015207659/job/164154577988",
+      "commit": "ab72deb18eaf00014de4602675d38784d1e35dbc",
+      "ref": "fix/rotate-ca-kubelet-timeout",
+      "date": "2026-12-31T18:15:20Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

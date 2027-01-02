@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-52860380770-1",
+  "title": "main at 778b6d9",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "778b6d9f42599f4cde87b18aa008d2045aaa39ab",
+  "date": "2026-12-30T23:57:57Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52860380770"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52860380770/job/163640089810",
+      "commit": "778b6d9f42599f4cde87b18aa008d2045aaa39ab",
+      "ref": "fix/rotate-ca-leftover-cas",
+      "date": "2026-12-30T23:16:44Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52860380770/job/163640208148",
+      "commit": "778b6d9f42599f4cde87b18aa008d2045aaa39ab",
+      "ref": "fix/rotate-ca-leftover-cas",
+      "date": "2026-12-30T23:16:45Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / matrix.id",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52860380770/job/163640209459",
+      "commit": "778b6d9f42599f4cde87b18aa008d2045aaa39ab",
+      "ref": "fix/rotate-ca-leftover-cas",
+      "date": "2026-12-30T23:16:45Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52860380770/job/163640210882",
+      "commit": "778b6d9f42599f4cde87b18aa008d2045aaa39ab",
+      "ref": "fix/rotate-ca-leftover-cas",
+      "date": "2026-12-30T23:16:45Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

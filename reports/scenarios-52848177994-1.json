@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-52848177994-1",
+  "title": "main at f6a2349",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "f6a234948495baa23eb86edfaf34ee0a8239a3ea",
+  "date": "2026-12-30T23:58:41Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52848177994"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52848177994/job/163598831142",
+      "commit": "f6a234948495baa23eb86edfaf34ee0a8239a3ea",
+      "ref": "test/catalog-disk-usage",
+      "date": "2026-12-30T21:57:28Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52848177994/job/163598925483",
+      "commit": "f6a234948495baa23eb86edfaf34ee0a8239a3ea",
+      "ref": "test/catalog-disk-usage",
+      "date": "2026-12-30T21:57:28Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / matrix.id",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52848177994/job/163598926443",
+      "commit": "f6a234948495baa23eb86edfaf34ee0a8239a3ea",
+      "ref": "test/catalog-disk-usage",
+      "date": "2026-12-30T21:57:28Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52848177994/job/163598927065",
+      "commit": "f6a234948495baa23eb86edfaf34ee0a8239a3ea",
+      "ref": "test/catalog-disk-usage",
+      "date": "2026-12-30T21:57:28Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

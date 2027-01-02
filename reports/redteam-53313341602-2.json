@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-53313341602-2",
+  "title": "main at 37350de",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "37350de727dbc8bc9a41d2992b951bf7e56dee81",
+  "date": "2027-01-02T15:46:18Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53313341602"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53313341602/job/165113041038",
+      "commit": "37350de727dbc8bc9a41d2992b951bf7e56dee81",
+      "ref": "feat/diagnostics-subresources",
+      "date": "2027-01-02T15:13:31Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53313341602/job/165113043284",
+      "commit": "37350de727dbc8bc9a41d2992b951bf7e56dee81",
+      "ref": "feat/diagnostics-subresources",
+      "date": "2027-01-02T15:13:21Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53313341602/job/165113043387",
+      "commit": "37350de727dbc8bc9a41d2992b951bf7e56dee81",
+      "ref": "feat/diagnostics-subresources",
+      "date": "2027-01-02T15:13:21Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53313341602/job/165113043597",
+      "commit": "37350de727dbc8bc9a41d2992b951bf7e56dee81",
+      "ref": "feat/diagnostics-subresources",
+      "date": "2027-01-02T15:13:21Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

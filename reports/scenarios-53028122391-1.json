@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-53028122391-1",
+  "title": "main at a3f21e2",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "a3f21e22d3b5ce4c949d8bf44d3069894063893a",
+  "date": "2026-12-31T22:08:41Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53028122391"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53028122391/job/164197669235",
+      "commit": "a3f21e22d3b5ce4c949d8bf44d3069894063893a",
+      "ref": "feat/kubernetes-upgrade",
+      "date": "2026-12-31T19:48:55Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53028122391/job/164197729566",
+      "commit": "a3f21e22d3b5ce4c949d8bf44d3069894063893a",
+      "ref": "feat/kubernetes-upgrade",
+      "date": "2026-12-31T21:11:59Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / report",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53028122391/job/164233730214",
+      "commit": "a3f21e22d3b5ce4c949d8bf44d3069894063893a",
+      "ref": "feat/kubernetes-upgrade",
+      "date": "2026-12-31T21:12:10Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / matrix.id",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53028122391/job/164233731308",
+      "commit": "a3f21e22d3b5ce4c949d8bf44d3069894063893a",
+      "ref": "feat/kubernetes-upgrade",
+      "date": "2026-12-31T21:11:59Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

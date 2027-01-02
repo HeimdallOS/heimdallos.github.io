@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-52856308968-1",
+  "title": "main at f38e122",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "f38e1220a80bbf9e0bc3b204c40f7223ba7738ac",
+  "date": "2026-12-30T23:59:48Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52856308968"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52856308968/job/163626346171",
+      "commit": "f38e1220a80bbf9e0bc3b204c40f7223ba7738ac",
+      "ref": "issue-165",
+      "date": "2026-12-30T22:50:53Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52856308968/job/163626348285",
+      "commit": "f38e1220a80bbf9e0bc3b204c40f7223ba7738ac",
+      "ref": "issue-165",
+      "date": "2026-12-30T22:49:18Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52856308968/job/163626349564",
+      "commit": "f38e1220a80bbf9e0bc3b204c40f7223ba7738ac",
+      "ref": "issue-165",
+      "date": "2026-12-30T22:49:18Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52856308968/job/163626349674",
+      "commit": "f38e1220a80bbf9e0bc3b204c40f7223ba7738ac",
+      "ref": "issue-165",
+      "date": "2026-12-30T22:49:18Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

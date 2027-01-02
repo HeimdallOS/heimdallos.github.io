@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "scenarios-53000222353-1",
+  "title": "v1.15.0-heimdall.4 at 078f18e",
+  "version": "v1.15.0-heimdall.4",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "078f18e82c6d5c04d900a1f786d20b15660f9c16",
+  "date": "2026-12-31T22:09:38Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53000222353"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53000222353/job/164104273724",
+      "commit": "078f18e82c6d5c04d900a1f786d20b15660f9c16",
+      "ref": "fix/control-plane-one-by-one",
+      "date": "2026-12-31T16:32:34Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53000222353/job/164104452887",
+      "commit": "078f18e82c6d5c04d900a1f786d20b15660f9c16",
+      "ref": "fix/control-plane-one-by-one",
+      "date": "2026-12-31T17:11:31Z",
+      "notes": "Skipped packages have no test files."
+    },
+    {
+      "name": "scenarios / upgrade.control-plane-at-once",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53000222353/job/164123751615",
+      "commit": "078f18e82c6d5c04d900a1f786d20b15660f9c16",
+      "ref": "fix/control-plane-one-by-one",
+      "date": "2026-12-31T18:22:39Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / report",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53000222353/job/164158111633",
+      "commit": "078f18e82c6d5c04d900a1f786d20b15660f9c16",
+      "ref": "fix/control-plane-one-by-one",
+      "date": "2026-12-31T18:22:56Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [
+    {
+      "name": "upgrade.control-plane-at-once: Upgrade and reboot all control plane nodes with one command each",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-53000222353-artifact-18351615070.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53000222353",
+      "notes": "Cluster: QEMU, ha-3cp-1w, 172.20.20.0/24. HeimdallOS v1.15.0-heimdall.4. Took 14m0s."
+    },
+    {
+      "name": "config.bad-patch-rollback",
+      "verdict": "not-run",
+      "recording": null,
+      "link": "https://github.com/HeimdallOS/heimdall/issues/121",
+      "notes": "Quarantined pending the linked issue; this is not a pass."
+    }
+  ],
+  "coverage": {
+    "percent": 0.25,
+    "link": null,
+    "verified_live": {
+      "percent": 0.25,
+      "covered": 8,
+      "total": 3100,
+      "notes": "inventory elements named in covers: of scenarios that passed on a live cluster"
+    }
+  }
+}

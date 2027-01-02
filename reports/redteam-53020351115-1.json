@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-53020351115-1",
+  "title": "main at 733fc9d",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "733fc9d426b6d3e2252e22cc4131d7a9b42b5ed5",
+  "date": "2026-12-31T22:10:40Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53020351115"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53020351115/job/164171755058",
+      "commit": "733fc9d426b6d3e2252e22cc4131d7a9b42b5ed5",
+      "ref": "fix/catalog-e2e-wait-for-api",
+      "date": "2026-12-31T18:51:55Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53020351115/job/164171757492",
+      "commit": "733fc9d426b6d3e2252e22cc4131d7a9b42b5ed5",
+      "ref": "fix/catalog-e2e-wait-for-api",
+      "date": "2026-12-31T18:51:47Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53020351115/job/164171757621",
+      "commit": "733fc9d426b6d3e2252e22cc4131d7a9b42b5ed5",
+      "ref": "fix/catalog-e2e-wait-for-api",
+      "date": "2026-12-31T18:51:47Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53020351115/job/164171758942",
+      "commit": "733fc9d426b6d3e2252e22cc4131d7a9b42b5ed5",
+      "ref": "fix/catalog-e2e-wait-for-api",
+      "date": "2026-12-31T18:51:47Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-53048069740-1",
+  "title": "main at 4cf37c4",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "4cf37c475b6081e8b989b0d4f2a0cb8447ec388a",
+  "date": "2027-01-01T03:10:37Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53048069740"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53048069740/job/164263443495",
+      "commit": "4cf37c475b6081e8b989b0d4f2a0cb8447ec388a",
+      "ref": "fix/nodeapi-rights",
+      "date": "2026-12-31T22:24:31Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53048069740/job/164263488230",
+      "commit": "4cf37c475b6081e8b989b0d4f2a0cb8447ec388a",
+      "ref": "fix/nodeapi-rights",
+      "date": "2026-12-31T23:15:09Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / report",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53048069740/job/164282848452",
+      "commit": "4cf37c475b6081e8b989b0d4f2a0cb8447ec388a",
+      "ref": "fix/nodeapi-rights",
+      "date": "2026-12-31T23:17:03Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / matrix.id",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53048069740/job/164282849629",
+      "commit": "4cf37c475b6081e8b989b0d4f2a0cb8447ec388a",
+      "ref": "fix/nodeapi-rights",
+      "date": "2026-12-31T23:15:09Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

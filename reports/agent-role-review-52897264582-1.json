@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "agent-role-review-52897264582-1",
+  "title": "main at c86412d",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "c86412d50a9afeba176441c5c2d41146b3939ad8",
+  "date": "2026-12-31T07:13:56Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52897264582"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. This is advisory workflow evidence. A green job may have skipped the agent; read its PR comment for the review outcome.",
+  "suites": [
+    {
+      "name": "agent-role-review / review",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52897264582/job/163763290971",
+      "commit": "c86412d50a9afeba176441c5c2d41146b3939ad8",
+      "ref": "feat/talosctl-alias",
+      "date": "2026-12-31T03:54:51Z",
+      "notes": ""
+    },
+    {
+      "name": "agent-role-review / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52897264582/job/163763291162",
+      "commit": "c86412d50a9afeba176441c5c2d41146b3939ad8",
+      "ref": "feat/talosctl-alias",
+      "date": "2026-12-31T03:55:03Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

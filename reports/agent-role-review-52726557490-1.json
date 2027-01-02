@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "agent-role-review-52726557490-1",
+  "title": "main at 99bc4ce",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "99bc4cea3111a857e8efca864607b0a6f03faf3c",
+  "date": "2026-12-30T17:59:18Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52726557490"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. This is advisory workflow evidence. A green job may have skipped the agent; read its PR comment for the review outcome.",
+  "suites": [
+    {
+      "name": "agent-role-review / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52726557490/job/163185188799",
+      "commit": "99bc4cea3111a857e8efca864607b0a6f03faf3c",
+      "ref": "fix/nodeapi-out-of-pid1",
+      "date": "2026-12-30T10:01:29Z",
+      "notes": ""
+    },
+    {
+      "name": "agent-role-review / review",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52726557490/job/163185189199",
+      "commit": "99bc4cea3111a857e8efca864607b0a6f03faf3c",
+      "ref": "fix/nodeapi-out-of-pid1",
+      "date": "2026-12-30T10:01:32Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

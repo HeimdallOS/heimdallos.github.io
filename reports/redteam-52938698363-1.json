@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-52938698363-1",
+  "title": "main at 59536e3",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "59536e38d1b1dd19bdcc185de32f13099c153da3",
+  "date": "2026-12-31T15:44:09Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52938698363"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52938698363/job/163899182841",
+      "commit": "59536e38d1b1dd19bdcc185de32f13099c153da3",
+      "ref": "feat/rotate-ca-wait",
+      "date": "2026-12-31T09:23:07Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52938698363/job/163899184623",
+      "commit": "59536e38d1b1dd19bdcc185de32f13099c153da3",
+      "ref": "feat/rotate-ca-wait",
+      "date": "2026-12-31T09:20:56Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52938698363/job/163899184922",
+      "commit": "59536e38d1b1dd19bdcc185de32f13099c153da3",
+      "ref": "feat/rotate-ca-wait",
+      "date": "2026-12-31T09:20:56Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52938698363/job/163899186415",
+      "commit": "59536e38d1b1dd19bdcc185de32f13099c153da3",
+      "ref": "feat/rotate-ca-wait",
+      "date": "2026-12-31T09:20:57Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

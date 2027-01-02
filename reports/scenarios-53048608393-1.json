@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-53048608393-1",
+  "title": "main at 64ab854",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "64ab85412962e7c7828ff14a4e080c0be271d335",
+  "date": "2027-01-01T03:10:34Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53048608393"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53048608393/job/164265241933",
+      "commit": "64ab85412962e7c7828ff14a4e080c0be271d335",
+      "ref": "feat/nodeapi-reboot-quorum",
+      "date": "2026-12-31T22:29:17Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53048608393/job/164265311128",
+      "commit": "64ab85412962e7c7828ff14a4e080c0be271d335",
+      "ref": "feat/nodeapi-reboot-quorum",
+      "date": "2026-12-31T22:57:19Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / report",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53048608393/job/164276094968",
+      "commit": "64ab85412962e7c7828ff14a4e080c0be271d335",
+      "ref": "feat/nodeapi-reboot-quorum",
+      "date": "2026-12-31T22:57:27Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / matrix.id",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53048608393/job/164276096867",
+      "commit": "64ab85412962e7c7828ff14a4e080c0be271d335",
+      "ref": "feat/nodeapi-reboot-quorum",
+      "date": "2026-12-31T22:57:19Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

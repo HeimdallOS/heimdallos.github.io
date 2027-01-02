@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-53118547648-1",
+  "title": "main at a57035b",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "a57035ba691587796197e03198db37d8b3587038",
+  "date": "2027-01-01T11:46:30Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53118547648"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53118547648/job/164488308959",
+      "commit": "a57035ba691587796197e03198db37d8b3587038",
+      "ref": "fix/provisioner-service-ready",
+      "date": "2027-01-01T09:20:41Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53118547648/job/164488367141",
+      "commit": "a57035ba691587796197e03198db37d8b3587038",
+      "ref": "fix/provisioner-service-ready",
+      "date": "2027-01-01T09:20:41Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / matrix.id",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53118547648/job/164488367311",
+      "commit": "a57035ba691587796197e03198db37d8b3587038",
+      "ref": "fix/provisioner-service-ready",
+      "date": "2027-01-01T09:20:41Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53118547648/job/164488367775",
+      "commit": "a57035ba691587796197e03198db37d8b3587038",
+      "ref": "fix/provisioner-service-ready",
+      "date": "2027-01-01T09:20:41Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

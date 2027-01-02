@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-52996507739-1",
+  "title": "main at 3457ec2",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "3457ec21f20b50ed16f4d75e4bd7715847bbc796",
+  "date": "2026-12-31T22:10:01Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52996507739"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52996507739/job/164091824451",
+      "commit": "3457ec21f20b50ed16f4d75e4bd7715847bbc796",
+      "ref": "test/tla-failure-scenarios",
+      "date": "2026-12-31T16:07:39Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52996507739/job/164091911337",
+      "commit": "3457ec21f20b50ed16f4d75e4bd7715847bbc796",
+      "ref": "test/tla-failure-scenarios",
+      "date": "2026-12-31T16:07:49Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / report",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52996507739/job/164091996497",
+      "commit": "3457ec21f20b50ed16f4d75e4bd7715847bbc796",
+      "ref": "test/tla-failure-scenarios",
+      "date": "2026-12-31T16:08:01Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / matrix.id",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52996507739/job/164091998283",
+      "commit": "3457ec21f20b50ed16f4d75e4bd7715847bbc796",
+      "ref": "test/tla-failure-scenarios",
+      "date": "2026-12-31T16:07:49Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-52951919725-1",
+  "title": "main at ed8e192",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "ed8e192549346506d79cfd96dcd29836fb316834",
+  "date": "2026-12-31T15:42:24Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52951919725"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52951919725/job/163943417486",
+      "commit": "ed8e192549346506d79cfd96dcd29836fb316834",
+      "ref": "fix/etcd-removed-member",
+      "date": "2026-12-31T11:01:06Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52951919725/job/163945714634",
+      "commit": "ed8e192549346506d79cfd96dcd29836fb316834",
+      "ref": "fix/etcd-removed-member",
+      "date": "2026-12-31T11:07:31Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "scenarios / report",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52951919725/job/163948715916",
+      "commit": "ed8e192549346506d79cfd96dcd29836fb316834",
+      "ref": "fix/etcd-removed-member",
+      "date": "2026-12-31T11:09:20Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / matrix.id",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52951919725/job/163948717015",
+      "commit": "ed8e192549346506d79cfd96dcd29836fb316834",
+      "ref": "fix/etcd-removed-member",
+      "date": "2026-12-31T11:07:31Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

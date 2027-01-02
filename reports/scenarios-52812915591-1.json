@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "scenarios-52812915591-1",
+  "title": "main at 86e2dcd",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "86e2dcd1198e77553ed82eef1929a1de2d6770ad",
+  "date": "2026-12-30T23:59:25Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52812915591"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52812915591/job/163478992367",
+      "commit": "86e2dcd1198e77553ed82eef1929a1de2d6770ad",
+      "ref": "feat/os-metrics",
+      "date": "2026-12-30T18:27:11Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52812915591/job/163479130994",
+      "commit": "86e2dcd1198e77553ed82eef1929a1de2d6770ad",
+      "ref": "feat/os-metrics",
+      "date": "2026-12-30T18:47:25Z",
+      "notes": "Skipped packages have no test files."
+    },
+    {
+      "name": "scenarios / lifecycle.reboot-under-load",
+      "status": "cancelled",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52812915591/job/163491214380",
+      "commit": "86e2dcd1198e77553ed82eef1929a1de2d6770ad",
+      "ref": "feat/os-metrics",
+      "date": "2026-12-30T19:06:25Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / report",
+      "status": "failed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52812915591/job/163502303817",
+      "commit": "86e2dcd1198e77553ed82eef1929a1de2d6770ad",
+      "ref": "feat/os-metrics",
+      "date": "2026-12-30T19:06:47Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

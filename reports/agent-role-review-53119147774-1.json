@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "agent-role-review-53119147774-1",
+  "title": "main at 379ceef",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "379ceef50ea84f49782aa6e3a1f067b0efd5093e",
+  "date": "2027-01-01T11:48:26Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53119147774"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. This is advisory workflow evidence. A green job may have skipped the agent; read its PR comment for the review outcome.",
+  "suites": [
+    {
+      "name": "agent-role-review / review",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53119147774/job/164490203004",
+      "commit": "379ceef50ea84f49782aa6e3a1f067b0efd5093e",
+      "ref": "fix/selinux-new-volume",
+      "date": "2027-01-01T09:26:29Z",
+      "notes": ""
+    },
+    {
+      "name": "agent-role-review / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53119147774/job/164490203338",
+      "commit": "379ceef50ea84f49782aa6e3a1f067b0efd5093e",
+      "ref": "fix/selinux-new-volume",
+      "date": "2027-01-01T09:26:24Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

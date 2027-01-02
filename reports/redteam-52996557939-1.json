@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-52996557939-1",
+  "title": "main at b52e9f2",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "b52e9f25656e602b6f8f9a8f80bcb3e1ca003b90",
+  "date": "2026-12-31T22:11:07Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52996557939"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52996557939/job/164091994793",
+      "commit": "b52e9f25656e602b6f8f9a8f80bcb3e1ca003b90",
+      "ref": "test/tla-failure-scenarios",
+      "date": "2026-12-31T16:08:00Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52996557939/job/164091997008",
+      "commit": "b52e9f25656e602b6f8f9a8f80bcb3e1ca003b90",
+      "ref": "test/tla-failure-scenarios",
+      "date": "2026-12-31T16:07:49Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52996557939/job/164091997535",
+      "commit": "b52e9f25656e602b6f8f9a8f80bcb3e1ca003b90",
+      "ref": "test/tla-failure-scenarios",
+      "date": "2026-12-31T16:07:49Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52996557939/job/164091997936",
+      "commit": "b52e9f25656e602b6f8f9a8f80bcb3e1ca003b90",
+      "ref": "test/tla-failure-scenarios",
+      "date": "2026-12-31T16:07:49Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

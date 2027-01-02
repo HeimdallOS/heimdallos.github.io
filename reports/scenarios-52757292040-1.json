@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "scenarios-52757292040-1",
+  "title": "v1.15.0-heimdall.1 at 3c84b24",
+  "version": "v1.15.0-heimdall.1",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "3c84b24c557338901061c65180c3f05b00df9010",
+  "date": "2026-12-30T17:58:12Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/52757292040"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes.",
+  "suites": [
+    {
+      "name": "scenarios / plan",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52757292040/job/163288846845",
+      "commit": "3c84b24c557338901061c65180c3f05b00df9010",
+      "ref": "fix/vex-kernel-7.3.10",
+      "date": "2026-12-30T13:13:36Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / build",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "unit": "Go packages",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52757292040/job/163289145809",
+      "commit": "3c84b24c557338901061c65180c3f05b00df9010",
+      "ref": "fix/vex-kernel-7.3.10",
+      "date": "2026-12-30T13:17:36Z",
+      "notes": "Skipped packages have no test files."
+    },
+    {
+      "name": "scenarios / lifecycle.reboot-under-load",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52757292040/job/163291443101",
+      "commit": "3c84b24c557338901061c65180c3f05b00df9010",
+      "ref": "fix/vex-kernel-7.3.10",
+      "date": "2026-12-30T13:30:45Z",
+      "notes": ""
+    },
+    {
+      "name": "scenarios / report",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52757292040/job/163298888220",
+      "commit": "3c84b24c557338901061c65180c3f05b00df9010",
+      "ref": "fix/vex-kernel-7.3.10",
+      "date": "2026-12-30T13:31:10Z",
+      "notes": ""
+    }
+  ],
+  "evidence": [],
+  "scenarios": [
+    {
+      "name": "lifecycle.reboot-under-load: Reboot every node in turn while the workloads run",
+      "verdict": "pass",
+      "recording": "https://heimdallos.github.io/docs/project/testing/run-52757292040-artifact-18245535212.cast",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/52757292040",
+      "notes": "Cluster: QEMU, ha-3cp-3w, 172.20.20.0/24. HeimdallOS v1.15.0-heimdall.1. Took 12m0s."
+    },
+    {
+      "name": "config.bad-patch-rollback",
+      "verdict": "not-run",
+      "recording": null,
+      "link": "https://github.com/HeimdallOS/heimdall/issues/121",
+      "notes": "Quarantined pending the linked issue; this is not a pass."
+    }
+  ],
+  "coverage": {
+    "percent": 0.19,
+    "link": null,
+    "verified_live": {
+      "percent": 0.19,
+      "covered": 6,
+      "total": 3100,
+      "notes": "inventory elements named in covers: of scenarios that passed on a live cluster"
+    }
+  }
+}
