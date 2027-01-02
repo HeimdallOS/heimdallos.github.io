@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-53313360373-2",
+  "title": "main at 0c26a6d",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "0c26a6d65f6b5b7f93c031fdb7119ff6fd928d45",
+  "date": "2027-01-02T15:46:11Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53313360373"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53313360373/job/165113200495",
+      "commit": "0c26a6d65f6b5b7f93c031fdb7119ff6fd928d45",
+      "ref": "feat/etcd-actions-from-streaming",
+      "date": "2027-01-02T15:14:51Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53313360373/job/165113201830",
+      "commit": "0c26a6d65f6b5b7f93c031fdb7119ff6fd928d45",
+      "ref": "feat/etcd-actions-from-streaming",
+      "date": "2027-01-02T15:13:46Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53313360373/job/165113202460",
+      "commit": "0c26a6d65f6b5b7f93c031fdb7119ff6fd928d45",
+      "ref": "feat/etcd-actions-from-streaming",
+      "date": "2027-01-02T15:13:46Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53313360373/job/165113202492",
+      "commit": "0c26a6d65f6b5b7f93c031fdb7119ff6fd928d45",
+      "ref": "feat/etcd-actions-from-streaming",
+      "date": "2027-01-02T15:13:46Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

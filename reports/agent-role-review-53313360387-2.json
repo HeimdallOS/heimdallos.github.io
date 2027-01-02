@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "agent-role-review-53313360387-2",
+  "title": "main at 0c26a6d",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "0c26a6d65f6b5b7f93c031fdb7119ff6fd928d45",
+  "date": "2027-01-02T15:46:35Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53313360387"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. This is advisory workflow evidence. A green job may have skipped the agent; read its PR comment for the review outcome.",
+  "suites": [
+    {
+      "name": "agent-role-review / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53313360387/job/165113192796",
+      "commit": "0c26a6d65f6b5b7f93c031fdb7119ff6fd928d45",
+      "ref": "feat/etcd-actions-from-streaming",
+      "date": "2027-01-02T15:14:17Z",
+      "notes": ""
+    },
+    {
+      "name": "agent-role-review / review",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53313360387/job/165113194697",
+      "commit": "0c26a6d65f6b5b7f93c031fdb7119ff6fd928d45",
+      "ref": "feat/etcd-actions-from-streaming",
+      "date": "2027-01-02T15:13:45Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}

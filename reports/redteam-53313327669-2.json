@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "redteam-53313327669-2",
+  "title": "main at 12508c6",
+  "version": "main",
+  "repository": "HeimdallOS/heimdall",
+  "commit": "12508c6a3bc35a615315715b2a06f80cd3146d7f",
+  "date": "2027-01-02T15:46:24Z",
+  "runs": [
+    "https://github.com/HeimdallOS/heimdall/actions/runs/53313327669"
+  ],
+  "notes": "Workflow commit identifies the test harness; image versions are named in the scenario or suite notes. Public verdict artifact is absent, expired, or from an earlier run attempt; job status alone does not establish a test pass.",
+  "suites": [
+    {
+      "name": "redteam nightly / test",
+      "status": "passed",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53313327669/job/165112932661",
+      "commit": "12508c6a3bc35a615315715b2a06f80cd3146d7f",
+      "ref": "feat/images-list",
+      "date": "2027-01-02T15:13:12Z",
+      "notes": ""
+    },
+    {
+      "name": "redteam nightly / lines",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53313327669/job/165112934741",
+      "commit": "12508c6a3bc35a615315715b2a06f80cd3146d7f",
+      "ref": "feat/images-list",
+      "date": "2027-01-02T15:13:04Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / round",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53313327669/job/165112934871",
+      "commit": "12508c6a3bc35a615315715b2a06f80cd3146d7f",
+      "ref": "feat/images-list",
+      "date": "2027-01-02T15:13:04Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    },
+    {
+      "name": "redteam nightly / report",
+      "status": "skipped",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "unit": "",
+      "link": "https://github.com/HeimdallOS/heimdall/actions/runs/53313327669/job/165112935653",
+      "commit": "12508c6a3bc35a615315715b2a06f80cd3146d7f",
+      "ref": "feat/images-list",
+      "date": "2027-01-02T15:13:04Z",
+      "notes": "The job log is unavailable; no counts can be recovered from it."
+    }
+  ],
+  "evidence": [],
+  "scenarios": [],
+  "coverage": {
+    "percent": null,
+    "link": null
+  }
+}
